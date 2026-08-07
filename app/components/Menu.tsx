@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { SplitText } from 'gsap/SplitText';
+import Image from 'next/image';
 
 interface MenuProps {
     isOpen: boolean;
@@ -49,13 +50,13 @@ export default function menu({ isOpen, setIsOpen }: MenuProps){
                 const svgHeight = menuBgSvgRef.current.viewBox.baseVal.height;
                 const svgCenterX = svgWidth / 2;
 
-                const OPEN_HIDDEN = `M${svgWidth},0 Q${svgCenterX},0 0,0 L0,0 L${svgWidth},0 Z`;
-                const OPEN_BULGE = `M${svgWidth},345 Q${svgCenterX},620 0,345 L0,0 L${svgWidth},0 Z`;
-                const OPEN_FULL = `M${svgWidth},${svgHeight} Q${svgCenterX},${svgHeight} 0,${svgHeight} L0,0 L${svgWidth},0 Z`;
+                const OPEN_HIDDEN = `M${svgWidth},0 Q${svgCenterX},0 0,0 L0,0 Q${svgCenterX},0 ${svgWidth},0 Z`;
+                const OPEN_BULGE = `M${svgWidth},345 Q${svgCenterX},620 0,345 L0,0 Q${svgCenterX},0 ${svgWidth},0 Z`;
+                const OPEN_FULL = `M${svgWidth},${svgHeight} Q${svgCenterX},${svgHeight} 0,${svgHeight} L0,0 Q${svgCenterX},0 ${svgWidth},0 Z`;
 
-                const CLOSE_START = `M${svgWidth},0 Q${svgCenterX},0 0,0 L0,${svgHeight} L${svgWidth},${svgHeight} Z`;
-                const CLOSE_BULGE = `M${svgWidth},350 Q${svgCenterX},130 0,350 L0,${svgHeight} L${svgWidth},${svgHeight} Z`;
-                const CLOSE_HIDDEN = `M${svgWidth},${svgHeight} Q${svgCenterX},${svgHeight} 0,${svgHeight} L0,${svgHeight} L${svgWidth},${svgHeight} Z`;
+                const CLOSE_START = `M${svgWidth},0 Q${svgCenterX},0 0,0 L0,${svgHeight} Q${svgCenterX},${svgHeight} ${svgWidth},${svgHeight} Z`;
+                const CLOSE_BULGE = `M${svgWidth},350 Q${svgCenterX},130 0,350 L0,${svgHeight} Q${svgCenterX},${svgHeight} ${svgWidth},${svgHeight} Z`;
+                const CLOSE_HIDDEN = `M${svgWidth},${svgHeight} Q${svgCenterX},${svgHeight} 0,${svgHeight} L0,${svgHeight} Q${svgCenterX},${svgHeight} ${svgWidth},${svgHeight} Z`;
 
                 const menuBg = menuBgRef.current;
                 const menuInfoItems = menuInfoItemsRef.current;
@@ -85,7 +86,8 @@ export default function menu({ isOpen, setIsOpen }: MenuProps){
                     attr: { d: OPEN_BULGE },
                     ease: "power4.in",
                 }).to(menuBg, { duration: 0.5, attr: { d: OPEN_FULL }, ease: "power4.out" })
-                .to(logoRef.current, { duration: 0.1, opacity: 1, ease: "none" }, "-=.75");
+                .to(logoRef.current, { duration: 0.1, opacity: 1, ease: "none" }, "-=.75")
+                .to(navRef.current, { duration: 0.1, opacity: 1, ease: "none" }, "-=.75");
 
                 if (menuInfoItems) {
                     tl.to(menuInfoItems, {
@@ -183,24 +185,34 @@ export default function menu({ isOpen, setIsOpen }: MenuProps){
 
 return (
     <div>
-        <div ref={menuRef} className={`menu absolute h-[calc(100dvh-3rem)] w-full p-[1rem] sm:p-[2rem] flex flex-col justify-between items-start text-black z-10 ${isOpen ? 'pointer-events-all' : 'pointer-events-none'}`}>
-            <div ref={logoRef} className="logo w-[4rem] sm:w-[5rem] p-0.5 text-base sm:text-lg mb-1">Logo</div>
-            <nav ref={navRef} className="menu-links pointer-events-none flex-1 flex flex-col justify-start items-start sm:items-end text-[clamp(0.9rem,2.2vw,1.3rem)] sm:text-[clamp(1.3rem,3vw,2.5rem)] leading-[1.1] w-full">
-                <a href="/work" className="font-bold hover:opacity-70 transition-opacity mb-0.5">Work</a>
-                <a href="/solutions" className="font-bold hover:opacity-70 transition-opacity mb-0.5">Solutions</a>
-                <a href="/about" className="font-bold hover:opacity-70 transition-opacity mb-0.5">About Us</a>
-                <a href="/insights" className="font-bold hover:opacity-70 transition-opacity mb-0.5">Insights</a>
-                <a href="/careers" className="font-bold hover:opacity-70 transition-opacity mb-0.5">Careers</a>
-                <a href="/contact" className="font-bold hover:opacity-70 transition-opacity">Contact</a>
+        <div ref={menuRef} className={`menu absolute h-[calc(100dvh-2.5rem)] sm:h-[calc(100dvh-4rem)] md:h-[calc(100dvh-5rem)] w-full p-[0.75rem] sm:p-[1.5rem] md:p-[2rem] flex flex-col justify-between text-black z-10 ${isOpen ? 'pointer-events-all opacity-100' : 'pointer-events-none opacity-0'}`}>
+            <div className="flex justify-between items-start w-full">
+                <div ref={logoRef} className="logo w-[3.5rem] sm:w-[5rem] md:w-[6rem] p-0.5 mb-6 sm:mb-10 md:mb-4 opacity-0 self-start">
+                    <Image 
+                        src="/image.png" 
+                        alt="The Cecilia Kiogora Foundation Logo"
+                        width={200}
+                        height={80}
+                        className="w-full h-auto"
+                    />
+                </div>
+            </div>
+            <nav ref={navRef} className="menu-links flex-1 flex flex-col justify-start items-start sm:items-center text-[clamp(2.5rem,10vw,3.5rem)] sm:text-[clamp(2rem,4vw,3rem)] md:text-[clamp(1.5rem,2.5vw,2rem)] leading-[1.1] w-full opacity-0">
+                <a href="/work" className="font-bold hover:opacity-70 transition-opacity mb-1 relative"> home</a>
+                <a href="/solutions" className="font-bold hover:opacity-70 transition-opacity mb-1">about us</a>
+                <a href="/about" className="font-bold hover:opacity-70 transition-opacity mb-1">contact</a>
+                <a href="/insights" className="font-bold hover:opacity-70 transition-opacity mb-1">our donors</a>
+                <a href="/careers" className="font-bold hover:opacity-70 transition-opacity mb-1 relative">what we do</a>
+                <a href="/contact" className="font-bold hover:opacity-70 transition-opacity">our team</a>
             </nav>
-            <div ref={menuInfoItemsRef} className="menu-info text-left w-full pb-8 sm:pb-12">
-                <p className="text-xs sm:text-sm text-purple-600 mb-1 uppercase tracking-wider">GET IN TOUCH</p>
-                <p className="text-xs sm:text-sm font-bold hover:opacity-70 transition-opacity w-full">hello@ceciliakiogora.org</p>
-                <p className="text-xs sm:text-sm font-bold hover:opacity-70 transition-opacity w-full">+254 700 000 000</p>
-                <p className="text-xs sm:text-sm hover:opacity-70 transition-opacity mt-1 w-full">Nairobi, Kenya</p>
+            <div ref={menuInfoItemsRef} className="menu-info text-left w-full pb-2 sm:pb-3 md:pb-1 opacity-0 self-start">
+                <p className="text-lg sm:text-5xl md:text-sm text-purple-600 mb-1 uppercase tracking-wider">GET IN TOUCH</p>
+                <p className="text-lg sm:text-5xl md:text-sm font-bold hover:opacity-70 transition-opacity w-full">hello@thececiliafoundation.org</p>
+                <p className="text-lg sm:text-5xl md:text-sm font-bold hover:opacity-70 transition-opacity w-full">+32 (0)9 335 33 33</p>
+                <p className="text-lg sm:text-5xl md:text-sm hover:opacity-70 transition-opacity mt-1 w-full">Nairobi Kenya</p>
             </div>
             <svg ref={menuBgSvgRef} className="absolute top-0 left-0 w-full h-full pointer-events-none z-[-1]" viewBox="0 0 100 100" preserveAspectRatio="none">
-                <path ref={menuBgRef} id="menu-path" fill="white" d="M0 0 L100 0 L100 100 L0 100 Z"/>
+                <path ref={menuBgRef} id="menu-path" fill="white" d="M100,100 L0,100 L0,0 L100,0 Z"/>
             </svg>
         </div>
         <main>

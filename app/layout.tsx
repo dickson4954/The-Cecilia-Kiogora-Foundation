@@ -28,9 +28,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+      </head>
       <body className={`${powerGrotesque.variable} antialiased`} style={{ fontFamily: 'var(--font-power-grotesque)' }}>
         <Navigation />
-        <main className="min-h-screen pt-16 sm:pt-20 bg-[#5F8F3A]">
+        <main className="min-h-screen pt-12 sm:pt-16 md:pt-20 bg-[#5F8F3A]">
           {children}
         </main>
         <Footer />
