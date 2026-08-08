@@ -1,0 +1,695 @@
+'use client';
+
+import { useState, useEffect, useRef } from 'react';
+import ReactCountryFlag from 'react-country-flag';
+import 'quill/dist/quill.snow.css';
+
+interface Country {
+  name: string;
+  dialCode: string;
+  code: string;
+}
+
+const countries: Country[] = [
+  { name: "Kenya", dialCode: "254", code: "KE" },
+  { name: "Afghanistan", dialCode: "93", code: "AF" },
+  { name: "Albania", dialCode: "355", code: "AL" },
+  { name: "Algeria", dialCode: "213", code: "DZ" },
+  { name: "Andorra", dialCode: "376", code: "AD" },
+  { name: "Angola", dialCode: "244", code: "AO" },
+  { name: "Argentina", dialCode: "54", code: "AR" },
+  { name: "Armenia", dialCode: "374", code: "AM" },
+  { name: "Australia", dialCode: "61", code: "AU" },
+  { name: "Austria", dialCode: "43", code: "AT" },
+  { name: "Azerbaijan", dialCode: "994", code: "AZ" },
+  { name: "Bahamas", dialCode: "1-242", code: "BS" },
+  { name: "Bahrain", dialCode: "973", code: "BH" },
+  { name: "Bangladesh", dialCode: "880", code: "BD" },
+  { name: "Barbados", dialCode: "1-246", code: "BB" },
+  { name: "Belarus", dialCode: "375", code: "BY" },
+  { name: "Belgium", dialCode: "32", code: "BE" },
+  { name: "Belize", dialCode: "501", code: "BZ" },
+  { name: "Benin", dialCode: "229", code: "BJ" },
+  { name: "Bhutan", dialCode: "975", code: "BT" },
+  { name: "Bolivia", dialCode: "591", code: "BO" },
+  { name: "Bosnia and Herzegovina", dialCode: "387", code: "BA" },
+  { name: "Botswana", dialCode: "267", code: "BW" },
+  { name: "Brazil", dialCode: "55", code: "BR" },
+  { name: "Brunei", dialCode: "673", code: "BN" },
+  { name: "Bulgaria", dialCode: "359", code: "BG" },
+  { name: "Burkina Faso", dialCode: "226", code: "BF" },
+  { name: "Burundi", dialCode: "257", code: "BI" },
+  { name: "Cambodia", dialCode: "855", code: "KH" },
+  { name: "Cameroon", dialCode: "237", code: "CM" },
+  { name: "Canada", dialCode: "1", code: "CA" },
+  { name: "Cape Verde", dialCode: "238", code: "CV" },
+  { name: "Central African Republic", dialCode: "236", code: "CF" },
+  { name: "Chad", dialCode: "235", code: "TD" },
+  { name: "Chile", dialCode: "56", code: "CL" },
+  { name: "China", dialCode: "86", code: "CN" },
+  { name: "Colombia", dialCode: "57", code: "CO" },
+  { name: "Comoros", dialCode: "269", code: "KM" },
+  { name: "Costa Rica", dialCode: "506", code: "CR" },
+  { name: "Croatia", dialCode: "385", code: "HR" },
+  { name: "Cuba", dialCode: "53", code: "CU" },
+  { name: "Cyprus", dialCode: "357", code: "CY" },
+  { name: "Czech Republic", dialCode: "420", code: "CZ" },
+  { name: "Denmark", dialCode: "45", code: "DK" },
+  { name: "Djibouti", dialCode: "253", code: "DJ" },
+  { name: "Dominican Republic", dialCode: "1-809", code: "DO" },
+  { name: "Ecuador", dialCode: "593", code: "EC" },
+  { name: "Egypt", dialCode: "20", code: "EG" },
+  { name: "El Salvador", dialCode: "503", code: "SV" },
+  { name: "Estonia", dialCode: "372", code: "EE" },
+  { name: "Ethiopia", dialCode: "251", code: "ET" },
+  { name: "Fiji", dialCode: "679", code: "FJ" },
+  { name: "Finland", dialCode: "358", code: "FI" },
+  { name: "France", dialCode: "33", code: "FR" },
+  { name: "Gabon", dialCode: "241", code: "GA" },
+  { name: "Gambia", dialCode: "220", code: "GM" },
+  { name: "Georgia", dialCode: "995", code: "GE" },
+  { name: "Germany", dialCode: "49", code: "DE" },
+  { name: "Ghana", dialCode: "233", code: "GH" },
+  { name: "Greece", dialCode: "30", code: "GR" },
+  { name: "Guatemala", dialCode: "502", code: "GT" },
+  { name: "Guinea", dialCode: "224", code: "GN" },
+  { name: "Guyana", dialCode: "592", code: "GY" },
+  { name: "Haiti", dialCode: "509", code: "HT" },
+  { name: "Honduras", dialCode: "504", code: "HN" },
+  { name: "Hong Kong", dialCode: "852", code: "HK" },
+  { name: "Hungary", dialCode: "36", code: "HU" },
+  { name: "Iceland", dialCode: "354", code: "IS" },
+  { name: "India", dialCode: "91", code: "IN" },
+  { name: "Indonesia", dialCode: "62", code: "ID" },
+  { name: "Iran", dialCode: "98", code: "IR" },
+  { name: "Iraq", dialCode: "964", code: "IQ" },
+  { name: "Ireland", dialCode: "353", code: "IE" },
+  { name: "Israel", dialCode: "972", code: "IL" },
+  { name: "Italy", dialCode: "39", code: "IT" },
+  { name: "Jamaica", dialCode: "1-876", code: "JM" },
+  { name: "Japan", dialCode: "81", code: "JP" },
+  { name: "Jordan", dialCode: "962", code: "JO" },
+  { name: "Kazakhstan", dialCode: "7", code: "KZ" },
+  { name: "Kuwait", dialCode: "965", code: "KW" },
+  { name: "Kyrgyzstan", dialCode: "996", code: "KG" },
+  { name: "Laos", dialCode: "856", code: "LA" },
+  { name: "Latvia", dialCode: "371", code: "LV" },
+  { name: "Lebanon", dialCode: "961", code: "LB" },
+  { name: "Lesotho", dialCode: "266", code: "LS" },
+  { name: "Liberia", dialCode: "231", code: "LR" },
+  { name: "Libya", dialCode: "218", code: "LY" },
+  { name: "Lithuania", dialCode: "370", code: "LT" },
+  { name: "Luxembourg", dialCode: "352", code: "LU" },
+  { name: "Madagascar", dialCode: "261", code: "MG" },
+  { name: "Malawi", dialCode: "265", code: "MW" },
+  { name: "Malaysia", dialCode: "60", code: "MY" },
+  { name: "Maldives", dialCode: "960", code: "MV" },
+  { name: "Mali", dialCode: "223", code: "ML" },
+  { name: "Malta", dialCode: "356", code: "MT" },
+  { name: "Mauritania", dialCode: "222", code: "MR" },
+  { name: "Mauritius", dialCode: "230", code: "MU" },
+  { name: "Mexico", dialCode: "52", code: "MX" },
+  { name: "Moldova", dialCode: "373", code: "MD" },
+  { name: "Monaco", dialCode: "377", code: "MC" },
+  { name: "Mongolia", dialCode: "976", code: "MN" },
+  { name: "Montenegro", dialCode: "382", code: "ME" },
+  { name: "Morocco", dialCode: "212", code: "MA" },
+  { name: "Mozambique", dialCode: "258", code: "MZ" },
+  { name: "Myanmar", dialCode: "95", code: "MM" },
+  { name: "Namibia", dialCode: "264", code: "NA" },
+  { name: "Nepal", dialCode: "977", code: "NP" },
+  { name: "Netherlands", dialCode: "31", code: "NL" },
+  { name: "New Zealand", dialCode: "64", code: "NZ" },
+  { name: "Nicaragua", dialCode: "505", code: "NI" },
+  { name: "Niger", dialCode: "227", code: "NE" },
+  { name: "Nigeria", dialCode: "234", code: "NG" },
+  { name: "North Korea", dialCode: "850", code: "KP" },
+  { name: "North Macedonia", dialCode: "389", code: "MK" },
+  { name: "Norway", dialCode: "47", code: "NO" },
+  { name: "Oman", dialCode: "968", code: "OM" },
+  { name: "Pakistan", dialCode: "92", code: "PK" },
+  { name: "Panama", dialCode: "507", code: "PA" },
+  { name: "Paraguay", dialCode: "595", code: "PY" },
+  { name: "Peru", dialCode: "51", code: "PE" },
+  { name: "Philippines", dialCode: "63", code: "PH" },
+  { name: "Poland", dialCode: "48", code: "PL" },
+  { name: "Portugal", dialCode: "351", code: "PT" },
+  { name: "Qatar", dialCode: "974", code: "QA" },
+  { name: "Romania", dialCode: "40", code: "RO" },
+  { name: "Russia", dialCode: "7", code: "RU" },
+  { name: "Rwanda", dialCode: "250", code: "RW" },
+  { name: "Saudi Arabia", dialCode: "966", code: "SA" },
+  { name: "Senegal", dialCode: "221", code: "SN" },
+  { name: "Serbia", dialCode: "381", code: "RS" },
+  { name: "Sierra Leone", dialCode: "232", code: "SL" },
+  { name: "Singapore", dialCode: "65", code: "SG" },
+  { name: "Slovakia", dialCode: "421", code: "SK" },
+  { name: "Slovenia", dialCode: "386", code: "SI" },
+  { name: "South Africa", dialCode: "27", code: "ZA" },
+  { name: "South Korea", dialCode: "82", code: "KR" },
+  { name: "South Sudan", dialCode: "211", code: "SS" },
+  { name: "Spain", dialCode: "34", code: "ES" },
+  { name: "Sri Lanka", dialCode: "94", code: "LK" },
+  { name: "Sudan", dialCode: "249", code: "SD" },
+  { name: "Suriname", dialCode: "597", code: "SR" },
+  { name: "Sweden", dialCode: "46", code: "SE" },
+  { name: "Switzerland", dialCode: "41", code: "CH" },
+  { name: "Syria", dialCode: "963", code: "SY" },
+  { name: "Taiwan", dialCode: "886", code: "TW" },
+  { name: "Tajikistan", dialCode: "992", code: "TJ" },
+  { name: "Tanzania", dialCode: "255", code: "TZ" },
+  { name: "Thailand", dialCode: "66", code: "TH" },
+  { name: "Togo", dialCode: "228", code: "TG" },
+  { name: "Trinidad and Tobago", dialCode: "1-868", code: "TT" },
+  { name: "Tunisia", dialCode: "216", code: "TN" },
+  { name: "Turkey", dialCode: "90", code: "TR" },
+  { name: "Uganda", dialCode: "256", code: "UG" },
+  { name: "Ukraine", dialCode: "380", code: "UA" },
+  { name: "United Arab Emirates", dialCode: "971", code: "AE" },
+  { name: "United Kingdom", dialCode: "44", code: "GB" },
+  { name: "United States", dialCode: "1", code: "US" },
+  { name: "Uruguay", dialCode: "598", code: "UY" },
+  { name: "Uzbekistan", dialCode: "998", code: "UZ" },
+  { name: "Venezuela", dialCode: "58", code: "VE" },
+  { name: "Vietnam", dialCode: "84", code: "VN" },
+  { name: "Yemen", dialCode: "967", code: "YE" },
+  { name: "Zambia", dialCode: "260", code: "ZM" },
+  { name: "Zimbabwe", dialCode: "263", code: "ZW" }
+];
+
+export default function Contact() {
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    countryCode: '254',
+    subject: '',
+    category: '',
+    message: ''
+  });
+  const [errors, setErrors] = useState({
+    name: '',
+    email: ''
+  });
+  const [showEmailSuggestions, setShowEmailSuggestions] = useState(false);
+  const [isCountryDropdownOpen, setIsCountryDropdownOpen] = useState(false);
+  const [searchTerm, setSearchTerm] = useState('');
+  const countryDropdownRef = useRef<HTMLDivElement>(null);
+  const quillRef = useRef<HTMLDivElement>(null);
+  const quillInstance = useRef<any>(null);
+  const formDataRef = useRef(formData);
+  
+  // Update formDataRef whenever formData changes
+  useEffect(() => {
+    formDataRef.current = formData;
+  }, [formData]);
+
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (countryDropdownRef.current && !countryDropdownRef.current.contains(event.target as Node)) {
+        setIsCountryDropdownOpen(false);
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  // Initialize Quill editor
+  useEffect(() => {
+    if (typeof window !== 'undefined' && quillRef.current && !quillInstance.current) {
+      const initializeQuill = async () => {
+        const QuillModule = await import('quill');
+        const Quill = QuillModule.default;
+        
+        quillInstance.current = new Quill(quillRef.current!, {
+          theme: 'snow',
+          placeholder: 'Write your message here...',
+          modules: {
+            toolbar: [
+              [{ 'header': [1, 2, 3, false] }],
+              ['bold', 'italic', 'underline', 'strike'],
+              [{ 'list': 'ordered'}, { 'list': 'bullet' }],
+              [{ 'color': [] }, { 'background': [] }],
+              ['clean']
+            ]
+          }
+        });
+
+        quillInstance.current.on('text-change', () => {
+          if (quillInstance.current) {
+            setFormData({
+              ...formDataRef.current,
+              message: quillInstance.current.root.innerHTML
+            });
+          }
+        });
+      };
+
+      initializeQuill();
+    }
+
+    return () => {
+      if (quillInstance.current) {
+        quillInstance.current = null;
+      }
+    };
+  }, [formData]);
+
+  const selectedCountry = countries.find(c => c.dialCode === formData.countryCode) || countries[0];
+
+  const filteredCountries = countries.filter(country =>
+    country.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    country.dialCode.includes(searchTerm) ||
+    country.code.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
+  // List of common disposable email domains
+  const disposableEmailDomains = [
+    'tempmail.com', 'throwawaymail.com', 'guerrillamail.com', 'mailinator.com',
+    '10minutemail.com', 'yopmail.com', 'trashmail.com', 'sharklasers.com',
+    'getairmail.com', 'temp-mail.org', 'fakeinbox.com', 'tempmail.de',
+    'mytempemail.com', 'incognitomail.com', 'spambox.us', 'maildrop.cc',
+    'temp-mail.ru', 'dispostable.com', 'mailtemp.com', 'mailnesia.com',
+    'binqmail.com', 'flashmail.org', 'tempmailaddress.com', 'tmail.com',
+    'tempmail.co', 'e4ward.com', 'spamex.com', 'spamgourmet.com',
+    'spoofmail.com', 'trbvm.com', 'zipsendmail.com', 'zippymail.info',
+    'xmail.com', 'jetable.org', 'pookmail.com', 'tempmail.net',
+    '6hop.com', 'deadaddress.com', 'deadspam.com', 'dontreg.com',
+    'e-mail.com', 'emailias.com', 'eufora.com', 'fakeinbox.com',
+    'filzmail.com', 'getonemail.com', 'ghosttexter.com', 'gishpuppy.com',
+    'h-mail.us', 'haltospam.com', 'hulapla.de', 'inboxalias.com',
+    'inboxclean.com', 'inboxclean.org', 'inboxduck.com', 'inboxzero.info',
+    'junk1e.com', 'kasmail.com', 'keemail.me', 'killmail.com',
+    'kleemail.com', 'letthemeatspam.com', 'lifebyfood.com', 'lookugly.com',
+    'mailinator.com', 'mailinator2.com', 'mailed.ro', 'mailinater.com',
+    'mailme.lv', 'mailnator.com', 'mailtemp.info', 'mailtemporaire.com',
+    'mailzilla.com', 'makemetheking.com', 'megamail.de', 'meltmail.com',
+    'messagebeamer.de', 'mt2009.com', 'mytrashmail.com', 'nepwk.com',
+    'nervmich.net', 'nurfuerspam.de', 'onewaymail.com', 'pimpedupmyspace.com',
+    'politikerclub.de', 'privatdemail.net', 'prtnx.com', 'putthisinyourspamdatabase.com',
+    'quickinbox.com', 'rcpt.at', 'reliable-mail.com', 'rhyker.com',
+    'rmqkr.net', 'safersignup.com', 'safetymail.info', 'safetypost.de',
+    'sandelf.de', 'saynotospams.com', 'selfdestructingmail.com', 'sharklasers.com',
+    'slushmail.com', 'smellfear.com', 'snakemail.com', 'sofort-mail.de',
+    'sogetthis.com', 'spam.la', 'spamail.de', 'spambob.com',
+    'spambog.com', 'spambox.us', 'spamcannon.com', 'spamcannon.net',
+    'spamday.com', 'spamex.com', 'spamfree24.com', 'spamfree24.de',
+    'spamfree24.eu', 'spamfree24.info', 'spamfree24.net', 'spamfree24.org',
+    'spamgourmet.com', 'spamgourmet.net', 'spamgourmet.org', 'spamherelots.com',
+    'spamhole.com', 'spamhole.eu', 'spamify.com', 'spaminator.de',
+    'spamkill.info', 'spaml.com', 'spaml.de', 'spammotel.com',
+    'spamobox.com', 'spamoff.de', 'spamsafe.de', 'spamslicer.com',
+    'spamspot.com', 'spamthis.co.uk', 'spamthisplease.com', 'spamtrail.com',
+    'speed.1blu.de', 'spoofmail.de', 'sry.li', 'stop-my-spam.com',
+    'supergirlmail.com', 'supermailer.jp', 'supermail.jp', 'temp-mail.com',
+    'temp-mail.de', 'temp-mail.org', 'tempmail.co', 'tempmail.com',
+    'tempmail.de', 'tempmail.eu', 'tempmail.net', 'tempmail.org',
+    'tempmail2.com', 'tempmaildemo.com', 'tempmailer.com', 'tempmailer.de',
+    'tempomail.fr', 'temporarily.de', 'temporaryemail.com', 'temporarymail.com',
+    'thankyou2010.com', 'thisisnotmyrealemail.com', 'throwawayemailaddress.com',
+    'trash2009.com', 'trashemail.de', 'trashmail.com', 'trashmail.de',
+    'trashmail.me', 'trashmail.net', 'trashmail.org', 'trashmail.ws',
+    'trillianpro.com', 'tyldd.com', 'uggsrock.com', 'unmail.com',
+    'uploadnugget.com', 'venompen.com', 'veryrealemail.com', 'vidchart.com',
+    'webmail.24hcmail.com', 'wegwerfemail.de', 'wegwerfmail.de', 'wegwerfmail.net',
+    'wegwerfmail.org', 'wetrainbayarea.com', 'wh4f.org', 'whyspam.me',
+    'willselfdestruct.com', 'wuzupmail.net', 'xagloo.com', 'xmail.com',
+    'yopmail.com', 'yopmail.fr', 'yopmail.net', 'yourdomain.com',
+    'zehnminutenmail.de', 'zeromail.xyz', 'zippymail.info', 'zoemail.com'
+  ];
+
+  // Function to validate name (minimum two names and no vulgar language)
+  const validateName = (name: string): { isValid: boolean; error: string } => {
+    if (!name.trim()) {
+      return { isValid: false, error: 'Name is required' };
+    }
+
+    // Check for minimum two names
+    const nameParts = name.trim().split(/\s+/);
+    if (nameParts.length < 2) {
+      return { isValid: false, error: 'Must be at least two names' };
+    }
+
+    // Check for vulgar language (basic profanity filter)
+    const vulgarWords = [
+      'fuck', 'shit', 'damn', 'bastard', 'bitch', 'ass', 'asshole',
+      'dick', 'pussy', 'cock', 'whore', 'slut', 'crap', 'bullshit',
+      'hell', 'piss', 'damn', 'goddamn', 'fag', 'nigger', 'nigga',
+      'retard', 'idiot', 'stupid', 'dumbass', 'jackass', 'motherfucker',
+      'sonofabitch', 'twat', 'cunt', 'wanker', 'prick', 'douche',
+      'wtf', 'ffs', 'omfg', 'wank', 'shag', 'boner', 'fudge'
+    ];
+
+    const lowerName = name.toLowerCase();
+    for (const vulgarWord of vulgarWords) {
+      if (lowerName.includes(vulgarWord)) {
+        return { isValid: false, error: 'Please use appropriate language' };
+      }
+    }
+
+    return { isValid: true, error: '' };
+  };
+
+  // Function to validate email (format and disposable domain check)
+  const validateEmail = (email: string): { isValid: boolean; error: string } => {
+    if (!email.trim()) {
+      return { isValid: false, error: 'Email is required' };
+    }
+
+    // Basic email format validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      return { isValid: false, error: 'Please enter a valid email address' };
+    }
+
+    // Check for disposable email domain
+    const domain = email.split('@')[1].toLowerCase();
+    if (disposableEmailDomains.includes(domain)) {
+      return { isValid: false, error: 'Disposable email addresses are not allowed' };
+    }
+
+    return { isValid: true, error: '' };
+  };
+
+  // Function to check if email contains @ symbol
+  const hasAtSymbol = (email: string): boolean => {
+    return email.includes('@');
+  };
+
+  // Email domain suggestions
+  const emailSuggestions = ['@gmail.com', '@outlook.com', '@hotmail.com', '@yahoo.com'];
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    // Validate all fields
+    const nameValidation = validateName(formData.name);
+    const emailValidation = validateEmail(formData.email);
+    
+    setErrors({
+      name: nameValidation.error,
+      email: emailValidation.error
+    });
+
+    if (!nameValidation.isValid || !emailValidation.isValid) {
+      return;
+    }
+
+    const fullPhoneNumber = `+${formData.countryCode} ${formData.phone}`;
+    console.log('Form submitted:', { ...formData, fullPhoneNumber });
+    // Handle form submission logic here
+  };
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+    const { name, value } = e.target;
+    
+    setFormData({
+      ...formData,
+      [name]: value
+    });
+
+    // Real-time validation for name
+    if (name === 'name') {
+      const validation = validateName(value);
+      setErrors(prev => ({ ...prev, name: validation.error }));
+    }
+
+    // Real-time validation for email
+    if (name === 'email') {
+      const validation = validateEmail(value);
+      setErrors(prev => ({ ...prev, email: validation.error }));
+      
+      // Show suggestions when user types @
+      setShowEmailSuggestions(hasAtSymbol(value));
+    }
+  };
+
+  const handleEmailSuggestion = (suggestion: string) => {
+    const currentEmail = formData.email;
+    const [localPart] = currentEmail.split('@');
+    const newEmail = localPart + suggestion;
+    
+    setFormData({
+      ...formData,
+      email: newEmail
+    });
+    
+    const validation = validateEmail(newEmail);
+    setErrors(prev => ({ ...prev, email: validation.error }));
+    setShowEmailSuggestions(false);
+  };
+
+  const handleCountryChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    setFormData({
+      ...formData,
+      countryCode: e.target.value
+    });
+  };
+
+  return (
+    <div className="min-h-screen" style={{ backgroundColor: '#F8F4E8' }}>
+      <div className="container mx-auto px-4 sm:px-6 md:px-8 py-6 sm:py-8 md:py-12 lg:py-16">
+        <div className="bg-white rounded-lg shadow-lg p-4 sm:p-6 md:p-8 lg:p-10 mb-4 sm:mb-6 md:mb-8">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-black text-center">
+            Contact Us
+          </h1>
+        </div>
+      
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 md:gap-8">
+        {/* Get in Touch Card */}
+        <div className="bg-[#5F8F3A] rounded-lg shadow-lg p-4 sm:p-6 md:p-8 lg:p-10">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-black mb-4 sm:mb-6">
+            Get in Touch
+          </h2>
+          
+          <div className="space-y-4 sm:space-y-6">
+            <div className="flex items-start gap-3 sm:gap-4">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#87CEEB" strokeWidth="2" className="flex-shrink-0 mt-1">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+              <div>
+                <h3 className="font-semibold text-black mb-1 text-lg sm:text-xl">Email</h3>
+                <a href="mailto:info@ceciakiogorafoundation.org" className="text-black text-base sm:text-lg hover:text-black transition-colors break-all">
+                  info@ceciakiogorafoundation.org
+                </a>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3 sm:gap-4">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DC2626" strokeWidth="2" className="flex-shrink-0 mt-1">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+              <div>
+                <h3 className="font-semibold text-black mb-1 text-lg sm:text-xl">Phone</h3>
+                <a href="tel:+254700000000" className="text-black text-base sm:text-lg hover:text-black transition-colors">
+                  +254 700 000 000
+                </a>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3 sm:gap-4">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000000" strokeWidth="2" className="flex-shrink-0 mt-1">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <div>
+                <h3 className="font-semibold text-black mb-1 text-lg sm:text-xl">Location</h3>
+                <p className="text-black text-base sm:text-lg">
+                  Spurmall, off Thika Superhighway<br />
+                  First Floor F29<br />
+                  Nairobi, Kenya
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Contact Form Card */}
+        <div className="bg-white rounded-lg shadow-lg p-4 sm:p-6 md:p-8 lg:p-10">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-black mb-4 sm:mb-6">
+            Send us a Message
+          </h2>
+          
+          <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-4 md:space-y-5">
+            <div>
+              <label htmlFor="name" className="block text-base sm:text-lg font-medium text-black mb-1 sm:mb-2">
+                Name
+              </label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                value={formData.name}
+                onChange={handleInputChange}
+                required
+                className={`w-full px-3 sm:px-4 py-2 sm:py-3 border rounded-lg focus:ring-2 focus:border-transparent outline-none transition-all text-lg sm:text-xl ${
+                  errors.name ? 'border-red-500 focus:ring-red-500' : 'border-gray-300 focus:ring-black'
+                }`}
+                placeholder="Your name"
+              />
+              {errors.name && (
+                <p className="mt-1 text-base sm:text-lg text-red-600">{errors.name}</p>
+              )}
+            </div>
+
+            <div>
+              <label htmlFor="email" className="block text-base sm:text-lg font-medium text-black mb-1 sm:mb-2">
+                Email
+              </label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                value={formData.email}
+                onChange={handleInputChange}
+                required
+                className={`w-full px-3 sm:px-4 py-2 sm:py-3 border rounded-lg focus:ring-2 focus:border-transparent outline-none transition-all text-lg sm:text-xl ${
+                  errors.email ? 'border-red-500 focus:ring-red-500' : 'border-gray-300 focus:ring-black'
+                }`}
+                placeholder="your@email.com"
+              />
+              {errors.email && (
+                <p className="mt-1 text-base sm:text-lg text-red-600">{errors.email}</p>
+              )}
+              {showEmailSuggestions && !errors.email && (
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {emailSuggestions.map((suggestion) => (
+                    <button
+                      key={suggestion}
+                      type="button"
+                      onClick={() => handleEmailSuggestion(suggestion)}
+                      className="px-2 py-1 sm:px-3 sm:py-1 bg-gray-100 hover:bg-gray-200 text-base sm:text-lg rounded transition-colors"
+                    >
+                      {suggestion}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div>
+              <label htmlFor="phone" className="block text-base sm:text-lg font-medium text-black mb-1 sm:mb-2">
+                Phone Number
+              </label>
+              <div className="flex gap-2 flex-col sm:flex-row">
+                <div ref={countryDropdownRef} className="relative w-full sm:w-auto sm:min-w-[120px]">
+                  <button
+                    type="button"
+                    onClick={() => setIsCountryDropdownOpen(!isCountryDropdownOpen)}
+                    className="w-full px-2 sm:px-3 py-2 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-transparent outline-none transition-all bg-white flex items-center justify-between"
+                  >
+                    <span className="flex items-center gap-2">
+                      <ReactCountryFlag countryCode={selectedCountry.code} svg className="w-6 h-6 sm:w-7 sm:h-7" />
+                      <span className="text-base sm:text-lg">+{selectedCountry.dialCode}</span>
+                    </span>
+                    <svg className={`w-5 h-5 sm:w-6 sm:h-6 transition-transform ${isCountryDropdownOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </button>
+                  
+                  {isCountryDropdownOpen && (
+                    <div className="absolute top-full left-0 right-0 mt-1 bg-white border border-gray-300 rounded-lg shadow-lg z-50 max-h-60 overflow-y-auto w-full sm:w-auto">
+                      <div className="p-2 border-b border-gray-200">
+                        <input
+                          type="text"
+                          placeholder="Search country..."
+                          value={searchTerm}
+                          onChange={(e) => setSearchTerm(e.target.value)}
+                          className="w-full px-2 sm:px-3 py-1 sm:py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-transparent outline-none text-base sm:text-lg"
+                        />
+                      </div>
+                      <div className="max-h-48 overflow-y-auto">
+                        {filteredCountries.map((country) => (
+                          <button
+                            key={country.code}
+                            type="button"
+                            onClick={() => {
+                              setFormData({ ...formData, countryCode: country.dialCode });
+                              setIsCountryDropdownOpen(false);
+                              setSearchTerm('');
+                            }}
+                            className="w-full px-3 py-2 hover:bg-gray-100 flex items-center gap-2 text-left transition-colors"
+                          >
+                            <ReactCountryFlag countryCode={country.code} svg className="w-6 h-6 sm:w-7 sm:h-7" />
+                            <span className="text-base sm:text-lg">{country.name}</span>
+                            <span className="text-base text-gray-500 ml-auto">+{country.dialCode}</span>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  value={formData.phone}
+                  onChange={handleInputChange}
+                  className="flex-1 w-full px-3 sm:px-4 py-2 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-transparent outline-none transition-all text-lg sm:text-xl"
+                  placeholder="Phone number"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label htmlFor="subject" className="block text-base sm:text-lg font-medium text-black mb-1 sm:mb-2">
+                Subject
+              </label>
+              <input
+                type="text"
+                id="subject"
+                name="subject"
+                value={formData.subject}
+                onChange={handleInputChange}
+                required
+                className="w-full px-3 sm:px-4 py-2 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-transparent outline-none transition-all text-lg sm:text-xl"
+                placeholder="Message subject"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="category" className="block text-base sm:text-lg font-medium text-black mb-1 sm:mb-2">
+                Category
+              </label>
+              <select
+                id="category"
+                name="category"
+                value={formData.category}
+                onChange={handleInputChange}
+                required
+                className="w-full px-3 sm:px-4 py-2 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-transparent outline-none transition-all bg-white text-lg sm:text-xl"
+              >
+                <option value="">Select a category</option>
+                <option value="general">General Inquiry</option>
+                <option value="donation">Donation</option>
+                <option value="volunteer">Volunteer Opportunity</option>
+                <option value="partnership">Partnership</option>
+                <option value="media">Media & Press</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <div>
+              <label htmlFor="message" className="block text-base sm:text-lg font-medium text-black mb-1 sm:mb-2">
+                Message
+              </label>
+              <div className="min-h-[120px] sm:min-h-[150px] md:min-h-[180px]">
+                <div ref={quillRef} className="bg-white border border-gray-300 rounded-lg"></div>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              className="w-full bg-black text-white py-2 sm:py-3 md:py-4 rounded-lg font-semibold hover:bg-gray-800 transition-colors text-lg sm:text-xl"
+            >
+              Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+      </div>
+    </div>
+  );
+}
