@@ -177,6 +177,172 @@ const countries: Country[] = [
   { name: "Zimbabwe", dialCode: "263", code: "ZW" }
 ];
 
+// Phone number format patterns by country dial code
+const phoneFormats: { [key: string]: string } = {
+  "254": "7XX XXX XXX", // Kenya
+  "93": "XXX XXX XXXX", // Afghanistan
+  "355": "XXX XXX XXXX", // Albania
+  "213": "XXX XXX XXXX", // Algeria
+  "376": "XXX XXX", // Andorra
+  "244": "XXX XXX XXX", // Angola
+  "54": "XXX XXX XXXX", // Argentina
+  "374": "XXX XXX XXX", // Armenia
+  "61": "XXX XXX XXXX", // Australia
+  "43": "XXX XXX XXXX", // Austria
+  "994": "XXX XXX XXXX", // Azerbaijan
+  "1-242": "XXX XXXX", // Bahamas
+  "973": "XXX XXXXX", // Bahrain
+  "880": "XXX XXX XXXX", // Bangladesh
+  "1-246": "XXX XXXX", // Barbados
+  "375": "XX XXX XXXX", // Belarus
+  "32": "XXX XX XX XX", // Belgium
+  "501": "XXX XXXX", // Belize
+  "229": "XX XX XX XX", // Benin
+  "975": "XX XX XX XX", // Bhutan
+  "591": "X XXX XXXX", // Bolivia
+  "387": "XX XXX XXX", // Bosnia and Herzegovina
+  "267": "XXX XXX XXX", // Botswana
+  "55": "XX XXXXX XXXX", // Brazil
+  "673": "XXX XXXX", // Brunei
+  "359": "XXX XXX XXX", // Bulgaria
+  "226": "XX XX XX XX", // Burkina Faso
+  "257": "XX XX XX XX", // Burundi
+  "855": "XX XXX XXXX", // Cambodia
+  "237": "XX XX XX XX", // Cameroon
+  "1": "XXX XXX XXXX", // Canada/US
+  "238": "XXX XXXX", // Cape Verde
+  "236": "XX XX XX XX", // Central African Republic
+  "235": "XX XX XX XX", // Chad
+  "56": "X XXX XXXX", // Chile
+  "86": "XXX XXXX XXXX", // China
+  "57": "XXX XXX XXXX", // Colombia
+  "269": "XXX XXXX", // Comoros
+  "506": "XXXX XXXX", // Costa Rica
+  "385": "XX XXX XXXX", // Croatia
+  "53": "X XXX XXXX", // Cuba
+  "357": "XX XXXXXX", // Cyprus
+  "420": "XXX XXX XXX", // Czech Republic
+  "45": "XX XX XX XX", // Denmark
+  "253": "XX XX XX XX", // Djibouti
+  "1-809": "XXX XXXX", // Dominican Republic
+  "593": "XX XXX XXXX", // Ecuador
+  "20": "XX XXXX XXXX", // Egypt
+  "503": "XX XX XX XX", // El Salvador
+  "372": "XXX XXXX", // Estonia
+  "251": "XX XXX XXXX", // Ethiopia
+  "679": "XXX XXXX", // Fiji
+  "358": "XX XXX XXXX", // Finland
+  "33": "X XX XX XX XX", // France
+  "241": "XX XX XX XX", // Gabon
+  "220": "XXX XXXX", // Gambia
+  "995": "XXX XXX XXX", // Georgia
+  "49": "XXX XXX XXXX", // Germany
+  "233": "XX XXX XXXX", // Ghana
+  "30": "XXX XXX XXXX", // Greece
+  "502": "X XXX XXXX", // Guatemala
+  "224": "XX XX XX XX", // Guinea
+  "592": "XXX XXXX", // Guyana
+  "509": "XX XX XX XX", // Haiti
+  "504": "XXXX XXXX", // Honduras
+  "852": "XXXX XXXX", // Hong Kong
+  "36": "XX XXX XXX", // Hungary
+  "354": "XXX XXXX", // Iceland
+  "91": "XXXXX XXXXX", // India
+  "62": "XXX XXXX XXXX", // Indonesia
+  "98": "XXX XXX XXXX", // Iran
+  "964": "XXX XXX XXXX", // Iraq
+  "353": "XX XXX XXXX", // Ireland
+  "972": "XX XXX XXXX", // Israel
+  "39": "XXX XXX XXXX", // Italy
+  "1-876": "XXX XXXX", // Jamaica
+  "81": "XX XXXX XXXX", // Japan
+  "962": "X XXX XXXX", // Jordan
+  "7": "XXX XXX XXXX", // Kazakhstan/Russia
+  "965": "XXXX XXXX", // Kuwait
+  "996": "XXX XXX XXX", // Kyrgyzstan
+  "856": "XX XXX XXXX", // Laos
+  "371": "XX XXX XXXX", // Latvia
+  "961": "XX XXX XXXX", // Lebanon
+  "266": "XX XXX XXX", // Lesotho
+  "231": "XX XXX XXXX", // Liberia
+  "218": "XX XXX XXXX", // Libya
+  "370": "XXX XXXXX", // Lithuania
+  "352": "XX XX XX", // Luxembourg
+  "261": "XX XX XX XX", // Madagascar
+  "265": "XX XXX XXXX", // Malawi
+  "60": "XX XXX XXXX", // Malaysia
+  "960": "XXX XXXX", // Maldives
+  "223": "XX XX XX XX", // Mali
+  "356": "XXXX XXXX", // Malta
+  "222": "XX XX XX XX", // Mauritania
+  "230": "XXX XXXX", // Mauritius
+  "52": "XX XXXX XXXX", // Mexico
+  "373": "XX XXX XXXX", // Moldova
+  "377": "XX XX XX XX", // Monaco
+  "976": "XX XXX XXXX", // Mongolia
+  "382": "XX XXX XXX", // Montenegro
+  "212": "XX XXX XXXX", // Morocco
+  "258": "XX XXX XXXX", // Mozambique
+  "95": "XX XXX XXXX", // Myanmar
+  "264": "XX XXX XXXX", // Namibia
+  "977": "XX XXX XXXX", // Nepal
+  "31": "XX XXX XXXX", // Netherlands
+  "64": "XX XXX XXXX", // New Zealand
+  "505": "XXXX XXXX", // Nicaragua
+  "227": "XX XX XX XX", // Niger
+  "234": "XXX XXX XXXX", // Nigeria
+  "850": "XXX XXX XXXX", // North Korea
+  "389": "XX XXX XXXX", // North Macedonia
+  "47": "XXX XX XXX", // Norway
+  "968": "XXXX XXXX", // Oman
+  "92": "XXX XXX XXXX", // Pakistan
+  "507": "XXX XXXX", // Panama
+  "595": "XXX XXX XXX", // Paraguay
+  "51": "XXX XXX XXX", // Peru
+  "63": "XXX XXX XXXX", // Philippines
+  "48": "XX XXX XXXX", // Poland
+  "351": "XXX XXX XXXX", // Portugal
+  "974": "XXXX XXXX", // Qatar
+  "40": "XX XXX XXXX", // Romania
+  "250": "XXX XXX XXXX", // Rwanda
+  "966": "XX XXX XXXX", // Saudi Arabia
+  "221": "XX XX XX XX", // Senegal
+  "381": "XX XXX XXXX", // Serbia
+  "232": "XX XXX XXXX", // Sierra Leone
+  "65": "XXXX XXXX", // Singapore
+  "421": "XX XXX XXXX", // Slovakia
+  "386": "XX XXX XXXX", // Slovenia
+  "27": "XX XXX XXXX", // South Africa
+  "82": "XX XXXX XXXX", // South Korea
+  "211": "XX XXX XXXX", // South Sudan
+  "34": "XXX XXX XXXX", // Spain
+  "94": "XX XXX XXXX", // Sri Lanka
+  "249": "XX XXX XXXX", // Sudan
+  "597": "XXX XXXX", // Suriname
+  "46": "XX XXX XXXX", // Sweden
+  "41": "XX XXX XXXX", // Switzerland
+  "963": "XX XXX XXXX", // Syria
+  "886": "XX XXXX XXXX", // Taiwan
+  "992": "XX XXX XXXX", // Tajikistan
+  "255": "XX XXX XXXX", // Tanzania
+  "66": "XX XXX XXXX", // Thailand
+  "228": "XX XX XX XX", // Togo
+  "1-868": "XXX XXXX", // Trinidad and Tobago
+  "216": "XX XXX XXXX", // Tunisia
+  "90": "XXX XXX XXXX", // Turkey
+  "256": "XXX XXX XXXX", // Uganda
+  "380": "XX XXX XXXX", // Ukraine
+  "971": "XX XXX XXXX", // United Arab Emirates
+  "44": "XXX XXXX XXXX", // United Kingdom
+  "598": "XXX XXX XXX", // Uruguay
+  "998": "XX XXX XXXX", // Uzbekistan
+  "58": "XXX XXX XXXX", // Venezuela
+  "84": "XX XXX XXXX", // Vietnam
+  "967": "XX XXX XXXX", // Yemen
+  "260": "XX XXX XXXX", // Zambia
+  "263": "XX XXX XXXX" // Zimbabwe
+};
+
 export default function Contact() {
   const [formData, setFormData] = useState({
     name: '',
@@ -257,6 +423,14 @@ export default function Contact() {
   }, [formData]);
 
   const selectedCountry = countries.find(c => c.dialCode === formData.countryCode) || countries[0];
+
+  // Get phone format placeholder based on selected country
+  const getPhonePlaceholder = (dialCode: string): string => {
+    // Handle dial codes with area codes (e.g., "1-242" -> "1")
+    const baseDialCode = dialCode.split('-')[0];
+    const format = phoneFormats[dialCode] || phoneFormats[baseDialCode] || "XXX XXX XXXX";
+    return format;
+  };
 
   const filteredCountries = countries.filter(country =>
     country.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -471,8 +645,8 @@ export default function Contact() {
               </svg>
               <div>
                 <h3 className="font-semibold text-black mb-1 text-lg sm:text-xl">Email</h3>
-                <a href="mailto:info@ceciakiogorafoundation.org" className="text-black text-base sm:text-lg hover:text-black transition-colors break-all">
-                  info@ceciakiogorafoundation.org
+                <a href="mailto:info@ceciliakiogorafoundation.org" className="text-black text-base sm:text-lg hover:text-black transition-colors break-all">
+                  info@ceciliakiogorafoundation.org
                 </a>
               </div>
             </div>
@@ -484,7 +658,7 @@ export default function Contact() {
               <div>
                 <h3 className="font-semibold text-black mb-1 text-lg sm:text-xl">Phone</h3>
                 <a href="tel:+254700000000" className="text-black text-base sm:text-lg hover:text-black transition-colors">
-                  +254 700 000 000
+                  (+254) 0119009000
                 </a>
               </div>
             </div>
@@ -628,7 +802,7 @@ export default function Contact() {
                   value={formData.phone}
                   onChange={handleInputChange}
                   className="flex-1 w-full px-3 sm:px-4 py-2 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-transparent outline-none transition-all text-lg sm:text-xl"
-                  placeholder="Phone number"
+                  placeholder={getPhonePlaceholder(formData.countryCode)}
                 />
               </div>
             </div>
