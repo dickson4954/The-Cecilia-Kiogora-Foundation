@@ -360,6 +360,7 @@ export default function Contact() {
   const [showEmailSuggestions, setShowEmailSuggestions] = useState(false);
   const [isCountryDropdownOpen, setIsCountryDropdownOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
+  const [emailCopied, setEmailCopied] = useState(false);
   const countryDropdownRef = useRef<HTMLDivElement>(null);
   const quillRef = useRef<HTMLDivElement>(null);
   const quillInstance = useRef<any>(null);
@@ -621,6 +622,20 @@ export default function Contact() {
     });
   };
 
+  const handleCopyEmail = async (email: string) => {
+    try {
+      await navigator.clipboard.writeText(email);
+      setEmailCopied(true);
+      setTimeout(() => setEmailCopied(false), 2000);
+    } catch (err) {
+      console.error('Failed to copy email:', err);
+    }
+  };
+
+  const handlePhoneCall = () => {
+    window.location.href = 'tel:+2540119009000';
+  };
+
   return (
     <div className="min-h-screen" style={{ backgroundColor: '#F8F4E8' }}>
       <div className="container mx-auto px-4 sm:px-6 md:px-8 py-6 sm:py-8 md:py-12 lg:py-16">
@@ -643,11 +658,23 @@ export default function Contact() {
                 <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
                 <polyline points="22,6 12,13 2,6"></polyline>
               </svg>
-              <div>
+              <div className="flex-1">
                 <h3 className="font-semibold text-black mb-1 text-lg sm:text-lg">Email</h3>
-                <a href="mailto:info@ceciliakiogorafoundation.org" className="text-black text-base sm:text-base hover:text-black transition-colors break-all">
-                  info@ceciliakiogorafoundation.org
-                </a>
+                <div className="flex items-center gap-2">
+                  <span 
+                    onClick={() => handleCopyEmail('info@ceciliakiogorafoundation.org')}
+                    className="text-black text-base sm:text-base hover:text-black transition-colors break-all cursor-pointer flex items-center gap-2"
+                  >
+                    info@ceciliakiogorafoundation.org
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                  </span>
+                  {emailCopied && (
+                    <span className="text-white text-sm font-medium animate-pulse">Copied!</span>
+                  )}
+                </div>
               </div>
             </div>
 
@@ -655,11 +682,22 @@ export default function Contact() {
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DC2626" strokeWidth="2" className="flex-shrink-0 mt-1">
                 <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
               </svg>
-              <div>
+              <div className="flex-1">
                 <h3 className="font-semibold text-black mb-1 text-lg sm:text-lg">Phone</h3>
-                <a href="tel:+254700000000" className="text-black text-base sm:text-base hover:text-black transition-colors">
-                  (+254) 0119009000
-                </a>
+                <div className="flex items-center gap-2">
+                  <span className="text-black text-base sm:text-base transition-colors">
+                    (+254) 0119009000
+                  </span>
+                  <button
+                    onClick={handlePhoneCall}
+                    className="flex items-center gap-1 bg-black hover:bg-gray-800 text-white px-3 py-1 rounded-md transition-colors text-sm font-medium"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                    </svg>
+                    Call
+                  </button>
+                </div>
               </div>
             </div>
 
