@@ -633,7 +633,7 @@ export default function Contact() {
   };
 
   const handlePhoneCall = () => {
-    window.location.href = 'tel:+2540119009000';
+    window.location.href = 'tel:0119009000';
   };
 
   return (
