@@ -420,7 +420,7 @@ export default function Contact() {
         quillInstance.current = null;
       }
     };
-  }, [formData]);
+  }, []);
 
   const selectedCountry = countries.find(c => c.dialCode === formData.countryCode) || countries[0];
 
@@ -625,7 +625,7 @@ export default function Contact() {
     <div className="min-h-screen" style={{ backgroundColor: '#F8F4E8' }}>
       <div className="container mx-auto px-4 sm:px-6 md:px-8 py-6 sm:py-8 md:py-12 lg:py-16">
         <div className="bg-white rounded-lg shadow-lg p-4 sm:p-6 md:p-8 lg:p-10 mb-4 sm:mb-6 md:mb-8">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-black text-center">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl font-bold text-black text-center">
             Contact Us
           </h1>
         </div>
@@ -633,7 +633,7 @@ export default function Contact() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 md:gap-8">
         {/* Get in Touch Card */}
         <div className="bg-[#5F8F3A] rounded-lg shadow-lg p-4 sm:p-6 md:p-8 lg:p-10">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-black mb-4 sm:mb-6">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-4xl font-bold text-black mb-4 sm:mb-6">
             Get in Touch
           </h2>
           
@@ -644,8 +644,8 @@ export default function Contact() {
                 <polyline points="22,6 12,13 2,6"></polyline>
               </svg>
               <div>
-                <h3 className="font-semibold text-black mb-1 text-lg sm:text-xl">Email</h3>
-                <a href="mailto:info@ceciliakiogorafoundation.org" className="text-black text-base sm:text-lg hover:text-black transition-colors break-all">
+                <h3 className="font-semibold text-black mb-1 text-lg sm:text-lg">Email</h3>
+                <a href="mailto:info@ceciliakiogorafoundation.org" className="text-black text-base sm:text-base hover:text-black transition-colors break-all">
                   info@ceciliakiogorafoundation.org
                 </a>
               </div>
@@ -656,8 +656,8 @@ export default function Contact() {
                 <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
               </svg>
               <div>
-                <h3 className="font-semibold text-black mb-1 text-lg sm:text-xl">Phone</h3>
-                <a href="tel:+254700000000" className="text-black text-base sm:text-lg hover:text-black transition-colors">
+                <h3 className="font-semibold text-black mb-1 text-lg sm:text-lg">Phone</h3>
+                <a href="tel:+254700000000" className="text-black text-base sm:text-base hover:text-black transition-colors">
                   (+254) 0119009000
                 </a>
               </div>
@@ -669,8 +669,8 @@ export default function Contact() {
                 <circle cx="12" cy="10" r="3"></circle>
               </svg>
               <div>
-                <h3 className="font-semibold text-black mb-1 text-lg sm:text-xl">Location</h3>
-                <p className="text-black text-base sm:text-lg">
+                <h3 className="font-semibold text-black mb-1 text-lg sm:text-lg">Location</h3>
+                <p className="text-black text-base sm:text-base">
                   Spurmall, off Thika Superhighway<br />
                   First Floor F29<br />
                   Nairobi, Kenya
@@ -682,7 +682,7 @@ export default function Contact() {
 
         {/* Contact Form Card */}
         <div className="bg-white rounded-lg shadow-lg p-4 sm:p-6 md:p-8 lg:p-10">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-black mb-4 sm:mb-6">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-4xl font-bold text-black mb-4 sm:mb-6">
             Send us a Message
           </h2>
           
@@ -698,13 +698,13 @@ export default function Contact() {
                 value={formData.name}
                 onChange={handleInputChange}
                 required
-                className={`w-full px-3 sm:px-4 py-2 sm:py-3 border rounded-lg focus:ring-2 focus:border-transparent outline-none transition-all text-lg sm:text-xl ${
+                className={`w-full px-3 sm:px-4 py-2 sm:py-3 border rounded-lg focus:ring-2 focus:border-transparent outline-none transition-all text-base sm:text-lg ${
                   errors.name ? 'border-red-500 focus:ring-red-500' : 'border-gray-300 focus:ring-black'
                 }`}
                 placeholder="Your name"
               />
               {errors.name && (
-                <p className="mt-1 text-base sm:text-lg text-red-600">{errors.name}</p>
+                <p className="mt-1 text-base sm:text-base text-red-600">{errors.name}</p>
               )}
             </div>
 
@@ -719,13 +719,13 @@ export default function Contact() {
                 value={formData.email}
                 onChange={handleInputChange}
                 required
-                className={`w-full px-3 sm:px-4 py-2 sm:py-3 border rounded-lg focus:ring-2 focus:border-transparent outline-none transition-all text-lg sm:text-xl ${
+                className={`w-full px-3 sm:px-4 py-2 sm:py-3 border rounded-lg focus:ring-2 focus:border-transparent outline-none transition-all text-base sm:text-lg ${
                   errors.email ? 'border-red-500 focus:ring-red-500' : 'border-gray-300 focus:ring-black'
                 }`}
                 placeholder="your@email.com"
               />
               {errors.email && (
-                <p className="mt-1 text-base sm:text-lg text-red-600">{errors.email}</p>
+                <p className="mt-1 text-base sm:text-base text-red-600">{errors.email}</p>
               )}
               {showEmailSuggestions && !errors.email && (
                 <div className="mt-2 flex flex-wrap gap-2">
@@ -734,7 +734,7 @@ export default function Contact() {
                       key={suggestion}
                       type="button"
                       onClick={() => handleEmailSuggestion(suggestion)}
-                      className="px-2 py-1 sm:px-3 sm:py-1 bg-gray-100 hover:bg-gray-200 text-base sm:text-lg rounded transition-colors"
+                      className="px-2 py-1 sm:px-3 sm:py-1 bg-gray-100 hover:bg-gray-200 text-base sm:text-base rounded transition-colors"
                     >
                       {suggestion}
                     </button>
@@ -744,7 +744,7 @@ export default function Contact() {
             </div>
 
             <div>
-              <label htmlFor="phone" className="block text-base sm:text-lg font-medium text-black mb-1 sm:mb-2">
+              <label htmlFor="phone" className="block text-base sm:text-base font-medium text-black mb-1 sm:mb-2">
                 Phone Number
               </label>
               <div className="flex gap-2 flex-col sm:flex-row">
@@ -755,10 +755,10 @@ export default function Contact() {
                     className="w-full px-2 sm:px-3 py-2 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-transparent outline-none transition-all bg-white flex items-center justify-between"
                   >
                     <span className="flex items-center gap-2">
-                      <ReactCountryFlag countryCode={selectedCountry.code} svg className="w-6 h-6 sm:w-7 sm:h-7" />
-                      <span className="text-base sm:text-lg">+{selectedCountry.dialCode}</span>
+                      <ReactCountryFlag countryCode={selectedCountry.code} svg className="w-5 h-5 sm:w-6 sm:h-6" />
+                      <span className="text-base sm:text-base">+{selectedCountry.dialCode}</span>
                     </span>
-                    <svg className={`w-5 h-5 sm:w-6 sm:h-6 transition-transform ${isCountryDropdownOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className={`w-4 h-4 sm:w-5 sm:h-5 transition-transform ${isCountryDropdownOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                     </svg>
                   </button>
@@ -771,7 +771,7 @@ export default function Contact() {
                           placeholder="Search country..."
                           value={searchTerm}
                           onChange={(e) => setSearchTerm(e.target.value)}
-                          className="w-full px-2 sm:px-3 py-1 sm:py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-transparent outline-none text-base sm:text-lg"
+                          className="w-full px-2 sm:px-3 py-1 sm:py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-transparent outline-none text-base sm:text-base"
                         />
                       </div>
                       <div className="max-h-48 overflow-y-auto">
@@ -786,9 +786,9 @@ export default function Contact() {
                             }}
                             className="w-full px-3 py-2 hover:bg-gray-100 flex items-center gap-2 text-left transition-colors"
                           >
-                            <ReactCountryFlag countryCode={country.code} svg className="w-6 h-6 sm:w-7 sm:h-7" />
-                            <span className="text-base sm:text-lg">{country.name}</span>
-                            <span className="text-base text-gray-500 ml-auto">+{country.dialCode}</span>
+                            <ReactCountryFlag countryCode={country.code} svg className="w-5 h-5 sm:w-6 sm:h-6" />
+                            <span className="text-base sm:text-base">{country.name}</span>
+                            <span className="text-base sm:text-base text-gray-500 ml-auto">+{country.dialCode}</span>
                           </button>
                         ))}
                       </div>
@@ -801,14 +801,14 @@ export default function Contact() {
                   name="phone"
                   value={formData.phone}
                   onChange={handleInputChange}
-                  className="flex-1 w-full px-3 sm:px-4 py-2 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-transparent outline-none transition-all text-lg sm:text-xl"
+                  className="flex-1 w-full px-3 sm:px-4 py-2 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-transparent outline-none transition-all text-base sm:text-lg"
                   placeholder={getPhonePlaceholder(formData.countryCode)}
                 />
               </div>
             </div>
 
             <div>
-              <label htmlFor="subject" className="block text-base sm:text-lg font-medium text-black mb-1 sm:mb-2">
+              <label htmlFor="subject" className="block text-base sm:text-base font-medium text-black mb-1 sm:mb-2">
                 Subject
               </label>
               <input
@@ -818,13 +818,13 @@ export default function Contact() {
                 value={formData.subject}
                 onChange={handleInputChange}
                 required
-                className="w-full px-3 sm:px-4 py-2 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-transparent outline-none transition-all text-lg sm:text-xl"
+                className="w-full px-3 sm:px-4 py-2 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-transparent outline-none transition-all text-base sm:text-lg"
                 placeholder="Message subject"
               />
             </div>
 
             <div>
-              <label htmlFor="category" className="block text-base sm:text-lg font-medium text-black mb-1 sm:mb-2">
+              <label htmlFor="category" className="block text-base sm:text-base font-medium text-black mb-1 sm:mb-2">
                 Category
               </label>
               <select
@@ -833,7 +833,7 @@ export default function Contact() {
                 value={formData.category}
                 onChange={handleInputChange}
                 required
-                className="w-full px-3 sm:px-4 py-2 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-transparent outline-none transition-all bg-white text-lg sm:text-xl"
+                className="w-full px-3 sm:px-4 py-2 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-transparent outline-none transition-all bg-white text-base sm:text-lg"
               >
                 <option value="">Select a category</option>
                 <option value="general">General Inquiry</option>
@@ -846,7 +846,7 @@ export default function Contact() {
             </div>
 
             <div>
-              <label htmlFor="message" className="block text-base sm:text-lg font-medium text-black mb-1 sm:mb-2">
+              <label htmlFor="message" className="block text-base sm:text-base font-medium text-black mb-1 sm:mb-2">
                 Message
               </label>
               <div className="min-h-[120px] sm:min-h-[150px] md:min-h-[180px]">
@@ -856,7 +856,7 @@ export default function Contact() {
 
             <button
               type="submit"
-              className="w-full bg-black text-white py-2 sm:py-3 md:py-4 rounded-lg font-semibold hover:bg-gray-800 transition-colors text-lg sm:text-xl"
+              className="w-full bg-black text-white py-2 sm:py-3 md:py-4 rounded-lg font-semibold hover:bg-gray-800 transition-colors text-base sm:text-lg"
             >
               Send Message
             </button>

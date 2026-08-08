@@ -207,9 +207,9 @@ return (
             </nav>
             <div ref={menuInfoItemsRef} className="menu-info text-left w-full pb-2 sm:pb-3 md:pb-1 opacity-0 self-start">
                 <p className="text-lg sm:text-5xl md:text-sm text-purple-600 mb-1 uppercase tracking-wider">GET IN TOUCH</p>
-                <p className="text-lg sm:text-5xl md:text-sm font-bold hover:opacity-70 transition-opacity w-full">hello@thececiliafoundation.org</p>
-                <p className="text-lg sm:text-5xl md:text-sm font-bold hover:opacity-70 transition-opacity w-full">+32 (0)9 335 33 33</p>
-                <p className="text-lg sm:text-5xl md:text-sm hover:opacity-70 transition-opacity mt-1 w-full">Nairobi Kenya</p>
+                <p className="text-lg sm:text-5xl md:text-sm font-bold hover:opacity-70 transition-opacity w-full">info@ceciliakiogorafoundation.org</p>
+                <p className="text-lg sm:text-5xl md:text-sm font-bold hover:opacity-70 transition-opacity w-full">(+254) 0119009000</p>
+                <p className="text-lg sm:text-5xl md:text-sm hover:opacity-70 transition-opacity mt-1 w-full">Spurmall, off Thika Superhighway, First Floor F29, Nairobi, Kenya</p>
             </div>
             <svg ref={menuBgSvgRef} className="absolute top-0 left-0 w-full h-full pointer-events-none z-[-1]" viewBox="0 0 100 100" preserveAspectRatio="none">
                 <path ref={menuBgRef} id="menu-path" fill="white" d="M100,100 L0,100 L0,0 L100,0 Z"/>
