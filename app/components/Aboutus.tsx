@@ -11,13 +11,13 @@ export default function Aboutus() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mt-6 sm:mt-8">
           <div className="bg-white rounded-lg shadow-lg p-4 sm:p-6">
             <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-black mb-2 sm:mb-3">Our Mission</h2>
-            <p className="text-sm sm:text-base text-gray-600">
+            <p className="text-sm sm:text-base text-gray-800">
               Empowering communities through education, healthcare, and sustainable development initiatives.
             </p>
           </div>
           <div className="bg-white rounded-lg shadow-lg p-4 sm:p-6">
             <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-black mb-2 sm:mb-3">Our Vision</h2>
-            <p className="text-sm sm:text-base text-gray-600">
+            <p className="text-sm sm:text-base text-gray-800">
               Creating a world where every individual has access to opportunities for growth and prosperity.
             </p>
           </div>

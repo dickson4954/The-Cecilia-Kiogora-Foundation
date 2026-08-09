@@ -17,7 +17,7 @@ export default function Ourteam() {
               </svg>
             </div>
             <h2 className="text-base sm:text-lg md:text-xl font-bold text-black mb-1">Cecilia Kiogora</h2>
-            <p className="text-xs sm:text-sm text-gray-600">Founder & CEO</p>
+            <p className="text-xs sm:text-sm text-gray-800">Founder & CEO</p>
           </div>
           <div className="bg-white rounded-lg shadow-lg p-4 sm:p-6 text-center">
             <div className="w-16 h-16 sm:w-20 sm:h-20 bg-gray-200 rounded-full mx-auto mb-3 sm:mb-4 flex items-center justify-center">
@@ -27,7 +27,7 @@ export default function Ourteam() {
               </svg>
             </div>
             <h2 className="text-base sm:text-lg md:text-xl font-bold text-black mb-1">John Doe</h2>
-            <p className="text-xs sm:text-sm text-gray-600">Program Director</p>
+            <p className="text-xs sm:text-sm text-gray-800">Program Director</p>
           </div>
           <div className="bg-white rounded-lg shadow-lg p-4 sm:p-6 text-center">
             <div className="w-16 h-16 sm:w-20 sm:h-20 bg-gray-200 rounded-full mx-auto mb-3 sm:mb-4 flex items-center justify-center">
@@ -37,7 +37,7 @@ export default function Ourteam() {
               </svg>
             </div>
             <h2 className="text-base sm:text-lg md:text-xl font-bold text-black mb-1">Jane Smith</h2>
-            <p className="text-xs sm:text-sm text-gray-600">Operations Manager</p>
+            <p className="text-xs sm:text-sm text-gray-800">Operations Manager</p>
           </div>
         </div>
       </div>

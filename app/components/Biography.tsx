@@ -10,10 +10,10 @@ export default function Biography() {
         </p>
         <div className="bg-white rounded-lg shadow-lg p-4 sm:p-6 md:p-8">
           <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-black mb-3 sm:mb-4">Our Founder</h2>
-          <p className="text-sm sm:text-base text-gray-600 mb-4">
+          <p className="text-sm sm:text-base text-gray-800 mb-4">
             Cecilia Kiogora is a passionate advocate for community development and social change. Her journey began with a simple vision: to create sustainable solutions for the challenges facing communities in Kenya and beyond.
           </p>
-          <p className="text-sm sm:text-base text-gray-600">
+          <p className="text-sm sm:text-base text-gray-800">
             Through dedication, perseverance, and unwavering commitment, she has transformed this vision into reality, establishing The Cecilia Kiogora Foundation as a beacon of hope and opportunity for countless individuals.
           </p>
         </div>

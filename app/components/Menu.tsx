@@ -189,13 +189,15 @@ return (
         <div ref={menuRef} className={`menu absolute h-[calc(100dvh-2.5rem)] sm:h-[calc(100dvh-4rem)] md:h-[calc(100dvh-5rem)] w-full p-[0.75rem] sm:p-[1.5rem] md:p-[2rem] flex flex-col justify-between text-black z-10 ${isOpen ? 'pointer-events-all opacity-100' : 'pointer-events-none opacity-0'}`}>
             <div className="flex justify-between items-start w-full">
                 <div ref={logoRef} className="logo w-[3.5rem] sm:w-[5rem] md:w-[6rem] p-0.5 mb-6 sm:mb-10 md:mb-4 opacity-0 self-start">
-                    <Image 
-                        src="/image.png" 
-                        alt="The Cecilia Kiogora Foundation Logo"
-                        width={200}
-                        height={80}
-                        className="w-full h-auto"
-                    />
+                    <Link href="/" onClick={() => setIsOpen(false)}>
+                        <Image 
+                            src="/image.png" 
+                            alt="The Cecilia Kiogora Foundation Logo"
+                            width={200}
+                            height={80}
+                            className="w-full h-auto"
+                        />
+                    </Link>
                 </div>
             </div>
             <nav ref={navRef} className="menu-links flex-1 flex flex-col justify-start items-start sm:items-center text-[clamp(2.5rem,10vw,3.5rem)] sm:text-[clamp(2rem,4vw,3rem)] md:text-[clamp(1.5rem,2.5vw,2rem)] leading-[1.1] w-full opacity-0">
@@ -207,7 +209,7 @@ return (
                 <Link href="/ourteam" onClick={() => setIsOpen(false)} className="font-bold hover:opacity-70 transition-opacity">our team</Link>
             </nav>
             <div ref={menuInfoItemsRef} className="menu-info text-left w-full pb-2 sm:pb-3 md:pb-1 opacity-0 self-start">
-                <p className="text-lg sm:text-5xl md:text-sm text-purple-600 mb-1 uppercase tracking-wider">GET IN TOUCH</p>
+                <p className="text-lg sm:text-5xl md:text-sm text-[#0B5A36] font-bold mb-1 uppercase tracking-wider">GET IN TOUCH</p>
                 <p className="text-lg sm:text-5xl md:text-sm font-bold hover:opacity-70 transition-opacity w-full">info@ceciliakiogorafoundation.org</p>
                 <p className="text-lg sm:text-5xl md:text-sm font-bold hover:opacity-70 transition-opacity w-full">(+254) 0119009000</p>
                 <p className="text-lg sm:text-5xl md:text-sm hover:opacity-70 transition-opacity mt-1 w-full">Spurmall, off Thika Superhighway, First Floor F29, Nairobi, Kenya</p>

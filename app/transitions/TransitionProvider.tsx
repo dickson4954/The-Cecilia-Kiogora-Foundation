@@ -1,33 +1,47 @@
 "use client";
-import { useRef, useEffect } from "react";
+import { useRef, useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { TransitionRouter } from "next-transition-router";
 import gsap from "gsap";
 
 export default function TransitionProvider({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
   const svgRef = useRef<SVGSVGElement | null>(null);
   const pathsRef = useRef<SVGPathElement[] | []>([]);
+  const [isTransitioning, setIsTransitioning] = useState(false);
 
   useEffect(() => {
     if (!svgRef.current) return;
     pathsRef.current = Array.from(svgRef.current.querySelectorAll('path'));
 
-    // Hide paths initially by setting offset to length
+    // Initialize paths - set them to hidden state initially
     pathsRef.current.forEach((path) => {
         const length = path.getTotalLength();
         path.style.strokeDasharray = length.toString();
         path.style.strokeDashoffset = length.toString();
     });
    }, []);
+
+  // Skip transition on homepage
+  if (pathname === "/") {
+    return <>{children}</>;
+  }
   
     return (
     <TransitionRouter auto
     
     leave={(next) => {
+  setIsTransitioning(true);
   const tl = gsap.timeline({ onComplete: next });
 
   pathsRef.current.forEach((path, index) => {
-    tl.to(
+    const length = path.getTotalLength();
+    tl.fromTo(
       path,
+      {
+        strokeDashoffset: length,
+        strokeWidth: 200,
+      },
       {
         strokeDashoffset: 0,
         attr: { "stroke-width": 1500 },
@@ -41,35 +55,40 @@ export default function TransitionProvider({ children }: { children: React.React
   });
 
   return () => tl.kill();
-}}
+  }}
 
 enter={(next) => {
-  const tl = gsap.timeline({ onComplete: next });
+  const tl = gsap.timeline({ 
+    onComplete: () => {
+      setIsTransitioning(false);
+      next();
+    }
+  });
 
   pathsRef.current.forEach((path, index) => {
     const length = path.getTotalLength();
 
-    tl.to(
+    tl.fromTo(
       path,
       {
-        strokeDashoffset: -length,
-        attr: { "stroke-width": 1500 },
+        strokeDashoffset: 0,
         strokeWidth: 1500,
+      },
+      {
+        strokeDashoffset: -length,
+        strokeWidth: 200,
         duration: 2,
         ease: "power3.inOut",
         force3D: true,
-        onComplete: () => {
-          gsap.set(path, { strokeDashoffset: length, strokeWidth: 200, force3D: true });
-        },
       },
       index * 0.15,
     );
   });
 
   return () => tl.kill();
-}}>
+  }}>
 
-      <div className="transition-svg"> 
+      <div className={`transition-svg ${isTransitioning ? 'opacity-100' : 'opacity-0'}`}> 
         <svg
           ref={svgRef}
           viewBox="0 0 2453 2535"

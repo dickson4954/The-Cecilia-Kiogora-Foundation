@@ -17,7 +17,7 @@ export default function Whatwedo() {
               </svg>
             </div>
             <h2 className="text-base sm:text-lg md:text-xl font-bold text-black mb-2">Education</h2>
-            <p className="text-xs sm:text-sm text-gray-600">
+            <p className="text-xs sm:text-sm text-gray-800">
               Providing educational opportunities and resources to underprivileged communities.
             </p>
           </div>
@@ -28,7 +28,7 @@ export default function Whatwedo() {
               </svg>
             </div>
             <h2 className="text-base sm:text-lg md:text-xl font-bold text-black mb-2">Healthcare</h2>
-            <p className="text-xs sm:text-sm text-gray-600">
+            <p className="text-xs sm:text-sm text-gray-800">
               Ensuring access to quality healthcare services for communities in need.
             </p>
           </div>
@@ -39,7 +39,7 @@ export default function Whatwedo() {
               </svg>
             </div>
             <h2 className="text-base sm:text-lg md:text-xl font-bold text-black mb-2">Community Development</h2>
-            <p className="text-xs sm:text-sm text-gray-600">
+            <p className="text-xs sm:text-sm text-gray-800">
               Building sustainable communities through infrastructure and economic empowerment.
             </p>
           </div>

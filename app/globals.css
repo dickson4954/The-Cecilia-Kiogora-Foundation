@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --transition-stroke-1: #EEE6D2;
-  --transition-stroke-2: #FFFFFF;
+  --transition-stroke-1: #5F8F3A;
+  --transition-stroke-2: #EEE6D2;
 }
 
 .transition-svg {
@@ -13,6 +13,7 @@
   height: 100vh;
   pointer-events: none;
   z-index: 99999;
+  transition: opacity 0.3s ease;
 }
 
 .transition-svg svg {
@@ -22,6 +23,6 @@
 
 
 body {
- 
- 
+  background-color: #ffffff;
+  color: #000000;
 }

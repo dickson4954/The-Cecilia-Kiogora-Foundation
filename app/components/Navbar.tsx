@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 
 interface NavbarProps {
     isOpen: boolean;
@@ -13,13 +14,15 @@ export default function Navbar({ isOpen, setIsOpen }: NavbarProps){
       
         {!isOpen && (
             <div className="flex items-center">
-                <Image 
-                    src="/image.png" 
-                    alt="The Cecilia Kiogora Foundation Logo"
-                    width={200}
-                    height={80}
-                    className="h-10 sm:h-12 md:h-20 w-auto"
-                />
+                <Link href="/">
+                    <Image 
+                        src="/image.png" 
+                        alt="The Cecilia Kiogora Foundation Logo"
+                        width={200}
+                        height={80}
+                        className="h-10 sm:h-12 md:h-20 w-auto"
+                    />
+                </Link>
             </div>
         )}
 
