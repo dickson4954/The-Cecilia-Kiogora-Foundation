@@ -384,40 +384,61 @@ export default function Contact() {
 
   // Initialize Quill editor
   useEffect(() => {
-    if (typeof window !== 'undefined' && quillRef.current && !quillInstance.current) {
-      const initializeQuill = async () => {
-        const QuillModule = await import('quill');
-        const Quill = QuillModule.default;
-        
-        quillInstance.current = new Quill(quillRef.current!, {
-          theme: 'snow',
-          placeholder: 'Write your message here...',
-          modules: {
-            toolbar: [
-              [{ 'header': [1, 2, 3, false] }],
-              ['bold', 'italic', 'underline', 'strike'],
-              [{ 'list': 'ordered'}, { 'list': 'bullet' }],
-              [{ 'color': [] }, { 'background': [] }],
-              ['clean']
-            ]
-          }
-        });
+    let mounted = true;
 
+    const initializeQuill = async () => {
+      if (!mounted || !quillRef.current) return;
+
+      // Properly destroy existing Quill instance
+      if (quillInstance.current) {
+        quillInstance.current.off('text-change');
+        quillInstance.current = null;
+      }
+
+      // Clear the container completely
+      if (quillRef.current) {
+        quillRef.current.innerHTML = '';
+      }
+
+      const QuillModule = await import('quill');
+      const Quill = QuillModule.default;
+      
+      if (!mounted || !quillRef.current) return;
+
+      quillInstance.current = new Quill(quillRef.current, {
+        theme: 'snow',
+        placeholder: 'Write your message here...',
+        modules: {
+          toolbar: [
+            [{ 'header': [1, 2, 3, false] }],
+            ['bold', 'italic', 'underline', 'strike'],
+            [{ 'list': 'ordered'}, { 'list': 'bullet' }],
+            [{ 'color': [] }, { 'background': [] }],
+            ['clean']
+          ]
+        }
+      });
+
+      if (quillInstance.current && mounted) {
         quillInstance.current.on('text-change', () => {
-          if (quillInstance.current) {
+          if (quillInstance.current && mounted) {
             setFormData({
               ...formDataRef.current,
               message: quillInstance.current.root.innerHTML
             });
           }
         });
-      };
+      }
+    };
 
+    if (typeof window !== 'undefined') {
       initializeQuill();
     }
 
     return () => {
+      mounted = false;
       if (quillInstance.current) {
+        quillInstance.current.off('text-change');
         quillInstance.current = null;
       }
     };
@@ -636,6 +657,10 @@ export default function Contact() {
     window.location.href = 'tel:0119009000';
   };
 
+  const handleOpenInMaps = () => {
+    window.open('https://maps.app.goo.gl/KtBeyraNogpvyycs8', '_blank');
+  };
+
   return (
     <div className="min-h-screen" style={{ backgroundColor: '#F8F4E8' }}>
       <div className="container mx-auto px-4 sm:px-6 md:px-8 py-6 sm:py-8 md:py-12 lg:py-16">
@@ -706,13 +731,32 @@ export default function Contact() {
                 <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                 <circle cx="12" cy="10" r="3"></circle>
               </svg>
-              <div>
+              <div className="flex-1">
                 <h3 className="font-semibold text-black mb-1 text-lg sm:text-lg">Location</h3>
-                <p className="text-black text-base sm:text-base">
+                <p className="text-black text-base sm:text-base mb-2">
                   Spurmall, off Thika Superhighway<br />
                   First Floor F29<br />
                   Nairobi, Kenya
                 </p>
+                <button
+                  onClick={handleOpenInMaps}
+                  className="flex items-center gap-2 bg-black hover:bg-gray-800 text-white px-4 py-2 rounded-md transition-colors text-sm font-medium mb-4"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+                  </svg>
+                  Open in Maps
+                </button>
+                <div className="w-full h-64 sm:h-72 md:h-80 rounded-lg overflow-hidden border-2 border-gray-200">
+                  <iframe
+                    src="https://maps.google.com/maps?q=Spur+Mall+Ruiru+Thika+Superhighway&t=&z=13&ie=UTF8&iwloc=&output=embed"
+                    width="100%"
+                    height="100%"
+                    style={{ border: 0 }}
+                    allowFullScreen
+                    loading="lazy"
+                  ></iframe>
+                </div>
               </div>
             </div>
           </div>

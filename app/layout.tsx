@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import Navigation from "./components/Navigation";
 import Footer from "./components/Footer";
+import TransitionProvider from "./transitions/TransitionProvider";
 
 const powerGrotesque = localFont({
   src: [
@@ -33,8 +34,10 @@ export default function RootLayout({
       </head>
       <body className={`${powerGrotesque.variable} antialiased`} style={{ fontFamily: 'var(--font-power-grotesque)' }}>
         <Navigation />
-        <main className="min-h-screen pt-12 sm:pt-16 md:pt-20 bg-[#5F8F3A]">
-          {children}
+        <main className="min-h-screen pt-12 sm:pt-16 md:pt-20">
+          <TransitionProvider>
+            {children}
+          </TransitionProvider>
         </main>
         <Footer />
       </body>

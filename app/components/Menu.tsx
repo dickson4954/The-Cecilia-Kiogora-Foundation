@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { SplitText } from 'gsap/SplitText';
 import Image from 'next/image';
+import Link from 'next/link';
 
 interface MenuProps {
     isOpen: boolean;
@@ -198,12 +199,12 @@ return (
                 </div>
             </div>
             <nav ref={navRef} className="menu-links flex-1 flex flex-col justify-start items-start sm:items-center text-[clamp(2.5rem,10vw,3.5rem)] sm:text-[clamp(2rem,4vw,3rem)] md:text-[clamp(1.5rem,2.5vw,2rem)] leading-[1.1] w-full opacity-0">
-                <a href="/" className="font-bold hover:opacity-70 transition-opacity mb-1 relative"> home</a>
-                <a href="/aboutus" className="font-bold hover:opacity-70 transition-opacity mb-1">about us</a>
-                <a href="/contact" className="font-bold hover:opacity-70 transition-opacity mb-1">contact</a>
-                <a href="/biography" className="font-bold hover:opacity-70 transition-opacity mb-1">biography</a>
-                <a href="/whatwedo" className="font-bold hover:opacity-70 transition-opacity mb-1 relative">what we do</a>
-                <a href="/ourteam" className="font-bold hover:opacity-70 transition-opacity">our team</a>
+                <Link href="/" onClick={() => setIsOpen(false)} className="font-bold hover:opacity-70 transition-opacity mb-1 relative"> home</Link>
+                <Link href="/aboutus" onClick={() => setIsOpen(false)} className="font-bold hover:opacity-70 transition-opacity mb-1">about us</Link>
+                <Link href="/contact" onClick={() => setIsOpen(false)} className="font-bold hover:opacity-70 transition-opacity mb-1">contact</Link>
+                <Link href="/biography" onClick={() => setIsOpen(false)} className="font-bold hover:opacity-70 transition-opacity mb-1">biography</Link>
+                <Link href="/whatwedo" onClick={() => setIsOpen(false)} className="font-bold hover:opacity-70 transition-opacity mb-1 relative">what we do</Link>
+                <Link href="/ourteam" onClick={() => setIsOpen(false)} className="font-bold hover:opacity-70 transition-opacity">our team</Link>
             </nav>
             <div ref={menuInfoItemsRef} className="menu-info text-left w-full pb-2 sm:pb-3 md:pb-1 opacity-0 self-start">
                 <p className="text-lg sm:text-5xl md:text-sm text-purple-600 mb-1 uppercase tracking-wider">GET IN TOUCH</p>
