@@ -22,6 +22,18 @@ export default function TransitionProvider({ children }: { children: React.React
     });
    }, []);
 
+  useEffect(() => {
+    if (!svgRef.current) return;
+    pathsRef.current = Array.from(svgRef.current.querySelectorAll('path'));
+
+    // Re-initialize paths on pathname change
+    pathsRef.current.forEach((path) => {
+        const length = path.getTotalLength();
+        path.style.strokeDasharray = length.toString();
+        path.style.strokeDashoffset = length.toString();
+    });
+   }, [pathname]);
+
   // Skip transition on homepage
   if (pathname === "/") {
     return <>{children}</>;
@@ -46,11 +58,11 @@ export default function TransitionProvider({ children }: { children: React.React
         strokeDashoffset: 0,
         attr: { "stroke-width": 1500 },
         strokeWidth: 1500,
-        duration: 2,
+        duration: 1.5,
         ease: "power3.inOut",
         force3D: true,
       },
-      index * 0.15,
+      index * 0.1,
     );
   });
 
@@ -77,11 +89,11 @@ enter={(next) => {
       {
         strokeDashoffset: -length,
         strokeWidth: 200,
-        duration: 2,
+        duration: 1.5,
         ease: "power3.inOut",
         force3D: true,
       },
-      index * 0.15,
+      index * 0.1,
     );
   });
 

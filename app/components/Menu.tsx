@@ -83,21 +83,21 @@ export default function menu({ isOpen, setIsOpen }: MenuProps){
                 });
 
                 tl.to(menuBg, {
-                    duration: 0.5,
+                    duration: 1,
                     attr: { d: OPEN_BULGE },
                     ease: "power4.in",
-                }).to(menuBg, { duration: 0.5, attr: { d: OPEN_FULL }, ease: "power4.out" })
-                .to(logoRef.current, { duration: 0.1, opacity: 1, ease: "none" }, "-=.75")
-                .to(navRef.current, { duration: 0.1, opacity: 1, ease: "none" }, "-=.75");
+                }).to(menuBg, { duration: 1, attr: { d: OPEN_FULL }, ease: "power4.out" })
+                .to(logoRef.current, { duration: 0.5, opacity: 1, ease: "none" }, "-=1.5")
+                .to(navRef.current, { duration: 0.5, opacity: 1, ease: "none" }, "-=1.5");
 
                 if (menuInfoItems) {
                     tl.to(menuInfoItems, {
-                        duration: 0.75,
+                        duration: 1,
                         opacity: 1,
                         y: 0,
                         ease: "power3.out",
-                        stagger: 0.075,
-                    }, "-=.35");
+                        stagger: 0.1,
+                    }, "-=0.5");
                 }
 
                 const menuLinksChars = splits.flatMap((s) => s.chars);
@@ -108,20 +108,20 @@ export default function menu({ isOpen, setIsOpen }: MenuProps){
                         duration: 1.5,
                         x: "0%",
                         ease: "elastic.out(1, 0.25)",
-                        stagger: 0.01,
+                        stagger: 0.05,
                     },
-                    0.45,
+                    1,
                 );
 
                 tl.to(
                     menuLinksChars,
                     {
-                        duration: 0.75,
+                        duration: 1,
                         opacity: 1,
                         ease: "power2.out",
-                        stagger: 0.01,
+                        stagger: 0.05,
                     },
-                    0.45,
+                    1,
                 );
             }
         } else {
@@ -163,19 +163,19 @@ export default function menu({ isOpen, setIsOpen }: MenuProps){
                 });
 
                 tl.to(menuBg, {
-                    duration: 0.5,
+                    duration: 1,
                     attr: { d: CLOSE_BULGE },
                     ease: "power3.in",
-                }).to(menuBg, { duration: 0.5, attr: { d: CLOSE_HIDDEN }, ease: "power3.out" })
-                .to(logoRef.current, { duration: 0.3, opacity: 0, ease: "power2.out" }, 0)
+                }).to(menuBg, { duration: 1, attr: { d: CLOSE_HIDDEN }, ease: "power3.out" })
+                .to(logoRef.current, { duration: 0.5, opacity: 0, ease: "power2.out" }, 0)
                 .to(menuLinksChars, {
-                    duration: 0.3,
+                    duration: 1,
                     opacity: 0,
                     x: "-750%",
                     ease: "power2.in",
                 }, 0)
                 .to(menuInfoItems, {
-                    duration: 0.3,
+                    duration: 1,
                     opacity: 0,
                     y: 100,
                     ease: "power2.out",

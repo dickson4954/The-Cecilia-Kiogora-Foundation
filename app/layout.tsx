@@ -4,6 +4,7 @@ import "./globals.css";
 import Navigation from "./components/Navigation";
 import Footer from "./components/Footer";
 import TransitionProvider from "./transitions/TransitionProvider";
+import SmoothScroll from "./components/SmoothScroll";
 
 const powerGrotesque = localFont({
   src: [
@@ -33,6 +34,7 @@ export default function RootLayout({
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </head>
       <body className={`${powerGrotesque.variable} antialiased`} style={{ fontFamily: 'var(--font-power-grotesque)' }}>
+        <SmoothScroll />
         <Navigation />
         <main className="min-h-screen pt-12 sm:pt-16 md:pt-20">
           <TransitionProvider>
