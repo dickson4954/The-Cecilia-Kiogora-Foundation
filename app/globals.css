@@ -1,6 +1,12 @@
 @import "tailwindcss";
 
 :root {
+  --color-dark-green: #0B5A36;
+  --color-medium-green: #0F8E4B;
+  --color-light-green: #7BC043;
+  --color-olive: #5F8F3A;
+  --color-cream: #F8F4E8;
+  --color-beige: #EEE6D2;
   --transition-stroke-1: #5F8F3A;
   --transition-stroke-2: #EEE6D2;
 }
@@ -25,4 +31,82 @@
 body {
   background-color: #ffffff;
   color: #000000;
+}
+
+.sticky-cards {
+  perspective: 850px;
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 300px;
+  height: 300px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  padding: 2.5rem;
+  border-radius: 1rem;
+  transform-origin: center center;
+  will-change: transform;
+  color: #fff;
+  margin: 0;
+}
+
+.card .col {
+  flex: 1;
+  height: 100%;
+}
+
+.card .col:nth-child(1) {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.5rem;
+}
+
+.card .col:nth-child(2) {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0.5rem;
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+#card-1 {
+  background-color: var(--color-dark-green);
+  z-index: 5;
+}
+
+#card-2 {
+  background-color: var(--color-medium-green);
+  z-index: 4;
+}
+
+#card-3 {
+  background-color: var(--color-light-green);
+  z-index: 3;
+}
+
+@media (max-width: 1000px) {
+  .sticky-cards {
+    position: relative;
+    padding: 1rem;
+  }
+
+  .sticky-cards .card {
+    position: absolute;
+    width: calc(100% - 2rem);
+    height: auto;
+    min-height: 200px;
+    flex-direction: column;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .card .col {
+    width: 100%;
+  }
 }
