@@ -662,7 +662,7 @@ export default function Contact() {
   };
 
   return (
-    <div className="min-h-screen" style={{ backgroundColor: '#F8F4E8' }}>
+    <main className="min-h-screen" style={{ backgroundColor: '#F8F4E8' }}>
       <div className="container mx-auto px-4 sm:px-6 md:px-8 py-6 sm:py-8 md:py-12 lg:py-16">
         <div className="bg-white rounded-lg shadow-lg p-4 sm:p-6 md:p-8 lg:p-10 mb-4 sm:mb-6 md:mb-8">
           <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl font-bold text-black text-center">
@@ -946,6 +946,6 @@ export default function Contact() {
         </div>
       </div>
       </div>
-    </div>
+    </main>
   );
 }
