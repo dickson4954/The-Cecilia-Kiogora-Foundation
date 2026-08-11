@@ -28,6 +28,12 @@ export default function Navbar({ isOpen, setIsOpen }: NavbarProps){
 
        
         <div className="flex items-center gap-2 sm:gap-3 ml-auto">
+            <Link 
+                href="/donate"
+                className="bg-black text-white px-4 py-2 sm:px-6 sm:py-2 md:px-8 md:py-3 rounded-full text-sm sm:text-base md:text-lg font-medium hover:bg-gray-800 transition-colors"
+            >
+                Donate now
+            </Link>
             {isOpen ? (
                 <button
                     onClick={() => setIsOpen(false)}
