@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import Navigation from "./components/Navigation";
 import Footer from "./components/Footer";
+import FoundationSection from "./components/FoundationSection";
 import TransitionProvider from "./transitions/TransitionProvider";
 import SmoothScroll from "./components/SmoothScroll";
 
@@ -41,6 +42,7 @@ export default function RootLayout({
             {children}
           </TransitionProvider>
         </main>
+        <FoundationSection />
         <Footer />
       </body>
     </html>

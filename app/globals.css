@@ -110,3 +110,142 @@ body {
     width: 100%;
   }
 }
+
+/* Services Section Styles */
+.services {
+  position: relative;
+  min-height: 100vh;
+}
+
+.u-section {
+  padding: 4rem 0;
+}
+
+.headline h2 {
+  line-height: 1.2;
+}
+
+.c-tiles-stack {
+  position: relative;
+  min-height: 600px;
+}
+
+.tiles_stack_wrapper {
+  position: relative;
+}
+
+.tiles_stack_list {
+  position: relative;
+  height: 600px;
+}
+
+.tiles_stack_item {
+  position: absolute;
+  width: 100%;
+  max-width: 400px;
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease;
+}
+
+.service-card {
+  position: relative;
+  color: white;
+  min-height: 500px;
+  display: flex;
+  flex-direction: column;
+}
+
+.service-card-link {
+  z-index: 10;
+}
+
+.service-card-title {
+  position: relative;
+  z-index: 20;
+}
+
+.service-card-desc {
+  line-height: 1.6;
+}
+
+.service-card-content {
+  flex-grow: 1;
+}
+
+.service-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+}
+
+.service-gallery-item {
+  border-radius: 0.5rem;
+  overflow: hidden;
+  aspect-ratio: 16/9;
+}
+
+.service-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.author_pic {
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.text-youth {
+  color: #1a1a1a;
+}
+
+/* Custom Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: #e0e0e0;
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #a0a0a0;
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #808080;
+}
+
+/* Hide scrollbar */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .tiles_stack_list {
+    height: auto;
+    padding-bottom: 2rem;
+  }
+
+  .tiles_stack_item {
+    position: relative;
+    max-width: 100%;
+    margin-bottom: 1rem;
+    transform: none !important;
+  }
+
+  .service-card {
+    min-height: auto;
+  }
+}
