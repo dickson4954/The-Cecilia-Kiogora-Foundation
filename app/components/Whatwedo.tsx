@@ -1,47 +1,27 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
-import Lenis from '@studio-freight/lenis';
 
 export default function Whatwedo() {
-  const containerRef = useRef<HTMLDivElement>(null);
-
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
-
-    const lenis = new Lenis();
-
-    lenis.on("scroll", ScrollTrigger.update);
-
-    gsap.ticker.add((time) => {
-      lenis.raf(time * 1000);
-    });
-
-    gsap.ticker.lagSmoothing(0);
 
     // Delay to ensure DOM is fully rendered
     setTimeout(() => {
       const cards = document.querySelectorAll(".sticky-cards .card");
-      const totalCards = cards.length;
-      const segmentSize = 1 / totalCards;
 
-      cards.forEach((card, i) => {
-        console.log('Setting card', i, card);
+      cards.forEach((card) => {
         gsap.set(card, {
           opacity: 1,
         });
       });
     }, 100);
-
-    return () => {
-      lenis.destroy();
-    };
   }, []);
   return (
-    <main ref={containerRef} className="relative w-full h-screen overflow-hidden" style={{ backgroundColor: '#EEE6D2' }}>
+    <main className="relative w-full h-screen overflow-hidden" style={{ backgroundColor: '#EEE6D2' }}>
     <div className="container mx-auto px-4 sm:px-6 md:px-8 py-8 sm:py-12 md:py-16 lg:py-20">
       <h1 className="text-2xl text-center sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-black mb-3 sm:mb-4 md:mb-6 lg:mb-8">
         What We Do
@@ -60,7 +40,7 @@ export default function Whatwedo() {
             </div>
             <div className="col mt-auto">
               <Image 
-                src="/image 1.jpeg" 
+                src="/image-1.webp" 
                 alt="Education" 
                 width={100} 
                 height={100} 
@@ -77,7 +57,7 @@ export default function Whatwedo() {
             </div>
             <div className="col mt-auto">
               <Image 
-                src="/image 2.jpeg" 
+                src="/image-2.webp" 
                 alt="Healthcare" 
                 width={100} 
                 height={100} 
@@ -94,7 +74,7 @@ export default function Whatwedo() {
             </div>
             <div className="col mt-auto">
               <Image 
-                src="/image 3.jpeg" 
+                src="/image-3.webp" 
                 alt="Community Development" 
                 width={100} 
                 height={100} 

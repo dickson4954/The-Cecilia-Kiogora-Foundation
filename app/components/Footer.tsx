@@ -1,3 +1,5 @@
+import Image from 'next/image';
+
 export default function Footer(){
 
     return(
@@ -15,8 +17,8 @@ export default function Footer(){
                                 Quick Links
                             </div>
                             <a href="/" className="text-sm sm:text-sm md:text-base text-gray-800 hover:text-gray-900 transition-colors">Home</a>
-                            <a href="/about" className="text-sm sm:text-sm md:text-base text-gray-800 hover:text-gray-900 transition-colors">About</a>
-                            <a href="/contact" className="text-sm sm:text-sm md:text-base text-gray-800 hover:text-gray-900 transition-colors">Contact Us</a>
+                            <a href="/aboutus" className="text-sm sm:text-sm md:text-base text-gray-800 hover:text-gray-900 transition-colors">About us</a>
+                            <a href="/contact" className="text-sm sm:text-sm md:text-base text-gray-800 hover:text-gray-900 transition-colors">Contact us</a>
                         </section>
 
                         <section className="flex flex-col space-y-1.5 sm:space-y-2 md:space-y-3 w-full sm:w-auto">
@@ -54,7 +56,13 @@ export default function Footer(){
                     <div className="mt-6 sm:mt-8 pt-4 sm:pt-6 border-t border-gray-200 flex flex-col sm:flex-row justify-between items-center text-xs sm:text-sm text-gray-900">
                         <div>© 2026 Cecilia Kiogora Foundation. All rights reserved.</div>
                         <div className="flex items-center justify-center">
-                            <img src="/image.png" alt="Logo" className="h-8 w-auto" />
+                            <Image 
+                                src="/image.webp" 
+                                alt="Logo" 
+                                width={200}
+                                height={80}
+                                className="h-8 w-auto"
+                            />
                         </div>
                         <div className="mt-2 sm:mt-0">
                             <a href="https://devsamsonkinyua.com" className="text-gray-600 hover:text-gray-900 transition-colors">Developed by Devsamsonkinyua.com</a>

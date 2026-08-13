@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { SplitText } from 'gsap/SplitText';
 import Image from 'next/image';
@@ -12,8 +12,8 @@ interface MenuProps {
 }
 
 gsap.registerPlugin(SplitText);
-export default function menu({ isOpen, setIsOpen }: MenuProps){
-    const [isAnimating, setIsAnimating] = useState(false);
+export default function Menu({ isOpen, setIsOpen }: MenuProps){
+
     const menuRef = useRef<HTMLDivElement>(null);
     const logoRef = useRef<HTMLDivElement>(null);
     const navRef = useRef<HTMLDivElement>(null);
@@ -21,17 +21,6 @@ export default function menu({ isOpen, setIsOpen }: MenuProps){
     const menuBgSvgRef = useRef<SVGSVGElement>(null);
     const menuInfoItemsRef = useRef<HTMLDivElement>(null);
     const isMounted = useRef(false);
-
-    const openMenu = () => {
-        setIsAnimating(true);
-        if (menuRef.current) {
-            menuRef.current.classList.add("is-open");
-        }
-    };
-
-    const closeMenu = () => {
-        setIsAnimating(true);
-    };
 
     useEffect(() => {
         // Skip animation on initial mount
@@ -41,11 +30,6 @@ export default function menu({ isOpen, setIsOpen }: MenuProps){
         }
         
         if (isOpen) {
-            // Add your GSAP animations for opening the menu
-            gsap.to(menuRef.current, { });
-            gsap.to(logoRef.current, { });
-            gsap.to(navRef.current, { });
-
             if (menuBgSvgRef.current) {
                 const svgWidth = menuBgSvgRef.current.viewBox.baseVal.width;
                 const svgHeight = menuBgSvgRef.current.viewBox.baseVal.height;
@@ -54,10 +38,6 @@ export default function menu({ isOpen, setIsOpen }: MenuProps){
                 const OPEN_HIDDEN = `M${svgWidth},0 Q${svgCenterX},0 0,0 L0,0 Q${svgCenterX},0 ${svgWidth},0 Z`;
                 const OPEN_BULGE = `M${svgWidth},345 Q${svgCenterX},620 0,345 L0,0 Q${svgCenterX},0 ${svgWidth},0 Z`;
                 const OPEN_FULL = `M${svgWidth},${svgHeight} Q${svgCenterX},${svgHeight} 0,${svgHeight} L0,0 Q${svgCenterX},0 ${svgWidth},0 Z`;
-
-                const CLOSE_START = `M${svgWidth},0 Q${svgCenterX},0 0,0 L0,${svgHeight} Q${svgCenterX},${svgHeight} ${svgWidth},${svgHeight} Z`;
-                const CLOSE_BULGE = `M${svgWidth},350 Q${svgCenterX},130 0,350 L0,${svgHeight} Q${svgCenterX},${svgHeight} ${svgWidth},${svgHeight} Z`;
-                const CLOSE_HIDDEN = `M${svgWidth},${svgHeight} Q${svgCenterX},${svgHeight} 0,${svgHeight} L0,${svgHeight} Q${svgCenterX},${svgHeight} ${svgWidth},${svgHeight} Z`;
 
                 const menuBg = menuBgRef.current;
                 const menuInfoItems = menuInfoItemsRef.current;
@@ -76,11 +56,7 @@ export default function menu({ isOpen, setIsOpen }: MenuProps){
                     gsap.set(menuInfoItems, { opacity: 0, y: 100 });
                 }
 
-                const tl = gsap.timeline({
-                    onComplete: () => {
-                        setIsAnimating(false);
-                    },
-                });
+                const tl = gsap.timeline();
 
                 tl.to(menuBg, {
                     duration: 1,
@@ -130,7 +106,6 @@ export default function menu({ isOpen, setIsOpen }: MenuProps){
                 const svgHeight = menuBgSvgRef.current.viewBox.baseVal.height;
                 const svgCenterX = svgWidth / 2;
 
-                const CLOSE_START = `M${svgWidth},0 Q${svgCenterX},0 0,0 L0,${svgHeight} L${svgWidth},${svgHeight} Z`;
                 const CLOSE_BULGE = `M${svgWidth},350 Q${svgCenterX},130 0,350 L0,${svgHeight} L${svgWidth},${svgHeight} Z`;
                 const CLOSE_HIDDEN = `M${svgWidth},${svgHeight} Q${svgCenterX},${svgHeight} 0,${svgHeight} L0,${svgHeight} L${svgWidth},${svgHeight} Z`;
 
@@ -158,7 +133,6 @@ export default function menu({ isOpen, setIsOpen }: MenuProps){
                         if (menuInfoItemsRef.current) {
                             gsap.set(menuInfoItemsRef.current, { opacity: 0, y: 100 });
                         }
-                        setIsAnimating(false);
                     }
                 });
 
@@ -191,7 +165,7 @@ return (
                 <div ref={logoRef} className="logo w-[3.5rem] sm:w-[5rem] md:w-[6rem] p-0.5 mb-6 sm:mb-10 md:mb-4 opacity-0 self-start">
                     <Link href="/" onClick={() => setIsOpen(false)}>
                         <Image 
-                            src="/image.png" 
+                            src="/image.webp" 
                             alt="The Cecilia Kiogora Foundation Logo"
                             width={200}
                             height={80}
@@ -218,8 +192,6 @@ return (
                 <path ref={menuBgRef} id="menu-path" fill="white" d="M100,100 L0,100 L0,0 L100,0 Z"/>
             </svg>
         </div>
-        <main>
-        </main>
     </div>
 )
 

@@ -16,7 +16,7 @@ export default function Navbar({ isOpen, setIsOpen }: NavbarProps){
             <div className="flex items-center">
                 <Link href="/">
                     <Image 
-                        src="/image.png" 
+                        src="/image.webp" 
                         alt="The Cecilia Kiogora Foundation Logo"
                         width={200}
                         height={80}

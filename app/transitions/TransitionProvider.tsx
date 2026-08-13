@@ -1,38 +1,71 @@
 "use client";
-import { useRef, useEffect, useState } from "react";
+import { useRef, useEffect, useState, useCallback } from "react";
 import { usePathname } from "next/navigation";
-import { TransitionRouter } from "next-transition-router";
+import { TransitionRouter, useTransitionRouter as useTransitionRouterHook } from "next-transition-router";
 import gsap from "gsap";
 
 export default function TransitionProvider({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const transitionRouter = useTransitionRouterHook();
   const svgRef = useRef<SVGSVGElement | null>(null);
   const pathsRef = useRef<SVGPathElement[] | []>([]);
   const [isTransitioning, setIsTransitioning] = useState(false);
+  const isNavigatingBackRef = useRef(false);
 
-  useEffect(() => {
+  const initializePaths = useCallback(() => {
     if (!svgRef.current) return;
     pathsRef.current = Array.from(svgRef.current.querySelectorAll('path'));
 
-    // Initialize paths - set them to hidden state initially
     pathsRef.current.forEach((path) => {
         const length = path.getTotalLength();
         path.style.strokeDasharray = length.toString();
         path.style.strokeDashoffset = length.toString();
     });
-   }, []);
+  }, []);
 
   useEffect(() => {
-    if (!svgRef.current) return;
-    pathsRef.current = Array.from(svgRef.current.querySelectorAll('path'));
+    initializePaths();
+   }, [initializePaths]);
 
-    // Re-initialize paths on pathname change
-    pathsRef.current.forEach((path) => {
-        const length = path.getTotalLength();
-        path.style.strokeDasharray = length.toString();
-        path.style.strokeDashoffset = length.toString();
-    });
-   }, [pathname]);
+  // Intercept browser back/forward navigation
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      // Alt + Left Arrow (Windows/Linux) or Command + Left Arrow (Mac)
+      if ((event.altKey || event.metaKey) && event.key === 'ArrowLeft') {
+        event.preventDefault();
+        if (!isNavigatingBackRef.current) {
+          isNavigatingBackRef.current = true;
+          transitionRouter.back();
+          setTimeout(() => {
+            isNavigatingBackRef.current = false;
+          }, 10);
+        }
+      }
+      // Backspace (when not in an input field)
+      if (event.key === 'Backspace' && 
+          !['INPUT', 'TEXTAREA'].includes((event.target as HTMLElement).tagName) &&
+          !(event.target as HTMLElement).isContentEditable) {
+        event.preventDefault();
+        if (!isNavigatingBackRef.current) {
+          isNavigatingBackRef.current = true;
+          transitionRouter.back();
+          setTimeout(() => {
+            isNavigatingBackRef.current = false;
+          }, 10);
+        }
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [transitionRouter]);
+
+  useEffect(() => {
+    initializePaths();
+   }, [pathname, initializePaths]);
 
   // Skip transition on homepage
   if (pathname === "/") {
@@ -46,25 +79,31 @@ export default function TransitionProvider({ children }: { children: React.React
   setIsTransitioning(true);
   const tl = gsap.timeline({ onComplete: next });
 
-  pathsRef.current.forEach((path, index) => {
-    const length = path.getTotalLength();
-    tl.fromTo(
-      path,
-      {
-        strokeDashoffset: length,
-        strokeWidth: 200,
-      },
-      {
-        strokeDashoffset: 0,
-        attr: { "stroke-width": 1500 },
-        strokeWidth: 1500,
-        duration: 1.5,
-        ease: "power3.inOut",
-        force3D: true,
-      },
-      index * 0.1,
-    );
-  });
+  if (pathsRef.current.length > 0) {
+    pathsRef.current.forEach((path, index) => {
+      if (path) {
+        const length = path.getTotalLength();
+        tl.fromTo(
+          path,
+          {
+            strokeDashoffset: length,
+            strokeWidth: 200,
+          },
+          {
+            strokeDashoffset: 0,
+            attr: { "stroke-width": 1500 },
+            strokeWidth: 1500,
+            duration: 2,
+            ease: "power3.inOut",
+            force3D: true,
+          },
+          index * 0.1,
+        );
+      }
+    });
+  } else {
+    next();
+  }
 
   return () => tl.kill();
   }}
@@ -77,25 +116,32 @@ enter={(next) => {
     }
   });
 
-  pathsRef.current.forEach((path, index) => {
-    const length = path.getTotalLength();
+  if (pathsRef.current.length > 0) {
+    pathsRef.current.forEach((path, index) => {
+      if (path) {
+        const length = path.getTotalLength();
 
-    tl.fromTo(
-      path,
-      {
-        strokeDashoffset: 0,
-        strokeWidth: 1500,
-      },
-      {
-        strokeDashoffset: -length,
-        strokeWidth: 200,
-        duration: 1.5,
-        ease: "power3.inOut",
-        force3D: true,
-      },
-      index * 0.1,
-    );
-  });
+        tl.fromTo(
+          path,
+          {
+            strokeDashoffset: 0,
+            strokeWidth: 1500,
+          },
+          {
+            strokeDashoffset: -length,
+            strokeWidth: 200,
+            duration: 2,
+            ease: "power3.inOut",
+            force3D: true,
+          },
+          index * 0.1,
+        );
+      }
+    });
+  } else {
+    setIsTransitioning(false);
+    next();
+  }
 
   return () => tl.kill();
   }}>
