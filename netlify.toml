@@ -7,6 +7,6 @@
 
 [images]
   remote_images = [
-    "https://cdn.sanity.io/**",
-    "https://content.wimbledon.com/**"
+    "https://cdn\\.sanity\\.io/.*",
+    "https://content\\.wimbledon\\.com/.*"
   ]
