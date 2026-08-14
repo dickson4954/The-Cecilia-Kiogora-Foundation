@@ -15,19 +15,19 @@ const tiles: Tile[] = [
     id: 0,
     title: 'Welcome',
     href: '/foundation/welcome',
-    image: '/image 1.jpeg'
+    image: '/image-1.jpeg'
   },
   {
     id: 1,
     title: 'Who We Are',
     href: '/foundation/who-we-are',
-    image: '/image 2.jpeg'
+    image: '/image-2.jpeg'
   },
   {
     id: 2,
     title: 'What We Do',
     href: '/foundation/what-we-do',
-    image: '/image 3.jpeg'
+    image: '/image-3.jpeg'
   },
   {
     id: 3,
@@ -95,24 +95,19 @@ export default function FoundationSection() {
 
   return (
     <section 
-      className="relative w-full min-h-screen py-6 md:py-8 lg:py-10"
-      style={{ backgroundColor: 'var(--color-dark-green)' }}
+      className="relative w-full min-h-screen py-6 md:py-8 lg:py-10 z-50"
+      style={{ backgroundColor: 'var(--color-dark-green)', opacity: 1, visibility: 'visible' }}
       aria-label="Navigation tiles carousel: Wimbledon Foundation"
     >
       <div className="container mx-auto px-4 sm:px-6 md:px-8">
         {/* Title Section */}
         <div className="flex items-center justify-center gap-4 mb-26 md:mb-16 lg:mb-20">
-          <div 
-            className="w-5 h-5"
-            style={{ backgroundColor: 'var(--color-cream)' }}
-          />
+          
           <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white text-center">
-            Cecilia Foundation
+            Cecilia Kiogora Foundation
           </h2>
-          <div 
-            className="w-5 h-5"
-            style={{ backgroundColor: 'var(--color-cream)' }}
-          />
+          
+      
         </div>
 
         {/* Carousel Container */}
@@ -129,7 +124,7 @@ export default function FoundationSection() {
               <div key={tile.id} className="flex-shrink-0 w-80">
                 <a
                   href={tile.href}
-                  className="block group relative rounded-lg shadow-xl border-2 border-transparent hover:-translate-y-1 transition-all duration-300 overflow-hidden"
+                  className="block group relative rounded-lg shadow-xl border-2 border-transparent overflow-hidden"
                   aria-labelledby={`nav-tile-${tile.id}-a11y-title`}
                   tabIndex={0}
                 >
@@ -138,13 +133,14 @@ export default function FoundationSection() {
                   </span>
                   
                   {/* Image */}
-                  <div className="relative aspect-[3/4] w-full" aria-hidden="true">
+                  <div className="relative aspect-[3/4] w-full z-20" aria-hidden="true" style={{ opacity: 1, visibility: 'visible', transform: 'none' }}>
                     <Image
                       src={tile.image}
                       alt=""
                       fill
-                      className="object-cover transition-transform duration-300 group-hover:scale-105"
+                      className="object-cover"
                       sizes="320px"
+                      style={{ opacity: 1, transform: 'none' }}
                     />
                   </div>
 

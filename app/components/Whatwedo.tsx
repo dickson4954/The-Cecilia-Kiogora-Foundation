@@ -117,10 +117,9 @@ export default function Whatwedo() {
     <section id="services" className="services u-section py-20" ref={sectionRef}>
       <div className="container mx-auto px-4">
         <div className="headline mb-12">
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold">
-            <span className="text-gray-500">What we ship.</span>
-            <br />
-            <span className="text-black">Our ways to move fast</span>
+          <h2 className="text-4xl text-center rounded-lg bg-[#F8F4E8;] md:text-5xl lg:text-6xl font-bold">
+           
+            <span className= "text-black">What we do</span>
           </h2>
         </div>
 

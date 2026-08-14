@@ -160,7 +160,7 @@ export default function Menu({ isOpen, setIsOpen }: MenuProps){
 
 return (
     <div>
-        <div ref={menuRef} className={`menu absolute h-[calc(100dvh-2.5rem)] sm:h-[calc(100dvh-4rem)] md:h-[calc(100dvh-5rem)] w-full p-[0.75rem] sm:p-[1.5rem] md:p-[2rem] flex flex-col justify-between text-black z-10 ${isOpen ? 'pointer-events-all opacity-100' : 'pointer-events-none opacity-0'}`}>
+        <div ref={menuRef} className={`menu absolute h-[calc(100dvh-2.5rem)] sm:h-[calc(100dvh-4rem)] md:h-[calc(100dvh-5rem)] w-full p-[0.75rem] sm:p-[1.5rem] md:p-[2rem] flex flex-col justify-between text-black z-[100] ${isOpen ? 'pointer-events-all opacity-100' : 'pointer-events-none opacity-0'}`}>
             <div className="flex justify-between items-start w-full">
                 <div ref={logoRef} className="logo w-[3.5rem] sm:w-[5rem] md:w-[6rem] p-0.5 mb-6 sm:mb-10 md:mb-4 opacity-0 self-start">
                     <Link href="/" onClick={() => setIsOpen(false)}>
