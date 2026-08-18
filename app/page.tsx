@@ -2,6 +2,8 @@
 
 import { useEffect } from 'react';
 import gsap from 'gsap';
+import Image from 'next/image';
+import Partners from './components/Partners';
 
 export default function Home() {
   useEffect(() => {
@@ -14,7 +16,7 @@ export default function Home() {
       if (navbar) {
         tl.to('nav', {
           y: '0%',
-          duration: 1,
+          duration: 0.5,
           ease: 'power3.out'
         });
       }
@@ -24,7 +26,7 @@ export default function Home() {
       if (heroTitle) {
         tl.to('.hero-title', {
           opacity: 1,
-          duration: 1,
+          duration: 0.2,
           ease: 'power3.out'
         }, '-=0.5');
       }
@@ -34,7 +36,7 @@ export default function Home() {
       if (heroDesc) {
         tl.to('.hero-desc', {
           opacity: 1,
-          duration: 1,
+          duration: 0.2,
           ease: 'power3.out'
         }, '-=0.7');
       }
@@ -45,7 +47,7 @@ export default function Home() {
         tl.to('.homepage button', {
           scale: 1,
           translateX: '0%',
-          duration: 1,
+          duration: 0.2,
           ease: 'power3.out'
         }, '-=0.7');
       }
@@ -55,13 +57,16 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="container mx-auto px-4 sm:px-6 md:px-8 py-8 sm:py-12 md:py-16 lg:py-20 relative min-h-screen homepage">
-      <div className="relative z-10 h-full flex flex-col justify-between">
+    <div className="relative min-h-screen homepage">
+      <div className="absolute inset-0 -z-10 min-h-full" style={{ backgroundColor: '#7BC043' }}>
+        <div className="absolute inset-0 bg-black/20"></div>
+      </div>
+      <div className="container mx-auto px-4 sm:px-6 md:px-8 py-8 sm:py-12 md:py-16 lg:py-20 relative z-10 min-h-full flex flex-col justify-between">
         <div>
-          <h1 className="hero-title text-3xl sm:text-7xl md:text-8xl lg:text-7xl xl:text-8xl font-bold text-white mb-3 sm:mb-4 md:mb-6 lg:mb-8 text-center opacity-0" style={{ clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0% 100%)' }}>
+          <h1 className="hero-title text-8xl sm:text-14xl md:text-8xl lg:text-7xl xl:text-8xl font-bold text-white mb-3 sm:mb-4 md:mb-6 lg:mb-8 text-center opacity-0" style={{ clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0% 100%)' }}>
             Cecilia Kiogora Foundation
           </h1>
-          <p className="hero-desc text-base sm:text-2xl md:text-3xl lg:text-3xl text-white max-w-xl sm:max-w-2xl md:max-w-3xl text-center mx-auto mb-8 sm:mb-12 md:mb-16 opacity-0" style={{ clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0% 100%)' }}>
+          <p className="hero-desc text-base sm:text-5xl md:text-7xl lg:text-3xl text-white max-w-xl sm:max-w-2xl md:max-w-3xl text-center mx-auto mb-8 sm:mb-12 md:mb-16 opacity-0" style={{ clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0% 100%)' }}>
             Making a difference in our community through dedicated service and commitment.
           </p>
         </div>
@@ -87,6 +92,7 @@ export default function Home() {
           </button>
         </div>
       </div>
+      <Partners />
     </div>
   );
 }

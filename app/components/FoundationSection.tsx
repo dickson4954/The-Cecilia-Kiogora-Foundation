@@ -179,7 +179,7 @@ export default function FoundationSection() {
           {/* Navigation Buttons */}
           <button
             onClick={scrollLeft}
-            className={`absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1/2 w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 ${
+            className={`absolute left-2 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 z-50 ${
               canScrollLeft 
                 ? 'opacity-100 hover:scale-110' 
                 : 'opacity-0 pointer-events-none'
@@ -198,7 +198,7 @@ export default function FoundationSection() {
 
           <button
             onClick={scrollRight}
-            className={`absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 ${
+            className={`absolute right-2 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 z-50 ${
               canScrollRight 
                 ? 'opacity-100 hover:scale-110' 
                 : 'opacity-0 pointer-events-none'

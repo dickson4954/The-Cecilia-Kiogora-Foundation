@@ -3,7 +3,7 @@ import Image from 'next/image';
 export default function Footer(){
 
     return(
-        <div className="bg-[#F8F4E8] border-t border-gray-200">
+        <div className="border-t border-gray-200">
             <main className="container mx-auto px-4 sm:px-6 md:px-8 py-6 sm:py-8 md:py-12">
                 <div className="rounded-lg shadow-md p-6 sm:p-8 md:p-10 border border-gray-200 relative overflow-hidden" style={{ backgroundImage: 'url("/chair-1.webp")', backgroundSize: 'cover', backgroundPosition: 'center' }}>
                     <div className="absolute inset-0 bg-black opacity-10"></div>

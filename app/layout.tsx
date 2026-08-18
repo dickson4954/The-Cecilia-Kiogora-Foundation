@@ -32,25 +32,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" style={{ backgroundColor: 'transparent' }}>
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </head>
-      <body className={`${powerGrotesque.variable} antialiased`} style={{ fontFamily: 'var(--font-power-grotesque)' }}>
+      <body className={`${powerGrotesque.variable} antialiased`} style={{ fontFamily: 'var(--font-power-grotesque)', backgroundColor: 'transparent' }}>
         <Preloader />
-        <div className="fixed inset-0 -z-10">
-          <Image
-            src="/cosmos 1.webp"
-            alt="Cosmos background"
-            fill
-            className="object-cover hero-img"
-            priority
-          />
-          <div className="absolute inset-0 bg-black/40"></div>
-        </div>
         <SmoothScroll />
         <Navigation />
-        <main className="min-h-screen pt-12 sm:pt-16 md:pt-20">
+        <main className="min-h-screen pt-12 sm:pt-16 md:pt-20" style={{ backgroundColor: 'transparent' }}>
           <TransitionProvider>
             {children}
           </TransitionProvider>

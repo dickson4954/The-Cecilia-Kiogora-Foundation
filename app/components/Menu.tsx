@@ -189,7 +189,7 @@ return (
                 <p className="text-lg sm:text-5xl md:text-sm hover:opacity-70 transition-opacity mt-1 w-full break-words">Spurmall, off Thika Superhighway, First Floor F29, Nairobi, Kenya</p>
             </div>
             <svg ref={menuBgSvgRef} className="absolute top-0 left-0 w-full h-full pointer-events-none z-[-1]" viewBox="0 0 100 100" preserveAspectRatio="none">
-                <path ref={menuBgRef} id="menu-path" fill="white" d="M100,100 L0,100 L0,0 L100,0 Z"/>
+                <path ref={menuBgRef} id="menu-path" fill="#F8F4E8" d="M100,100 L0,100 L0,0 L100,0 Z"/>
             </svg>
         </div>
     </div>
