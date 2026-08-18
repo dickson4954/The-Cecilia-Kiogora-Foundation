@@ -1,3 +1,5 @@
+'use client';
+
 export default function Partners() {
   const partners = [
     { name: 'Partner 1', logo: '/image-1.jpeg' },
