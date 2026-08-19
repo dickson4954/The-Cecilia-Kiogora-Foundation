@@ -425,9 +425,7 @@ export default function Contact() {
       }
     };
 
-    if (typeof window !== 'undefined') {
-      initializeQuill();
-    }
+    initializeQuill();
 
     return () => {
       mounted = false;
