@@ -1,23 +1,10 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useState } from 'react';
-import gsap from 'gsap';
+import { useState } from 'react';
 
 export default function Whatwedo() {
   const [currentIndex, setCurrentIndex] = useState(0);
-
-  useEffect(() => {
-    // Animate navbar down on page load
-    const navbar = document.querySelector('nav');
-    if (navbar) {
-      gsap.to('nav', {
-        y: '0%',
-        duration: 1,
-        ease: 'power3.out'
-      });
-    }
-  }, []);
 
   const services = [
     {

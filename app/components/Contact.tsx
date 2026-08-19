@@ -364,12 +364,6 @@ export default function Contact() {
   const countryDropdownRef = useRef<HTMLDivElement>(null);
   const quillRef = useRef<HTMLDivElement>(null);
   const quillInstance = useRef<any>(null);
-  const formDataRef = useRef(formData);
-  
-  // Update formDataRef whenever formData changes
-  useEffect(() => {
-    formDataRef.current = formData;
-  }, [formData]);
 
   // Close dropdown when clicking outside
   useEffect(() => {
@@ -422,10 +416,10 @@ export default function Contact() {
       if (quillInstance.current && mounted) {
         quillInstance.current.on('text-change', () => {
           if (quillInstance.current && mounted) {
-            setFormData({
-              ...formDataRef.current,
+            setFormData(prev => ({
+              ...prev,
               message: quillInstance.current.root.innerHTML
-            });
+            }));
           }
         });
       }
@@ -634,13 +628,6 @@ export default function Contact() {
     const validation = validateEmail(newEmail);
     setErrors(prev => ({ ...prev, email: validation.error }));
     setShowEmailSuggestions(false);
-  };
-
-  const handleCountryChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    setFormData({
-      ...formData,
-      countryCode: e.target.value
-    });
   };
 
   const handleCopyEmail = async (email: string) => {

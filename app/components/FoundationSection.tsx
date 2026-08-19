@@ -94,9 +94,9 @@ export default function FoundationSection() {
   }, []);
 
   return (
-    <section 
+    <section
       className="relative w-full min-h-screen py-6 md:py-8 lg:py-10 z-50"
-      style={{ backgroundColor: 'var(--color-dark-green)', opacity: 1, visibility: 'visible' }}
+      style={{ backgroundColor: 'var(--color-dark-green)' }}
       aria-label="Navigation tiles carousel: Wimbledon Foundation"
     >
       <div className="container mx-auto px-4 sm:px-6 md:px-8">
@@ -133,14 +133,13 @@ export default function FoundationSection() {
                   </span>
                   
                   {/* Image */}
-                  <div className="relative aspect-[3/4] w-full z-20" aria-hidden="true" style={{ opacity: 1, visibility: 'visible', transform: 'none' }}>
+                  <div className="relative aspect-[3/4] w-full z-20" aria-hidden="true">
                     <Image
                       src={tile.image}
                       alt=""
                       fill
                       className="object-cover"
                       sizes="320px"
-                      style={{ opacity: 1, transform: 'none' }}
                     />
                   </div>
 

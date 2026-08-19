@@ -1,21 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
-import gsap from 'gsap';
-
 export default function Ourteam() {
-  useEffect(() => {
-    // Animate navbar down on page load
-    const navbar = document.querySelector('nav');
-    if (navbar) {
-      gsap.to('nav', {
-        y: '0%',
-        duration: 1,
-        ease: 'power3.out'
-      });
-    }
-  }, []);
-
   return (
     <main className="min-h-screen" style={{ backgroundColor: '#5F8F3A' }}>
     <div className="container  rounded-md mx-auto px-4 sm:px-6 md:px-8 py-8 sm:py-12 md:py-16 lg:py-12">

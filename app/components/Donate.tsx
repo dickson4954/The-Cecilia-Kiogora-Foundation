@@ -1,24 +1,10 @@
 'use client';
 
-import { useEffect } from 'react';
-import gsap from 'gsap';
 import Image from 'next/image';
 
 export default function Donate() {
-  useEffect(() => {
-    // Animate navbar down on page load
-    const navbar = document.querySelector('nav');
-    if (navbar) {
-      gsap.to('nav', {
-        y: '0%',
-        duration: 1,
-        ease: 'power3.out'
-      });
-    }
-  }, []);
-
   return (
-    <main className="min-h-screen py-20" style={{ backgroundColor: '#1a1a1a' }}>
+    <main className="min-h-screen py-20" style={{ backgroundColor: '#000000' }}>
       <div className="container mx-auto px-4 sm:px-6 md:px-8">
         <div className="text-center mb-12">
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4">
@@ -49,11 +35,11 @@ export default function Donate() {
             <div className="space-y-4">
               <div className="bg-gray-50 rounded-lg p-4">
                 <p className="text-sm text-gray-600 mb-1">Paybill Number</p>
-                <p className="text-xl font-bold text-gray-800">123456</p>
+                <p className="text-xl font-bold text-gray-800">12345</p>
               </div>
               <div className="bg-gray-50 rounded-lg p-4">
                 <p className="text-sm text-gray-600 mb-1">Account Number</p>
-                <p className="text-xl font-bold text-gray-800">CKF001</p>
+                <p className="text-xl font-bold text-gray-800">034000031479</p>
               </div>
               <button className="w-full bg-green-500 text-white py-3 rounded-lg font-medium hover:bg-green-600 transition-colors">
                 Donate via M-Pesa
@@ -66,15 +52,15 @@ export default function Donate() {
             <div className="text-center mb-6">
               <div className="w-32 h-16 flex items-center justify-center mx-auto mb-4">
                 <Image
-                  src="/Cooperative Bank.jfif"
-                  alt="Cooperative Bank"
+                  src="/Family Bank.png"
+                  alt="Family Bank"
                   width={128}
                   height={64}
                   className="object-contain"
                   style={{ width: 'auto', height: 'auto' }}
                 />
               </div>
-              <h2 className="text-2xl font-bold text-gray-800 mb-2">Cooperative Bank</h2>
+              <h2 className="text-2xl font-bold text-gray-800 mb-2">Family Bank</h2>
               <p className="text-gray-600 text-sm">Bank Transfer</p>
             </div>
             <div className="space-y-4">
@@ -84,7 +70,8 @@ export default function Donate() {
               </div>
               <div className="bg-gray-50 rounded-lg p-4">
                 <p className="text-sm text-gray-600 mb-1">Account Number</p>
-                <p className="text-xl font-bold text-gray-800">0123456789</p>
+                <p className="text-xl font-bold text-gray-800">034000031479</p>
+
               </div>
               <div className="bg-gray-50 rounded-lg p-4">
                 <p className="text-sm text-gray-600 mb-1">Bank Code</p>

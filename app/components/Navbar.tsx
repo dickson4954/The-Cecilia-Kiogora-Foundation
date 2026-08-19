@@ -10,7 +10,7 @@ interface NavbarProps {
 
 export default function Navbar({ isOpen, setIsOpen }: NavbarProps){
     return(
-    <nav className="fixed top-0 left-0 right-0 flex items-center justify-between px-2 sm:px-4 md:px-6 py-2 sm:py-3 md:py-4 z-[150] bg-transparent transform -translate-y-[120%]">
+    <nav className="fixed top-0 left-0 right-0 flex items-center justify-between px-2 sm:px-4 md:px-6 py-2 sm:py-3 md:py-4 z-[150] bg-transparent">
       
         {!isOpen && (
             <div className="flex items-center">
@@ -18,9 +18,10 @@ export default function Navbar({ isOpen, setIsOpen }: NavbarProps){
                     <Image 
                         src="/image.webp" 
                         alt="The Cecilia Kiogora Foundation Logo"
-                        width={200}
-                        height={80}
+                        width={150}
+                        height={120}
                         className="h-10 sm:h-12 md:h-20 w-auto"
+                        style={{ width: '150', height: '120' }}
                     />
                 </Link>
             </div>

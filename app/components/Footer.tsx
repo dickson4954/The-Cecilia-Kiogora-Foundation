@@ -5,7 +5,7 @@ export default function Footer(){
     return(
         <div className="border-t border-gray-200">
             <main className="container mx-auto px-4 sm:px-6 md:px-8 py-6 sm:py-8 md:py-12">
-                <div className="rounded-lg shadow-md p-6 sm:p-8 md:p-10 border border-gray-200 relative overflow-hidden" style={{ backgroundImage: 'url("/chair-1.webp")', backgroundSize: 'cover', backgroundPosition: 'center' }}>
+                <div className="rounded-lg shadow-md p-6 sm:p-8 md:p-10 border border-gray-200 relative overflow-hidden" style={{ backgroundImage: 'url("/cosmos 2.webp")', backgroundSize: 'cover', backgroundPosition: 'center' }}>
                     <div className="absolute inset-0 bg-black opacity-10"></div>
                     <div className="relative z-10">
                     <div className="text-center mb-3 sm:mb-4">
@@ -25,7 +25,7 @@ export default function Footer(){
                             <div className="text-base sm:text-lg md:text-xl font-bold mb-1 sm:mb-2 pb-2 border-b border-gray-200">
                                 Legal
                             </div>
-                            <a href="/legal" className="text-xs sm:text-sm md:text-base text-gray-800 hover:text-gray-900 transition-colors">Legal</a>
+                            <a href="/cookie" className="text-xs sm:text-sm md:text-base text-gray-800 hover:text-gray-900 transition-colors">Cookie Policy</a>
                             <a href="/privacy" className="text-xs sm:text-sm md:text-base text-gray-800 hover:text-gray-900 transition-colors">Privacy Policy</a>
                             <a href="/terms" className="text-xs sm:text-sm md:text-base text-gray-800 hover:text-gray-900 transition-colors">Terms of Service</a>
                         </section>
@@ -58,10 +58,11 @@ export default function Footer(){
                         <div className="flex items-center justify-center">
                             <Image 
                                 src="/image.webp" 
-                                alt="Logo" 
-                                width={200}
-                                height={80}
-                                className="h-8 w-auto"
+                                alt="The Cecilia Kiogora Foundation Logo"
+                                width={150}
+                                height={120}
+                                className="h-10 sm:h-12 md:h-20 w-auto"
+                                style={{ width: '150', height: '120' }}
                             />
                         </div>
                         <div className="mt-2 sm:mt-0">

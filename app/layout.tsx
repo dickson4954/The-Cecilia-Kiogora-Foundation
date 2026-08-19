@@ -6,7 +6,6 @@ import Footer from "./components/Footer";
 import FoundationSection from "./components/FoundationSection";
 import TransitionProvider from "./transitions/TransitionProvider";
 import SmoothScroll from "./components/SmoothScroll";
-import Image from "next/image";
 import Preloader from "./components/Preloader";
 
 const powerGrotesque = localFont({

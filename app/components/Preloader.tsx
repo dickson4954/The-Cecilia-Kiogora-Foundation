@@ -5,27 +5,27 @@ import gsap from 'gsap';
 
 export default function Preloader() {
   const [isVisible, setIsVisible] = useState(true);
-  const [progress, setProgress] = useState(0);
+  const [currentNumber, setCurrentNumber] = useState(0);
+  const numbers = [0, 10, 27, 40, 67, 98, 99];
 
   useEffect(() => {
     // Disable scrolling when preloader is visible
     document.body.style.overflow = 'hidden';
 
-    // Animate progress
+    // Animate through numbers
+    let index = 0;
     const duration = 2000;
-    const interval = 50;
-    const steps = duration / interval;
-    let currentStep = 0;
+    const intervalTime = duration / numbers.length;
 
     const timer = setInterval(() => {
-      currentStep++;
-      setProgress((currentStep / steps) * 100);
-
-      if (currentStep >= steps) {
+      if (index < numbers.length) {
+        setCurrentNumber(numbers[index]);
+        index++;
+      } else {
         clearInterval(timer);
         hidePreloader();
       }
-    }, interval);
+    }, intervalTime);
 
     return () => {
       clearInterval(timer);
@@ -38,11 +38,11 @@ export default function Preloader() {
 
     tl.to('.preloader-content', {
       opacity: 0,
-      duration: 0.5,
+      duration: 1.0,
       ease: 'power2.out'
     }).to('.preloader', {
       y: '-100%',
-      duration: 0.8,
+      duration: 1.0,
       ease: 'power4.inOut',
       onComplete: () => {
         setIsVisible(false);
@@ -54,21 +54,18 @@ export default function Preloader() {
   if (!isVisible) return null;
 
   return (
-    <div className="preloader fixed top-0 left-0 w-full h-full z-[9999] bg-[#1a1a1a] flex items-center justify-center">
+    <div className="preloader fixed top-0 left-0 w-full h-full z-[9999] bg-[#000000] flex items-center justify-center">
       <div className="preloader-content text-center">
         <h1 className="text-white text-3xl md:text-5xl lg:text-6xl font-bold mb-8">
           Cecilia Kiogora Foundation
         </h1>
         
-        <div className="w-64 md:w-80 h-1 bg-white/20 rounded-full overflow-hidden">
-          <div 
-            className="h-full bg-white transition-all duration-50 ease-linear"
-            style={{ width: `${progress}%` }}
-          />
-        </div>
+        {/* Spinner */}
+        <div className="w-12 h-12 md:w-16 md:h-16 border-4 border-white/20 border-t-white rounded-full animate-spin mx-auto mb-8"></div>
         
-        <p className="text-white/60 text-sm md:text-base mt-4">
-          Loading... {Math.round(progress)}%
+        {/* Number display */}
+        <p className="text-white text-4xl md:text-5xl lg:text-6xl font-bold">
+          {currentNumber}
         </p>
       </div>
     </div>
