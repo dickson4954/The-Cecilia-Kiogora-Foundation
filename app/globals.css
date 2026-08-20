@@ -9,6 +9,16 @@
   --color-beige: #EEE6D2;
   --transition-stroke-1: #5F8F3A;
   --transition-stroke-2: #EEE6D2;
+  
+  /* Secondary Colors - Warm Earth Tones */
+  --color-terra-cotta: #C85A32;
+  --color-warm-ochre: #DA9B38;
+  --color-muted-clay: #A8624E;
+  
+  /* Secondary Colors - Cool Slate & Sage Blues */
+  --color-deep-slate: #2C3E4C;
+  --color-dusty-blue-gray: #6C8293;
+  --color-soft-sage-blue: #A3B899;
 }
 
 .transition-svg {

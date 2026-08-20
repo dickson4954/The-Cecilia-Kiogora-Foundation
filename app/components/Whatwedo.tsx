@@ -9,15 +9,11 @@ export default function Whatwedo() {
   const services = [
     {
       id: 1,
-      bgColor: 'hsla(246.88524590163937, 56.48%, 42.35%, 1.00)',
-      title: 'Branding that drives conversion & funding.',
-      description: 'We clarify your positioning, define a distinctive tone of voice, and build a visual system that works across acquisition and product. Each sprint ships a robust logo, pragmatic brand guidelines, and a social kit so you can launch fast. The goal is simple: perceived value up.',
-      quote: 'Working with Brand Appart has been an absolute pleasure. Beyond their creativity and professionalism, there\'s a real sense of kindness and care in everything they do. The team is always open, generous, and never gets stuck on small details, they never say no. I was truly impressed by their reliability, flexibility, and collaborative spirit. I couldn\'t recommend them more!',
-      author: {
-        name: 'Jérémy Bendayan',
-        job: 'Co-founder & COO @Jaws Group',
-        image: 'https://cdn.sanity.io/images/0qihjmlq/production/9f166fedc9e5ac048f944771804e78e7f2a1294b-800x800.avif'
-      },
+      bgColor: '#6C8293',
+      title: 'EDUCATION',
+      description: 'Our Commitment: Continuing Cecilia\'s passion for empowering others through knowledge.\n\nFocus Areas: Providing educational support, school fees, and resources to help students unlock their full potential and build a brighter future.',
+      quote: 'Every Child needs an opportunity in life',
+      author: null,
       gallery: [
         'https://cdn.sanity.io/images/0qihjmlq/production/a3c5de6a83f82e405ff353f562e19154bb06e4b6-362x363.avif',
         'https://cdn.sanity.io/images/0qihjmlq/production/34b583839833532b696cf40b9d909cb72bd7c1f2-362x363.avif',
@@ -28,15 +24,11 @@ export default function Whatwedo() {
     },
     {
       id: 2,
-      bgColor: '#ff7722',
-      title: 'Product experiences users adopt & keep using',
-      description: 'We start from business goals, map the critical journeys, and prototype what actually moves the needle. Every sprint ships clear flows, a reusable UI library, and a dev-ready. Expect time-to-value down, UX friction down, retention/NPS up.',
-      quote: 'A huge thank you to the entire Brand Appart team for your outstanding work on our rebranding! We\'re thrilled to have you as an integral part of the Incard team, and we can\'t wait to reveal what\'s coming next.',
-      author: {
-        name: 'Théo Cesarini',
-        job: 'CEO & Co-Founder @Incard & @Fundree',
-        image: 'https://cdn.sanity.io/images/0qihjmlq/production/b9a728001c09352b56746b1c80a927f43aaae91e-800x800.avif'
-      },
+      bgColor: '#A3B899',
+      title: 'HELPING THE LESS FORTUNATE',
+      description: 'Our Commitment: Living out a genuine, hands-on spirit of generosity.\n\nFocus Areas: Extending a helping hand to those in greatest need—providing essential provisions, clothing, and vital resources to uplift vulnerable members of the community.',
+      quote: 'Giving hope to those who need it most',
+      author: null,
       gallery: [
         'https://cdn.sanity.io/images/0qihjmlq/production/f327a6c689813a98642e78f09dadcc921b1c4c7f-241x181.avif',
         'https://cdn.sanity.io/images/0qihjmlq/production/c7708f658ea134a5d6d01cd89bca9d5d5b7c6e80-482x362.avif',
@@ -47,15 +39,11 @@ export default function Whatwedo() {
     },
     {
       id: 3,
-      bgColor: '#ff3c34',
-      title: 'Web Design for growing teams & business.',
-      description: 'We align messaging, page architecture, and UI. You get clear structure, sections. The site loads fast, tells the right story, and pushes to action without dev firefighting. Your team gets a scalable base they can evolve without calling us for every change.',
-      quote: 'I\'ve worked with Brand Appart on multiple projects website development, landing pages for branding, and PowerPoint presentations. I love how flexible, fast, and professional the team is. That speed and agility are exactly what we needed at Ircam Amplify.',
-      author: {
-        name: 'Alexis Botaya',
-        job: 'Managing director @Sound Experience',
-        image: 'https://cdn.sanity.io/images/0qihjmlq/production/0affac3bd95f8ef439ce1af069969e3bd9b7d38e-416x416.avif'
-      },
+      bgColor: '#DA9B38',
+      title: 'MINISTRY & SPIRITUAL GROWTH',
+      description: 'Our Commitment: Honoring a deeply rooted faith and honoring her cherished friendships and bond with the elderly women of the church (the Golden Girls of MCK Church).\n\nFocus Areas: Supporting spiritual development, community faith programs, and fellowship that brings people together in love and service.',
+      quote: 'Faith that strengthens our community',
+      author: null,
       gallery: [
         'https://cdn.sanity.io/images/0qihjmlq/production/0d307ae56d80fa02547e33f73d903785b415aea9-482x362.avif',
         'https://cdn.sanity.io/images/0qihjmlq/production/94a212112d646b7f56954f0f4c09264f36766ee1-482x362.avif',
@@ -66,10 +54,10 @@ export default function Whatwedo() {
     },
     {
       id: 4,
-      bgColor: '#785f47',
-      title: 'Investor-proof decks that raise faster.',
-      description: 'We craft the narrative that gets meetings and a precise ask. Design serves the story: readable numbers, rhythm across slides, and versions for teaser/one-pager. Your deck can be pitched in 5 minutes, read solo, and generates faster responses.',
-      quote: '',
+      bgColor: '#2C3E4C',
+      title: 'CARE FOR THE SICK',
+      description: 'Our Commitment: Bringing comfort, compassion, and practical assistance to those facing health challenges.\n\nFocus Areas: Offering support, care, and relief to sick individuals and their families during times of physical vulnerability.',
+      quote: 'Compassion in times of need',
       author: null,
       gallery: [
         'https://cdn.sanity.io/images/0qihjmlq/production/bf04c642e6748abacc90bcb75af70bbbeff47cc2-482x362.avif'
@@ -86,12 +74,18 @@ export default function Whatwedo() {
   };
 
   return (
-    <section id="services" className="services u-section py-20" style={{ backgroundColor: '#1a1a1a' }}>
+    <section id="services" className="services u-section py-20" style={{ backgroundColor: '#F8F4E8' }}>
       <div className="container mx-auto px-4">
         <div className="headline mb-12">
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white text-center">
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-black text-center">
             What we do
           </h2>
+          <div className="mt-8 max-w-4xl mx-auto">
+            
+            <p className="text-lg md:text-xl text-black text-center leading-relaxed">
+              The foundation is built upon the life, values, and enduring legacy of Cecilia. <span> A woman whose boundless kindness, humility, and heart for others touched countless lives. To carry forward her spirit of putting others first and acting as a mother to all, our mission is anchored by four foundational pillars:</span>
+            </p>
+          </div>
         </div>
 
         <div className="c-tiles-stack relative">
@@ -114,55 +108,40 @@ export default function Whatwedo() {
                       <div className="service-card-count text-lg mb-4 opacity-70">
                         ({String(service.id).padStart(2, '0')})
                       </div>
-                      <h3 className="service_card_title text-xl md:text-2xl font-bold text-white mb-4">
+                      <h3 className="service_card_title text-2xl md:text-4xl font-bold text-white mb-4">
                         {service.title}
                       </h3>
-                      <div className="service-card-desc text-white/90 text-sm md:text-base leading-relaxed">
-                        {service.description}
+                      <div className="service-card-desc text-white/90 text-lg md:text-xl leading-relaxed">
+                        {service.description.split('\n').map((line, lineIndex) => (
+                          <p key={lineIndex} className={lineIndex > 0 ? 'mt-3' : ''}>
+                            {line}
+                          </p>
+                        ))}
                       </div>
                     </div>
 
                     <div className="service-card-content relative z-20 mt-6">
-                      {service.quote && service.author && (
+                      {service.quote && (
                         <div className="service-card-quote mb-6">
-                          <blockquote className="text-xs text-white/80 italic mb-4">
+                          <blockquote className="text-xl text-[#0B5A36]  mb-4">
                             {service.quote}
                           </blockquote>
-                          <div className="author flex items-center gap-3">
-                            <div className="author_pic rounded-full overflow-hidden w-10 h-10">
-                              <Image
-                                src={service.author.image}
-                                alt={service.author.name}
-                                width={40}
-                                height={40}
-                                className="w-full h-full object-cover"
-                              />
-                            </div>
-                            <div className="author-infos">
-                              <span className="author_name block text-white font-medium text-sm">
-                                {service.author.name}
-                              </span>
-                              <span className="author_job block text-white/70 text-xs">
-                                {service.author.job}
-                              </span>
-                            </div>
-                          </div>
                         </div>
                       )}
 
                       {service.gallery && service.gallery.length > 0 && (
                         <div className="service-gallery-wrapper">
-                          <div className="service-gallery grid grid-cols-2 gap-2">
+                          <div className="service-gallery flex flex-row gap-2 overflow-x-auto">
                             {service.gallery.map((img, imgIndex) => (
                               <div
                                 key={imgIndex}
-                                className="service-gallery-item rounded-lg overflow-hidden aspect-video h-16 md:h-20"
+                                className="service-gallery-item rounded-lg overflow-hidden aspect-video h-24 md:h-32 flex-shrink-0"
                               >
                                 <Image
                                   src={img}
                                   alt={`Gallery ${imgIndex + 1}`}
-                                  width={150}
-                                  height={100}
+                                  width={300}
+                                  height={200}
                                   className="service-card-img w-full h-full object-cover"
                                 />
                               </div>
@@ -187,7 +166,7 @@ export default function Whatwedo() {
                     : 'hover:scale-110'
                 }`}
                 style={{ 
-                  backgroundColor: 'var(--color-cream)',
+                  backgroundColor: 'var(--color-black)',
                   color: 'var(--color-dark-green)'
                 }}
                 aria-label="Previous service"
@@ -202,7 +181,7 @@ export default function Whatwedo() {
                 onClick={handleNext}
                 className="w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110"
                 style={{ 
-                  backgroundColor: 'var(--color-cream)',
+                  backgroundColor: 'var(--color-black)',
                   color: 'var(--color-dark-green)'
                 }}
                 aria-label="Next service"
