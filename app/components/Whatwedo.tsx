@@ -108,10 +108,10 @@ export default function Whatwedo() {
                       <div className="service-card-count text-lg mb-4 opacity-70">
                         ({String(service.id).padStart(2, '0')})
                       </div>
-                      <h3 className="service_card_title text-xl md:text-2xl font-bold text-white mb-4">
+                      <h3 className="service_card_title text-2xl md:text-4xl font-bold text-white mb-4">
                         {service.title}
                       </h3>
-                      <div className="service-card-desc text-white/90 text-sm md:text-base leading-relaxed">
+                      <div className="service-card-desc text-white/90 text-sm md:text-lg leading-relaxed">
                         {service.description.split('\n').map((line, lineIndex) => (
                           <p key={lineIndex} className={lineIndex > 0 ? 'mt-3' : ''}>
                             {line}
@@ -123,7 +123,7 @@ export default function Whatwedo() {
                     <div className="service-card-content relative z-20 mt-6">
                       {service.quote && (
                         <div className="service-card-quote mb-6">
-                          <blockquote className="text-xs text-white/80 italic mb-4">
+                          <blockquote className="text-xl text-[#0B5A36] mb-4">
                             {service.quote}
                           </blockquote>
                         </div>
@@ -140,8 +140,8 @@ export default function Whatwedo() {
                                 <Image
                                   src={img}
                                   alt={`Gallery ${imgIndex + 1}`}
-                                  width={150}
-                                  height={100}
+                                  width={200}
+                                  height={150}
                                   className="service-card-img w-full h-full object-cover"
                                 />
                               </div>
