@@ -8,7 +8,7 @@ export default function TransitionProvider({ children }: { children: React.React
   const pathname = usePathname();
   const transitionRouter = useTransitionRouterHook();
   const svgRef = useRef<SVGSVGElement | null>(null);
-  const pathsRef = useRef<SVGPathElement[] | []>([]);
+  const pathsRef = useRef<SVGPathElement[]>([]);
   const [isTransitioning, setIsTransitioning] = useState(false);
   const isNavigatingBackRef = useRef(false);
 
@@ -80,7 +80,7 @@ export default function TransitionProvider({ children }: { children: React.React
   const tl = gsap.timeline({ onComplete: next });
 
   if (pathsRef.current.length > 0) {
-    pathsRef.current.forEach((path, index) => {
+    pathsRef.current.forEach((path: SVGPathElement, index) => {
       if (path) {
         const length = path.getTotalLength();
         tl.fromTo(
@@ -117,7 +117,7 @@ enter={(next) => {
   });
 
   if (pathsRef.current.length > 0) {
-    pathsRef.current.forEach((path, index) => {
+    pathsRef.current.forEach((path: SVGPathElement, index) => {
       if (path) {
         const length = path.getTotalLength();
 
