@@ -26,9 +26,9 @@ export default function Biography() {
         }
 
         // Auto-rotate to landscape on mobile
-        if (screen.orientation && screen.orientation.lock) {
+        if (screen.orientation && (screen.orientation as any).lock) {
           try {
-            await screen.orientation.lock('landscape');
+            await (screen.orientation as any).lock('landscape');
           } catch (e) {
             console.log('Screen orientation lock not supported or denied');
           }
@@ -61,8 +61,8 @@ export default function Biography() {
       }
 
       // Unlock screen orientation
-      if (screen.orientation && screen.orientation.unlock) {
-        screen.orientation.unlock();
+      if (screen.orientation && (screen.orientation as any).unlock) {
+        (screen.orientation as any).unlock();
       }
     }
   };
