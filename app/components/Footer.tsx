@@ -17,7 +17,18 @@ export default function Footer(){
                             </div>
                             <a href="/" className="text-sm sm:text-sm md:text-base text-gray-200 hover:text-white transition-colors">Home</a>
                             <a href="/aboutus" className="text-sm sm:text-sm md:text-base text-gray-200 hover:text-white transition-colors">About us</a>
+                            <a href="/whatwedo" className="text-sm sm:text-sm md:text-base text-gray-200 hover:text-white transition-colors">What We Do</a>
+                            <a href="/partners" className="text-sm sm:text-sm md:text-base text-gray-200 hover:text-white transition-colors">Our Partners</a>
+                            <a href="/ourteam" className="text-sm sm:text-sm md:text-base text-gray-200 hover:text-white transition-colors">Our Team</a>
                             <a href="/contact" className="text-sm sm:text-sm md:text-base text-gray-200 hover:text-white transition-colors">Contact us</a>
+                        </section>
+
+                        <section className="flex flex-col space-y-1.5 sm:space-y-2 md:space-y-3 w-full sm:w-auto">
+                            <div className="text-base sm:text-lg md:text-xl font-bold mb-1 sm:mb-2 pb-2 border-b border-gray-300">
+                                Support
+                            </div>
+                            <a href="/partners" className="text-sm sm:text-sm md:text-base text-gray-200 hover:text-white transition-colors">Become a Partner</a>
+                            <a href="/volunteer" className="text-sm sm:text-sm md:text-base text-gray-200 hover:text-white transition-colors">Become a Volunteer</a>
                         </section>
 
                         <section className="flex flex-col space-y-1.5 sm:space-y-2 md:space-y-3 w-full sm:w-auto">
