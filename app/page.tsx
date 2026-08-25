@@ -1,6 +1,7 @@
 'use client';
 
 import Partners from './components/Partners';
+import Link from 'next/link';
 
 export default function Home() {
 
@@ -19,25 +20,27 @@ export default function Home() {
           </p>
         </div>
         <div className="flex justify-center mb-12 sm:mb-16 md:mb-20">
-          <button className="bg-black text-white px-8 py-4 sm:px-8 sm:py-4 md:px-10 md:py-5 rounded-full text-sm sm:text-base md:text-lg font-medium hover:bg-gray-800 transition-colors flex items-center justify-center gap-2 relative z-10" style={{ clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0% 100%)' }}>
-            <p className="cta-label relative z-10" style={{ clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0% 100%)' }}>Media</p>
-            <svg 
-              className="w-6 h-6 flex-shrink-0 relative z-10"
-              fill="none"
-              stroke="white"
-              strokeWidth="2"
-              viewBox="0 0 48 24"
-              style={{ clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0% 100%)' }}
-            >
-              <line x1="0" y1="12" x2="36" y2="12" />
-              <path 
-                strokeLinecap="round" 
-                strokeLinejoin="round" 
-                strokeDasharray="4 2"
-                d="M30 6l6 6-6 6" 
-              />
-            </svg>
-          </button>
+          <Link href="/media">
+            <button className="bg-black text-white px-8 py-4 sm:px-8 sm:py-4 md:px-10 md:py-5 rounded-full text-sm sm:text-base md:text-lg font-medium hover:bg-gray-800 transition-colors flex items-center justify-center gap-2 relative z-10" style={{ clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0% 100%)' }}>
+              <p className="cta-label relative z-10" style={{ clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0% 100%)' }}>Media</p>
+              <svg 
+                className="w-6 h-6 flex-shrink-0 relative z-10"
+                fill="none"
+                stroke="white"
+                strokeWidth="2"
+                viewBox="0 0 48 24"
+                style={{ clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0% 100%)' }}
+              >
+                <line x1="0" y1="12" x2="36" y2="12" />
+                <path 
+                  strokeLinecap="round" 
+                  strokeLinejoin="round" 
+                  strokeDasharray="4 2"
+                  d="M30 6l6 6-6 6" 
+                />
+              </svg>
+            </button>
+          </Link>
         </div>
       </div>
       <Partners />

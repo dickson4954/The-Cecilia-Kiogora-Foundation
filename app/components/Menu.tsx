@@ -36,7 +36,7 @@ export default function Menu({ isOpen, setIsOpen }: MenuProps){
                 const svgCenterX = svgWidth / 2;
 
                 const OPEN_HIDDEN = `M${svgWidth},0 Q${svgCenterX},0 0,0 L0,0 Q${svgCenterX},0 ${svgWidth},0 Z`;
-                const OPEN_BULGE = `M${svgWidth},345 Q${svgCenterX},620 0,345 L0,0 Q${svgCenterX},0 ${svgWidth},0 Z`;
+                const OPEN_BULGE = `M${svgWidth},1000 Q${svgCenterX},1500 0,1000 L0,0 Q${svgCenterX},0 ${svgWidth},0 Z`;
                 const OPEN_FULL = `M${svgWidth},${svgHeight} Q${svgCenterX},${svgHeight} 0,${svgHeight} L0,0 Q${svgCenterX},0 ${svgWidth},0 Z`;
 
                 const menuBg = menuBgRef.current;
@@ -106,7 +106,7 @@ export default function Menu({ isOpen, setIsOpen }: MenuProps){
                 const svgHeight = menuBgSvgRef.current.viewBox.baseVal.height;
                 const svgCenterX = svgWidth / 2;
 
-                const CLOSE_BULGE = `M${svgWidth},350 Q${svgCenterX},130 0,350 L0,${svgHeight} L${svgWidth},${svgHeight} Z`;
+                const CLOSE_BULGE = `M${svgWidth},1000 Q${svgCenterX},700 0,1000 L0,${svgHeight} L${svgWidth},${svgHeight} Z`;
                 const CLOSE_HIDDEN = `M${svgWidth},${svgHeight} Q${svgCenterX},${svgHeight} 0,${svgHeight} L0,${svgHeight} L${svgWidth},${svgHeight} Z`;
 
                 const menuBg = menuBgRef.current;
@@ -182,15 +182,16 @@ return (
                 <Link href="/biography" onClick={() => setIsOpen(false)} className="font-bold hover:opacity-70 transition-opacity mb-1">biography</Link>
                 <Link href="/whatwedo" onClick={() => setIsOpen(false)} className="font-bold hover:opacity-70 transition-opacity mb-1 relative">what we do</Link>
                 <Link href="/ourteam" onClick={() => setIsOpen(false)} className="font-bold hover:opacity-70 transition-opacity">our team</Link>
+                <Link href="/media" onClick={() => setIsOpen(false)} className="font-bold hover:opacity-70 transition-opacity">media</Link>
             </nav>
             <div ref={menuInfoItemsRef} className="menu-info text-left w-full pb-2 sm:pb-3 md:pb-1 opacity-0 self-start">
                 <p className="text-lg sm:text-5xl md:text-sm text-[#0B5A36] font-bold mb-1 uppercase tracking-wider">GET IN TOUCH</p>
                 <p className="text-lg sm:text-5xl md:text-sm font-bold hover:opacity-70 transition-opacity w-full break-words">info@ceciliakiogorafoundation.org</p>
                 <p className="text-lg sm:text-5xl md:text-sm font-bold hover:opacity-70 transition-opacity w-full break-words">(+254) 0119009000</p>
-                <p className="text-lg sm:text-5xl md:text-sm hover:opacity-70 transition-opacity mt-1 w-full break-words">Spurmall, off Thika Superhighway, First Floor F29, Nairobi, Kenya</p>
+                <p className="text-sm hover:opacity-70 transition-opacity mt-1 w-full break-words">Spurmall, off Thika Superhighway, First Floor F29, Nairobi, Kenya</p>
             </div>
-            <svg ref={menuBgSvgRef} className="absolute top-0 left-0 w-full h-full pointer-events-none z-[-1]" viewBox="0 0 100 100" preserveAspectRatio="none">
-                <path ref={menuBgRef} id="menu-path" fill="#FFFFFF" d="M100,100 L0,100 L0,0 L100,0 Z"/>
+            <svg ref={menuBgSvgRef} className="absolute top-0 left-0 w-full h-full pointer-events-none z-[-1]" viewBox="0 0 100 2000" preserveAspectRatio="none">
+                <path ref={menuBgRef} id="menu-path" fill="#FFFFFF" d="M100,2000 L0,2000 L0,0 L100,0 Z"/>
             </svg>
         </div>
     </div>
