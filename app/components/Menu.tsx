@@ -182,7 +182,7 @@ return (
                 <Link href="/biography" onClick={() => setIsOpen(false)} className="font-bold hover:opacity-70 transition-opacity mb-1">biography</Link>
                 <Link href="/whatwedo" onClick={() => setIsOpen(false)} className="font-bold hover:opacity-70 transition-opacity mb-1 relative">what we do</Link>
                 <Link href="/ourteam" onClick={() => setIsOpen(false)} className="font-bold hover:opacity-70 transition-opacity">our team</Link>
-                <Link href="/media" onClick={() => setIsOpen(false)} className="font-bold hover:opacity-70 transition-opacity">media</Link>
+          
             </nav>
             <div ref={menuInfoItemsRef} className="menu-info text-left w-full pb-2 sm:pb-3 md:pb-1 opacity-0 self-start">
                 <p className="text-lg sm:text-5xl md:text-sm text-[#0B5A36] font-bold mb-1 uppercase tracking-wider">GET IN TOUCH</p>
