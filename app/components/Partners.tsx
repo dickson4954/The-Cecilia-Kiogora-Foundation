@@ -1,5 +1,7 @@
 'use client';
 
+import Link from 'next/link';
+
 export default function Partners() {
   const partners = [
     { name: 'Partner 1', logo: '/image-1.jpeg' },
@@ -28,6 +30,27 @@ export default function Partners() {
             </div>
           ))}
         </div>
+      </div>
+      <div className="flex justify-center mt-6">
+        <Link
+          href="/partners"
+          className="flex items-center gap-2 bg-black text-white px-6 py-3 rounded-lg font-medium hover:bg-gray-800 transition-colors"
+        >
+          Become a Partner
+          <svg
+            className="w-5 h-5"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M5 10l7-7m0 0l7 7m-7-7v18"
+            />
+          </svg>
+        </Link>
       </div>
       <style jsx>{`
         @keyframes marquee {
