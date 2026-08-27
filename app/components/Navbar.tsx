@@ -20,7 +20,7 @@ export default function Navbar({ isOpen, setIsOpen }: NavbarProps){
                         alt="The Cecilia Kiogora Foundation Logo"
                         width={150}
                         height={120}
-                        className="h-10 sm:h-12 md:h-20 w-auto"
+                        className="h-14 sm:h-16 md:h-20 w-auto"
                         style={{ width: '150', height: '120' }}
                     />
                 </Link>

@@ -197,7 +197,7 @@ export default function Whatwedo() {
         </div>
 
         {/* Become a Volunteer Button */}
-        <div className="flex justify-center mt-12">
+        <div className="flex justify-center gap-4 mt-12">
           <Link
             href="/volunteer"
             className="flex items-center gap-2 bg-black text-white px-6 py-3 rounded-lg font-medium hover:bg-gray-800 transition-colors"
@@ -216,6 +216,26 @@ export default function Whatwedo() {
                 d="M5 10l7-7m0 0l7 7m-7-7v18"
               />
             </svg>
+          </Link>
+          <Link href="/media">
+            <button className="bg-black text-white px-8 py-3 rounded-lg text-base font-medium hover:bg-gray-800 transition-colors flex items-center justify-center gap-2">
+              <p>Media</p>
+              <svg 
+                className="w-5 h-5 flex-shrink-0"
+                fill="none"
+                stroke="white"
+                strokeWidth="2"
+                viewBox="0 0 48 24"
+              >
+                <line x1="0" y1="12" x2="36" y2="12" />
+                <path 
+                  strokeLinecap="round" 
+                  strokeLinejoin="round" 
+                  strokeDasharray="4 2"
+                  d="M30 6l6 6-6 6" 
+                />
+              </svg>
+            </button>
           </Link>
         </div>
       </div>

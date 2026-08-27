@@ -31,11 +31,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" style={{ backgroundColor: 'transparent' }}>
+    <html lang="en" style={{ backgroundColor: '#EEE6D2' }}>
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </head>
-      <body className={`${powerGrotesque.variable} antialiased`} style={{ fontFamily: 'var(--font-power-grotesque)', backgroundColor: 'transparent' }}>
+      <body className={`${powerGrotesque.variable} antialiased`} style={{ fontFamily: 'var(--font-power-grotesque)', backgroundColor: '#EEE6D2' }}>
         <Preloader />
         <SmoothScroll />
         <Navigation />

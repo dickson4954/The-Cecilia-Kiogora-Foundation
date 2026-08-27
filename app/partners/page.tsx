@@ -493,13 +493,31 @@ export default function PartnersPage() {
 
   return (
     <main className="min-h-screen" style={{ backgroundColor: '#F8F4E8' }}>
+      {/* Hero Section */}
+      <div className="relative w-full -mx-4 sm:-mx-6 md:-mx-8 lg:mx-0 rounded-tl-[3rem] rounded-br-[3rem] rounded-tr-[1rem] rounded-bl-[1rem] overflow-hidden shadow-2xl mb-8 sm:mb-12">
+        <div className="relative h-64 sm:h-80 md:h-96 lg:h-[28rem]">
+          <img 
+            src="/hero-bg.webp" 
+            alt="Partners Hero Background" 
+            className="w-full h-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
+            <div className="text-center px-4">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-white mb-4 sm:mb-6">
+                Become a Partner
+              </h1>
+              <p className="text-base sm:text-lg md:text-xl text-white/90 max-w-2xl mx-auto">
+                Join us in making a difference through meaningful partnerships
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div className="container mx-auto px-4 sm:px-6 md:px-8 py-6 sm:py-8 md:py-12 lg:py-16">
         <div className="bg-white rounded-lg shadow-lg p-4 sm:p-6 md:p-8 lg:p-10 mb-4 sm:mb-6 md:mb-8">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl font-bold text-black text-center mb-4">
-            Become a Partner
-          </h1>
-          <p className="text-lg md:text-xl text-[#0B5A36] text-center mt-4 max-w-3xl mx-auto">
-            Join us in making a difference. Partner with The Cecilia Kiogora Foundation to support our mission of empowering communities through education, healthcare, and spiritual growth.
+          <p className="text-lg md:text-xl text-[#0B5A36] text-center max-w-3xl mx-auto">
+            Partner with The Cecilia Kiogora Foundation to support our mission of empowering communities through education, healthcare, and spiritual growth.
           </p>
         </div>
 
