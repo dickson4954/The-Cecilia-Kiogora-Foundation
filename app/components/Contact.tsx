@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import ReactCountryFlag from 'react-country-flag';
 import 'quill/dist/quill.snow.css';
+import PageHero from './PageHero';
 
 interface Country {
   name: string;
@@ -688,13 +689,13 @@ export default function Contact() {
 
   return (
     <main className="min-h-screen" style={{ backgroundColor: '#F8F4E8' }}>
+      <PageHero
+        title="Contact Us"
+        subtitle="We'd love to hear from you. Reach out and let's make a difference together."
+        image="/element-1766991376-1787774550457.jpg"
+      />
+
       <div className="container mx-auto px-4 sm:px-6 md:px-8 py-6 sm:py-8 md:py-12 lg:py-16">
-        <div className="bg-white rounded-lg shadow-lg p-4 sm:p-6 md:p-8 lg:p-10 mb-4 sm:mb-6 md:mb-8">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl font-bold text-black text-center">
-            Contact Us
-          </h1>
-        </div>
-      
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 md:gap-8">
         {/* Get in Touch Card */}
         <div className="bg-[#5F8F3A] rounded-lg shadow-lg p-4 sm:p-6 md:p-8 lg:p-10">

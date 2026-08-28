@@ -48,7 +48,9 @@ html, body {
 }
 
 html.home-lock,
-html.home-lock body {
+html.home-lock body,
+html.menu-lock,
+html.menu-lock body {
   overflow: hidden !important;
   height: 100%;
   overscroll-behavior: none;
@@ -67,14 +69,15 @@ html.home-lock main {
 .homepage {
   position: relative;
   background: #EEE6D2;
+  isolation: isolate;
 }
 
 .slider-container .card {
   position: absolute;
-  top: 50%;
+  top: 52%;
   left: 50%;
   width: min(520px, 78vw);
-  height: min(380px, 46dvh);
+  height: min(360px, 44dvh);
   border-radius: 12px;
   overflow: hidden;
   background-color: #111;
@@ -83,6 +86,7 @@ html.home-lock main {
   -webkit-transform-style: preserve-3d;
   will-change: transform;
   box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+  backface-visibility: hidden;
 }
 
 .slider-container .card img {
@@ -378,16 +382,21 @@ html.home-lock main {
 .slider-container {
   position: relative;
   width: 100%;
-  height: 100vh;
+  height: calc(100dvh - 3.5rem);
   background: #EEE6D2;
+  /* Clip the bottom so leaving cards vanish; keep top open for the 3D stack */
+  overflow: visible;
+  clip-path: inset(-35% -15% 0 -15%);
+  isolation: isolate;
+  z-index: 1;
 }
 
 .slider-scene {
   position: absolute;
   inset: 0;
-  perspective: 700px;
-  -webkit-perspective: 700px;
-  perspective-origin: 50% 55%;
+  perspective: 900px;
+  -webkit-perspective: 900px;
+  perspective-origin: 50% 45%;
   transform-style: preserve-3d;
   -webkit-transform-style: preserve-3d;
 }
@@ -401,19 +410,15 @@ html.home-lock main {
 }
 
 @media (max-width: 767px) {
-  .homepage {
-    height: calc(100dvh - 3.5rem);
-  }
-
   .slider-scene {
-    perspective: 420px;
-    -webkit-perspective: 420px;
+    perspective: 520px;
+    -webkit-perspective: 520px;
   }
 
   .slider-container .card {
-    width: min(85vw, 360px);
-    height: min(48dvh, 380px);
-    border-radius: 16px;
+    width: min(68vw, 270px);
+    height: min(32dvh, 250px);
+    border-radius: 12px;
   }
 
   .slider-container .copy {
@@ -422,23 +427,23 @@ html.home-lock main {
   }
 
   .slider-container .copy h1 {
-    font-size: clamp(1.75rem, 9vw, 2.5rem);
+    font-size: clamp(1.35rem, 7vw, 1.9rem);
     letter-spacing: 0.02em;
   }
 }
 
 @media (min-width: 768px) {
-  .homepage {
+  .slider-container {
     height: calc(100dvh - 5rem);
   }
 
   .slider-scene {
-    perspective: 240px;
-    -webkit-perspective: 240px;
+    perspective: 420px;
+    -webkit-perspective: 420px;
   }
 
   .slider-container .card {
-    width: min(560px, 52vw);
-    height: min(500px, 58dvh);
+    width: min(520px, 50vw);
+    height: min(440px, 52dvh);
   }
 }

@@ -11,10 +11,27 @@ const ease = (t: number): number => t * (2 - t);
 const getStackConfig = () => {
   const mobile = window.innerWidth < 768;
   return {
-    yBase: mobile ? -10 : -16,
-    yStep: mobile ? 16 : 18,
-    zStep: mobile ? 52 : 28,
-    scaleStep: mobile ? 0.07 : 0.04,
+    yBase: mobile ? -14 : -18,
+    yStep: mobile ? 15 : 17,
+    zStep: mobile ? 56 : 32,
+    scaleStep: mobile ? 0.08 : 0.05,
+    tilt: mobile ? 2.5 : 3,
+  };
+};
+
+const stackPropsForIndex = (i: number, total: number) => {
+  const { yBase, yStep, zStep, scaleStep, tilt } = getStackConfig();
+  return {
+    xPercent: -50,
+    yPercent: -50,
+    x: 0,
+    y: `${yBase + yStep * i}%`,
+    z: zStep * i,
+    scale: 1 - (total - 1 - i) * scaleStep,
+    rotationX: (total - 1 - i) * tilt,
+    zIndex: i,
+    transformOrigin: '50% 100%',
+    force3D: true,
   };
 };
 
@@ -42,19 +59,15 @@ const getCards = (): HTMLElement[] => {
 
 export const initializeCards = (): void => {
   const cards = getCards();
-  const { yBase, yStep, zStep, scaleStep } = getStackConfig();
+  if (!cards.length) return;
 
   gsap.to(cards, {
-    xPercent: -50,
-    yPercent: -50,
-    x: 0,
-    y: (i: number) => `${yBase + yStep * i}%`,
-    z: (i: number) => zStep * i,
-    scale: (i: number) => 1 - (cards.length - 1 - i) * scaleStep,
-    rotationX: (i: number) => (cards.length - 1 - i) * 2,
+    ...stackPropsForIndex(0, cards.length),
+    y: (i: number) => stackPropsForIndex(i, cards.length).y,
+    z: (i: number) => stackPropsForIndex(i, cards.length).z,
+    scale: (i: number) => stackPropsForIndex(i, cards.length).scale,
+    rotationX: (i: number) => stackPropsForIndex(i, cards.length).rotationX,
     zIndex: (i: number) => i,
-    transformOrigin: '50% 100%',
-    force3D: true,
     duration: 1,
     ease: 'cubic',
     stagger: -0.1,
@@ -79,18 +92,39 @@ const advanceSlider = (): void => {
     ease: 'cubic',
   });
 
+  // Slide front card down (bottom-clipped). Never let it animate into the back.
   gsap.to(lastCard, {
-    y: '+=150%',
-    duration: 0.75,
+    y: '+=130%',
+    duration: 0.7,
     ease: 'cubic',
     onComplete: () => {
+      // Hide before restacking so the recycle path is never visible
+      gsap.set(lastCard, { autoAlpha: 0 });
       slider.prepend(lastCard);
-      initializeCards();
+
+      const stacked = getCards();
+      const total = stacked.length;
+
+      stacked.forEach((card, i) => {
+        const props = stackPropsForIndex(i, total);
+
+        if (card === lastCard) {
+          // Snap straight to the back of the stack — no flight animation
+          gsap.set(card, { ...props, autoAlpha: 1 });
+        } else {
+          gsap.to(card, {
+            ...props,
+            duration: 0.9,
+            ease: 'cubic',
+          });
+        }
+      });
+
       gsap.set(lastCard.querySelectorAll('h1 span'), { y: -200 });
 
       window.setTimeout(() => {
         isAnimating = false;
-      }, 1000);
+      }, 950);
     },
   });
 

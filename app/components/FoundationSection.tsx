@@ -95,7 +95,7 @@ export default function FoundationSection() {
 
   return (
     <section
-      className="relative w-full min-h-screen py-6 md:py-8 lg:py-10 z-50"
+      className="relative w-full min-h-screen py-6 md:py-8 lg:py-10 z-10"
       style={{ backgroundColor: 'var(--color-dark-green)' }}
       aria-label="Navigation tiles carousel: Wimbledon Foundation"
     >

@@ -23,6 +23,19 @@ export default function Menu({ isOpen, setIsOpen }: MenuProps){
     const isMounted = useRef(false);
 
     useEffect(() => {
+        const root = document.documentElement;
+        if (isOpen) {
+            root.classList.add('menu-lock');
+        } else {
+            root.classList.remove('menu-lock');
+        }
+
+        return () => {
+            root.classList.remove('menu-lock');
+        };
+    }, [isOpen]);
+
+    useEffect(() => {
         // Skip animation on initial mount
         if (!isMounted.current) {
             isMounted.current = true;

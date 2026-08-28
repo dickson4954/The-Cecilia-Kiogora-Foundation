@@ -10,17 +10,20 @@ export default function SmoothScroll() {
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
     });
 
-    const syncHomeLock = () => {
-      if (document.documentElement.classList.contains('home-lock')) {
+    const syncScrollLock = () => {
+      const root = document.documentElement;
+      if (root.classList.contains('home-lock')) {
         lenis.stop();
         lenis.scrollTo(0, { immediate: true });
+      } else if (root.classList.contains('menu-lock')) {
+        lenis.stop();
       } else {
         lenis.start();
       }
     };
 
-    syncHomeLock();
-    const observer = new MutationObserver(syncHomeLock);
+    syncScrollLock();
+    const observer = new MutationObserver(syncScrollLock);
     observer.observe(document.documentElement, {
       attributes: true,
       attributeFilter: ['class'],

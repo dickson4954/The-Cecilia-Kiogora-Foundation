@@ -51,7 +51,7 @@ export default function Partners() {
   }, []);
 
   return (
-    <div className="w-full bg-white py-8 pb-0 md:pb-8 overflow-hidden">
+    <div className="relative z-20 w-full bg-white py-10 md:py-12 overflow-hidden">
       <div className="text-center mb-6">
         <h3 className="text-2xl md:text-3xl font-bold text-gray-800">Our Partners</h3>
       </div>
@@ -114,23 +114,17 @@ export default function Partners() {
       <div className="flex justify-center mt-6">
         <Link
           href="/partners"
-          className="flex items-center gap-2 bg-black text-white px-6 py-3 rounded-full font-medium hover:bg-gray-800 transition-colors"
+          className="inline-flex items-center gap-1.5 bg-black text-white px-4 py-1.5 sm:px-5 sm:py-2 rounded-full text-sm font-medium hover:bg-gray-800 transition-colors"
         >
           Become a Partner
           <svg
-            className="w-12 h-6 flex-shrink-0 ml-2"
+            className="w-5 h-5 flex-shrink-0"
             fill="none"
-            stroke="white"
+            stroke="currentColor"
             strokeWidth="2"
-            viewBox="0 0 48 24"
+            viewBox="0 0 24 24"
           >
-            <line x1="0" y1="12" x2="36" y2="12" />
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeDasharray="4 2"
-              d="M30 6l6 6-6 6"
-            />
+            <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
           </svg>
         </Link>
       </div>

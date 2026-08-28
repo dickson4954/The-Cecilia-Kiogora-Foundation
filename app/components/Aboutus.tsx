@@ -1,52 +1,18 @@
+import PageHero from './PageHero';
+
 export default function Aboutus() {
 
   return (
 
-    <div className="container mx-auto px-4 sm:px-6 md:px-8 py-8 sm:py-12 md:py-16 lg:py-20" style={{ backgroundColor: '#F8F4E8' }}>
+    <div style={{ backgroundColor: '#F8F4E8' }}>
 
-      
+      <PageHero
+        title="About Us"
+        subtitle="Empowering communities, transforming lives through sustainable change"
+        image="/element-1775259360-1787774581362.jpg"
+      />
 
-      {/* Hero Section */}
-
-      <div className="relative rounded-tl-[3rem] rounded-br-[3rem] rounded-tr-[1rem] rounded-bl-[1rem] overflow-hidden shadow-2xl mb-8 sm:mb-12">
-
-        <div className="relative h-64 sm:h-80 md:h-96 lg:h-[28rem]">
-
-          <img 
-
-            src="/hero-bg.webp" 
-
-            alt="Hero Background" 
-
-            className="w-full h-full object-cover object-center"
-
-          />
-
-          <div className="absolute inset-0 bg-black/40 flex items-center justify-bottom">
-
-            <div className="text-center px-4">
-
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-white mb-4 sm:mb-6">
-
-                About Us
-
-              </h1>
-
-              <p className="text-base sm:text-lg md:text-xl text-white/90 max-w-2xl mx-auto">
-
-                Empowering communities, transforming lives through sustainable change
-
-              </p>
-
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-
-      
+      <div className="container mx-auto px-4 sm:px-6 md:px-8 py-8 sm:py-12 md:py-16 lg:py-20">
 
       {/* Founder Letter Section */}
 
@@ -233,6 +199,8 @@ export default function Aboutus() {
         </div>
 
       </div>
+
+    </div>
 
     </div>
 

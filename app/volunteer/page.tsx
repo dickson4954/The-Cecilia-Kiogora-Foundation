@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import ReactCountryFlag from 'react-country-flag';
 import 'quill/dist/quill.snow.css';
+import PageHero from '../components/PageHero';
 
 interface Country {
   name: string;
@@ -495,16 +496,13 @@ export default function VolunteerPage() {
 
   return (
     <main className="min-h-screen" style={{ backgroundColor: '#F8F4E8' }}>
-      <div className="container mx-auto px-4 sm:px-6 md:px-8 py-6 sm:py-8 md:py-12 lg:py-16">
-        <div className="bg-white rounded-lg shadow-lg p-4 sm:p-6 md:p-8 lg:p-10 mb-4 sm:mb-6 md:mb-8">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl font-bold text-black text-center">
-            Become a Volunteer
-          </h1>
-          <p className="text-lg md:text-xl text-gray-700 text-center mt-4 max-w-3xl mx-auto">
-            Join our community of dedicated volunteers making a real difference. Your time and skills can help transform lives and build stronger communities.
-          </p>
-        </div>
+      <PageHero
+        title="Become a Volunteer"
+        subtitle="Join our community of dedicated volunteers making a real difference. Your time and skills can help transform lives and build stronger communities."
+        image="/element-1777100284-1787773015255.jpg"
+      />
 
+      <div className="container mx-auto px-4 sm:px-6 md:px-8 py-6 sm:py-8 md:py-12 lg:py-16">
         <div className="bg-white rounded-lg shadow-lg p-4 sm:p-6 md:p-8 lg:p-10 max-w-4xl mx-auto">
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-black mb-6">
             Volunteer Application
