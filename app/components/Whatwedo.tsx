@@ -2,10 +2,48 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
+import gsap from 'gsap';
 
 export default function Whatwedo() {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [isMounted, setIsMounted] = useState(false);
+  const volunteerButtonRef = useRef<HTMLAnchorElement>(null);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
+  useEffect(() => {
+    const button = volunteerButtonRef.current;
+    if (!button || !isMounted) return;
+
+    const handleMouseEnter = () => {
+      gsap.to(button, {
+        y: -5,
+        duration: 0.3,
+        ease: "power1.inOut",
+        yoyo: true,
+        repeat: 1
+      });
+    };
+
+    const handleMouseLeave = () => {
+      gsap.to(button, {
+        y: 0,
+        duration: 0.3,
+        ease: "power1.inOut"
+      });
+    };
+
+    button.addEventListener('mouseenter', handleMouseEnter);
+    button.addEventListener('mouseleave', handleMouseLeave);
+
+    return () => {
+      button.removeEventListener('mouseenter', handleMouseEnter);
+      button.removeEventListener('mouseleave', handleMouseLeave);
+    };
+  }, [isMounted]);
 
   const services = [
     {
@@ -196,47 +234,33 @@ export default function Whatwedo() {
           </div>
         </div>
 
-        {/* Become a Volunteer Button */}
-        <div className="flex justify-center gap-4 mt-12">
-          <Link
-            href="/volunteer"
-            className="flex items-center gap-2 bg-black text-white px-6 py-3 rounded-lg font-medium hover:bg-gray-800 transition-colors"
-          >
-            Become a Volunteer
-            <svg
-              className="w-5 h-5"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
+        {/* Inspired Card */}
+        <div className="bg-white rounded-lg shadow-lg p-6 sm:p-8 md:p-10 max-w-4xl mx-auto mt-12">
+          <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-black text-center mb-4">
+            Inspired by what we do for the community
+          </h3>
+          <div className="flex justify-center mt-6">
+            <Link
+              ref={volunteerButtonRef}
+              href="/volunteer"
+              className="flex items-center gap-2 bg-black text-white px-4 py-2 sm:px-5 sm:py-2.5 rounded-lg font-medium hover:bg-gray-800 transition-colors text-sm sm:text-base"
             >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M5 10l7-7m0 0l7 7m-7-7v18"
-              />
-            </svg>
-          </Link>
-          <Link href="/media">
-            <button className="bg-black text-white px-8 py-3 rounded-lg text-base font-medium hover:bg-gray-800 transition-colors flex items-center justify-center gap-2">
-              <p>Media</p>
-              <svg 
-                className="w-5 h-5 flex-shrink-0"
+              Become a Volunteer
+              <svg
+                className="w-4 h-4 sm:w-5 sm:h-5"
                 fill="none"
-                stroke="white"
-                strokeWidth="2"
-                viewBox="0 0 48 24"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
               >
-                <line x1="0" y1="12" x2="36" y2="12" />
-                <path 
-                  strokeLinecap="round" 
-                  strokeLinejoin="round" 
-                  strokeDasharray="4 2"
-                  d="M30 6l6 6-6 6" 
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M14 5l7 7m0 0l-7 7m7-7H3"
                 />
               </svg>
-            </button>
-          </Link>
+            </Link>
+          </div>
         </div>
       </div>
     </section>

@@ -1,24 +1,18 @@
 'use client';
 
 import Image from 'next/image';
+import PageHero from './PageHero';
 
 export default function Donate() {
   return (
-    <main className="min-h-screen py-20" style={{ backgroundColor: '#000000' }}>
-      <div className="container mx-auto px-4 sm:px-6 md:px-8">
-        <div className="text-center mb-12">
-          <div className="flex items-center justify-center gap-4 mb-4">
-            <svg className="w-12 h-12 md:w-16 md:h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />
-            </svg>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white">
-              Donate Now
-            </h1>
-          </div>
-          <p className="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto">
-            Your support helps us make a difference in our community. Choose your preferred donation method below.
-          </p>
-        </div>
+    <main className="min-h-screen" style={{ backgroundColor: '#F8F4E8' }}>
+      <PageHero
+        title="Donate Now"
+        subtitle="Your support helps us make a difference in our community. Choose your preferred donation method below."
+        image="/element-1766991376-1787774550457.jpg"
+      />
+
+      <div className="container mx-auto px-4 sm:px-6 md:px-8 py-6 sm:py-8 md:py-12 lg:py-16">
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
           {/* M-Pesa */}

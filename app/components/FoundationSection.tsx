@@ -14,25 +14,25 @@ const tiles: Tile[] = [
   {
     id: 0,
     title: 'Welcome',
-    href: '/foundation/welcome',
+    href: '/',
     image: '/image-1.jpeg'
   },
   {
     id: 1,
-    title: 'Who We Are',
-    href: '/foundation/who-we-are',
+    title: 'Media',
+    href: '/media',
     image: '/image-2.jpeg'
   },
   {
     id: 2,
     title: 'What We Do',
-    href: '/foundation/what-we-do',
+    href: 'whatwedo',
     image: '/image-3.jpeg'
   },
   {
     id: 3,
     title: 'Making a Difference',
-    href: '/foundation/making-a-difference',
+    href: '/media',
     image: '/image-1.webp'
   },
   {
@@ -43,14 +43,14 @@ const tiles: Tile[] = [
   },
   {
     id: 5,
-    title: 'News and Publications',
-    href: '/foundation/news-and-publications',
+    title: 'Become a partner',
+    href: '/partners',
     image: '/image-3.webp'
   },
   {
     id: 6,
-    title: 'At The Championships',
-    href: '/foundation/at-the-championships',
+    title: 'Become a volunteer',
+    href: '/volunteer',
     image: '/image.webp'
   }
 ];

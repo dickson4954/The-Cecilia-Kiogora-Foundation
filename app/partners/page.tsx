@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from 'react';
 import ReactCountryFlag from 'react-country-flag';
 import 'quill/dist/quill.snow.css';
 import PageHero from '../components/PageHero';
+import Image from 'next/image';
 
 interface Country {
   name: string;
@@ -507,12 +508,26 @@ export default function PartnersPage() {
           </p>
         </div>
 
-        <div className="bg-white rounded-lg shadow-lg p-4 sm:p-6 md:p-8 lg:p-10 max-w-4xl mx-auto">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-black mb-6">
-            Partnership Application
-          </h2>
+        <div className="bg-white rounded-lg shadow-lg overflow-hidden max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2">
+            {/* Image Side */}
+            <div className="relative h-64 md:h-auto min-h-[400px]">
+              <Image
+                src="/element-1055445307-1787774731627.jpg"
+                alt="Partnership"
+                fill
+                className="object-cover"
+                sizes="(max-width: 768px) 100vw, 50vw"
+              />
+            </div>
+            
+            {/* Form Side */}
+            <div className="p-4 sm:p-6 md:p-8 lg:p-10">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-black mb-6">
+                Partnership Application
+              </h2>
 
-          <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
+              <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
             <div>
               <label htmlFor="name" className="block text-base sm:text-lg font-medium text-black mb-1 sm:mb-2">
                 Your Name
@@ -706,7 +721,9 @@ export default function PartnersPage() {
               </div>
             )}
           </form>
+          </div>
         </div>
+      </div>
       </div>
     </main>
   );

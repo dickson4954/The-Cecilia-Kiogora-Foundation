@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from 'react';
 import ReactCountryFlag from 'react-country-flag';
 import 'quill/dist/quill.snow.css';
 import PageHero from '../components/PageHero';
+import Image from 'next/image';
 
 interface Country {
   name: string;
@@ -503,12 +504,26 @@ export default function VolunteerPage() {
       />
 
       <div className="container mx-auto px-4 sm:px-6 md:px-8 py-6 sm:py-8 md:py-12 lg:py-16">
-        <div className="bg-white rounded-lg shadow-lg p-4 sm:p-6 md:p-8 lg:p-10 max-w-4xl mx-auto">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-black mb-6">
-            Volunteer Application
-          </h2>
+        <div className="bg-white rounded-lg shadow-lg overflow-hidden max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2">
+            {/* Image Side */}
+            <div className="relative h-64 md:h-auto min-h-[400px]">
+              <Image
+                src="/element-1777100284-1787773015255.jpg"
+                alt="Volunteer"
+                fill
+                className="object-cover"
+                sizes="(max-width: 768px) 100vw, 50vw"
+              />
+            </div>
+            
+            {/* Form Side */}
+            <div className="p-4 sm:p-6 md:p-8 lg:p-10">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-black mb-6">
+                Volunteer Application
+              </h2>
 
-          <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
+              <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
             <div>
               <label htmlFor="name" className="block text-base sm:text-lg font-medium text-black mb-1 sm:mb-2">
                 Full Name
@@ -718,7 +733,9 @@ export default function VolunteerPage() {
               </div>
             )}
           </form>
+          </div>
         </div>
+      </div>
       </div>
     </main>
   );
