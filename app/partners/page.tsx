@@ -724,6 +724,28 @@ export default function PartnersPage() {
           </div>
         </div>
       </div>
+
+      {/* Volunteer CTA Section */}
+      <div className="container mx-auto px-4 sm:px-6 md:px-8 py-8 md:py-12">
+        <div className="bg-[#F8F4E8] rounded-lg shadow-lg p-6 md:p-8 max-w-6xl mx-auto text-center">
+          <p className="text-lg md:text-xl text-gray-700 mb-4">Interested in volunteering instead?</p>
+          <a
+            href="/volunteer"
+            className="inline-flex items-center gap-2 bg-black text-white px-6 py-3 rounded-full font-medium hover:bg-gray-800 transition-colors"
+          >
+            Become a Volunteer
+            <svg
+              className="w-5 h-5 flex-shrink-0"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              viewBox="0 0 24 24"
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+      </div>
       </div>
     </main>
   );
