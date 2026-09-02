@@ -66,14 +66,14 @@ export default function Footer(){
                     <div className="mt-6 sm:mt-8 pt-4 sm:pt-6 border-t border-gray-300 flex flex-col sm:flex-row justify-between items-center text-xs sm:text-sm text-gray-200">
                         <div>© 2026 Cecilia Kiogora Foundation. All rights reserved.</div>
                         <div className="flex items-center justify-center">
-                            <Image 
-                                src="/image.webp" 
-                                alt="The Cecilia Kiogora Foundation Logo"
-                                width={150}
-                                height={120}
-                                className="h-10 sm:h-12 md:h-20 w-auto"
-                                style={{ width: '150', height: '120' }}
-                            />
+                             <Image 
+                                                   src="/image.webp" 
+                                                   alt="The Cecilia Kiogora Foundation Logo"
+                                                   width={150}
+                                                   height={120}
+                                                   className="h-14 sm:h-16 md:h-20 w-auto"
+                                                   style={{ width: '150', height: '120' }}
+                                               />
                         </div>
                         <div className="mt-2 sm:mt-0">
                             <a href="https://devsamsonkinyua.com" className="text-gray-300 hover:text-white transition-colors">Developed by Devsamsonkinyua.com</a>
