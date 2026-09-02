@@ -1,19 +1,18 @@
 'use client';
 
 import Image from 'next/image';
+import PageHero from '../components/PageHero';
 
 export default function MediaPage() {
   return (
     <main className="min-h-screen" style={{ backgroundColor: '#F8F4E8' }}>
+      <PageHero
+        title="Media Gallery"
+        subtitle="Explore our collection of photos showcasing the impactful work of The Cecilia Kiogora Foundation in communities across Kenya."
+        image="/element-1775259360-1787774581362.jpg"
+      />
+
       <div className="container mx-auto px-4 sm:px-6 md:px-8 py-6 sm:py-8 md:py-12 lg:py-16">
-        <div className="bg-white rounded-lg shadow-lg p-4 sm:p-6 md:p-8 lg:p-10 mb-4 sm:mb-6 md:mb-8">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl font-bold text-black text-center mb-4">
-            Media Gallery
-          </h1>
-          <p className="text-lg md:text-xl text-gray-700 text-center mt-4 max-w-3xl mx-auto">
-            Explore our collection of photos showcasing the impactful work of The Cecilia Kiogora Foundation in communities across Kenya.
-          </p>
-        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 max-w-6xl mx-auto mb-8">
           {/* Photo Card 1 */}
