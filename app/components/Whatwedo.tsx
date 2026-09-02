@@ -153,7 +153,19 @@ export default function Whatwedo() {
                       <div className="service-card-desc text-white/90 text-sm md:text-lg leading-relaxed">
                         {service.description.split('\n').map((line, lineIndex) => (
                           <p key={lineIndex} className={lineIndex > 0 ? 'mt-3' : ''}>
-                            {line}
+                            {line.startsWith('Our Commitment:') ? (
+                              <>
+                                <span className="font-bold">Our Commitment:</span>
+                                {line.substring('Our Commitment:'.length)}
+                              </>
+                            ) : line.startsWith('Focus Areas:') ? (
+                              <>
+                                <span className="font-bold">Focus Areas:</span>
+                                {line.substring('Focus Areas:'.length)}
+                              </>
+                            ) : (
+                              line
+                            )}
                           </p>
                         ))}
                       </div>
