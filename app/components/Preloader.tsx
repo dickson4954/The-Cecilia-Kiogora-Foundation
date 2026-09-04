@@ -3,10 +3,11 @@
 import { useState, useEffect } from 'react';
 import gsap from 'gsap';
 
+const numbers = [0, 10, 27, 40, 67, 98, 99];
+
 export default function Preloader() {
   const [isVisible, setIsVisible] = useState(true);
   const [currentNumber, setCurrentNumber] = useState(0);
-  const numbers = [0, 10, 27, 40, 67, 98, 99];
 
   const hidePreloader = () => {
     const tl = gsap.timeline();
@@ -49,7 +50,7 @@ export default function Preloader() {
       clearInterval(timer);
       document.body.style.overflow = 'auto';
     };
-  }, [numbers]);
+  }, []);
 
   if (!isVisible) return null;
 
