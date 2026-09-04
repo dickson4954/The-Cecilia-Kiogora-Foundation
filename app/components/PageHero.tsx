@@ -1,3 +1,5 @@
+import Image from'next/image';
+
 interface PageHeroProps {
   title: string;
   subtitle?: string;
@@ -9,7 +11,7 @@ export default function PageHero({ title, subtitle, image }: PageHeroProps) {
     <section
       className="relative w-full overflow-hidden -mt-12 sm:-mt-16 md:-mt-20 h-[calc(50dvh+3rem)] sm:h-[calc(50dvh+4rem)] md:h-[calc(50dvh+5rem)] min-h-[320px]"
     >
-      <img
+      <Image
         src={image}
         alt=""
         className="absolute inset-0 w-full h-full object-cover object-center"

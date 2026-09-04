@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from 'react';
 import PageHero from './PageHero';
+import Image from'next/image';
 
 export default function Biography() {
   const [isPlaying, setIsPlaying] = useState(false);
@@ -97,7 +98,7 @@ export default function Biography() {
           <div className="flex items-center justify-center lg:order-last order-2">
             <div className="relative w-full max-w-md">
               <div className="relative bg-gradient-to-br from-gray-100 to-gray-200 rounded-tl-[3rem] rounded-br-[3rem] rounded-tr-[1rem] rounded-bl-[1rem] overflow-hidden shadow-2xl">
-                <img
+                <Image
                   src="/cosmos 2.webp"
                   alt="Cecilia Kiogora"
                   className="w-full h-full object-cover"

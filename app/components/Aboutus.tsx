@@ -1,4 +1,5 @@
 import PageHero from './PageHero';
+import Image from'next/image';
 
 export default function Aboutus() {
 
@@ -56,7 +57,7 @@ export default function Aboutus() {
 
               {/* Founder Image */}
 
-              <img 
+              <Image
 
                 src="/cosmos 2.webp" 
 
@@ -106,7 +107,7 @@ export default function Aboutus() {
 
             <div className="relative h-48 sm:h-56 overflow-hidden">
 
-              <img 
+              <Image
 
                 src="/image-1.webp" 
 
@@ -136,7 +137,7 @@ export default function Aboutus() {
 
             <div className="relative h-48 sm:h-56 overflow-hidden">
 
-              <img 
+              <Image
 
                 src="/image-2.webp" 
 

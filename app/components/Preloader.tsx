@@ -7,6 +7,7 @@ export default function Preloader() {
   const [isVisible, setIsVisible] = useState(true);
   const [currentNumber, setCurrentNumber] = useState(0);
   const numbers = [0, 10, 27, 40, 67, 98, 99];
+  
 
   useEffect(() => {
     // Disable scrolling when preloader is visible
