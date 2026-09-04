@@ -9,7 +9,7 @@ export default function PrivacyPage() {
             <section>
               <h2 className="text-2xl font-bold text-black mb-4">Last Updated: August 2026</h2>
               <p className="text-black leading-relaxed">
-                The Cecilia Kiogora Foundation ("we", "our", or "us") is committed to protecting the privacy and personal data of our donors, beneficiaries, partners, and website visitors. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you interact with our foundation.
+                The Cecilia Kiogora Foundation (&quot;we&quot;, &quot;our&quot;, or &quot;us&quot;) is committed to protecting the privacy and personal data of our donors, beneficiaries, partners, and website visitors. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you interact with our foundation.
               </p>
             </section>
 
@@ -104,7 +104,7 @@ export default function PrivacyPage() {
             <section>
               <h2 className="text-2xl font-bold text-gray-900 mb-4">Children's Privacy</h2>
               <p className="text-black leading-relaxed">
-                The Cecilia Kiogora Foundation's website and services are not directed to children under the age of 18. We do not knowingly collect personal information from children. If we become aware that we have inadvertently collected such information, we will take steps to delete it immediately.
+                The Cecilia Kiogora Foundation&apos;s website and services are not directed to children under the age of 18. We do not knowingly collect personal information from children. If we become aware that we have inadvertently collected such information, we will take steps to delete it immediately.
               </p>
             </section>
 
@@ -118,7 +118,7 @@ export default function PrivacyPage() {
             <section>
               <h2 className="text-2xl font-bold text-gray-900 mb-4">Changes to This Privacy Policy</h2>
               <p className="text-black leading-relaxed">
-                We may update this Privacy Policy from time to time. We will notify you of any material changes by posting the new policy on our website and updating the "Last Updated" date.
+                We may update this Privacy Policy from time to time. We will notify you of any material changes by posting the new policy on our website and updating the &quot;Last Updated&quot; date.
               </p>
             </section>
 

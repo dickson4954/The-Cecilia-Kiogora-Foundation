@@ -29,22 +29,16 @@ export default function Aboutus() {
 
             <blockquote className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-black leading-tight mb-6 sm:mb-8">
 
-              "We didn't start this to build another brand."
+              "We didn'&apos't start this to build another brand."
 
             </blockquote>
 
             <p className="text-base sm:text-lg md:text-xl text-gray-800 leading-relaxed mb-6 sm:mb-8">
 
               We started this foundation with a simple belief: that every person deserves access to quality education, healthcare, and the opportunity to build a better life. Our work is driven by the communities we serve, and we are committed to creating lasting, sustainable change that empowers individuals and transforms lives.
-
             </p>
-
           </div>
-
         </div>
-
-        
-
         {/* Right Side - Image Card */}
 
         <div className="flex flex-col items-center justify-center lg:order-last order-2">

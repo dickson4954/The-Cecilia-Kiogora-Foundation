@@ -9,7 +9,7 @@ export default function LegalPage() {
             <section>
               <h2 className="text-2xl font-bold text-black mb-4">Last Updated: August 2026</h2>
               <p className="text-black leading-relaxed">
-                The Cecilia Kiogora Foundation ("we", "our", or "us") uses cookies and similar technologies on our website to enhance your browsing experience, analyze site traffic, and improve our services. This Cookie Policy explains how we use cookies and your choices regarding their use.
+                The Cecilia Kiogora Foundation (&quot;we&quot;, &quot;our&quot;, or &quot;us&quot;) uses cookies and similar technologies on our website to enhance your browsing experience, analyze site traffic, and improve our services. This Cookie Policy explains how we use cookies and your choices regarding their use.
               </p>
             </section>
 
@@ -107,7 +107,7 @@ export default function LegalPage() {
             <section>
               <h2 className="text-2xl font-bold text-black mb-4">Updates to This Cookie Policy</h2>
               <p className="text-black leading-relaxed">
-                We may update this Cookie Policy from time to time to reflect changes in our cookie practices or for other operational, legal, or regulatory reasons. We will notify you of any material changes by posting the new policy on our website and updating the "Last Updated" date.
+                We may update this Cookie Policy from time to time to reflect changes in our cookie practices or for other operational, legal, or regulatory reasons. We will notify you of any material changes by posting the new policy on our website and updating the &quot;Last Updated&quot; date.
               </p>
             </section>
 

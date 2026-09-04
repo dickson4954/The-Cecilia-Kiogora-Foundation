@@ -7,16 +7,11 @@ import gsap from 'gsap';
 
 export default function Whatwedo() {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [isMounted, setIsMounted] = useState(false);
   const volunteerButtonRef = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
-    setIsMounted(true);
-  }, []);
-
-  useEffect(() => {
     const button = volunteerButtonRef.current;
-    if (!button || !isMounted) return;
+    if (!button) return;
 
     const handleMouseEnter = () => {
       gsap.to(button, {
@@ -43,7 +38,7 @@ export default function Whatwedo() {
       button.removeEventListener('mouseenter', handleMouseEnter);
       button.removeEventListener('mouseleave', handleMouseLeave);
     };
-  }, [isMounted]);
+  }, []);
 
   const services = [
     {

@@ -14,7 +14,8 @@ export default function PageHero({ title, subtitle, image }: PageHeroProps) {
       <Image
         src={image}
         alt=""
-        className="absolute inset-0 w-full h-full object-cover object-center"
+        fill
+        className="object-cover object-center"
       />
       <div className="absolute inset-0 bg-black/45 flex items-center justify-center pt-12 sm:pt-16 md:pt-20">
         <div className="text-center px-4 max-w-3xl">

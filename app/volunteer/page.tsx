@@ -361,7 +361,50 @@ export default function VolunteerPage() {
   const [searchTerm, setSearchTerm] = useState('');
   const countryDropdownRef = useRef<HTMLDivElement>(null);
   const quillRef = useRef<HTMLDivElement>(null);
-  const quillInstance = useRef<any>(null);
+
+  // Define Quill instance interface
+  interface QuillInstance {
+    on: (event: string, handler: () => void) => void;
+    off: (event: string, handler?: () => void) => void;
+    root: HTMLElement;
+  }
+
+  const quillInstance = useRef<QuillInstance | null>(null);
+
+  // Sanitize HTML to prevent XSS attacks
+  const sanitizeHTML = (html: string): string => {
+    const tempDiv = document.createElement('div');
+    tempDiv.innerHTML = html;
+
+    // Remove dangerous elements
+    const dangerousTags = ['script', 'iframe', 'object', 'embed', 'form', 'input', 'button'];
+    dangerousTags.forEach(tag => {
+      const elements = tempDiv.getElementsByTagName(tag);
+      while (elements[0]) {
+        elements[0].remove();
+      }
+    });
+
+    // Remove dangerous attributes from all elements
+    const allElements = tempDiv.querySelectorAll('*');
+    const dangerousAttributes = ['onclick', 'onerror', 'onload', 'onmouseover', 'onmouseout', 'onfocus', 'onblur', 'onkeydown', 'onkeyup', 'onsubmit', 'onchange', 'oninput', 'onreset', 'onselect', 'ondblclick', 'oncontextmenu', 'ondrag', 'ondrop', 'href', 'src', 'data-*'];
+    allElements.forEach(element => {
+      dangerousAttributes.forEach(attr => {
+        if (attr === 'data-*') {
+          // Remove all data attributes
+          Array.from(element.attributes).forEach(attribute => {
+            if (attribute.name.startsWith('data-')) {
+              element.removeAttribute(attribute.name);
+            }
+          });
+        } else {
+          element.removeAttribute(attr);
+        }
+      });
+    });
+
+    return tempDiv.innerHTML;
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -467,9 +510,10 @@ export default function VolunteerPage() {
       if (quillInstance.current && mounted) {
         quillInstance.current.on('text-change', () => {
           if (quillInstance.current && mounted) {
+            const sanitizedContent = sanitizeHTML(quillInstance.current.root.innerHTML);
             setFormData(prev => ({
               ...prev,
-              motivation: quillInstance.current.root.innerHTML
+              motivation: sanitizedContent
             }));
           }
         });
@@ -739,7 +783,7 @@ export default function VolunteerPage() {
 
       {/* Media CTA Section */}
       <div className="container mx-auto px-4 sm:px-6 md:px-8 py-8 md:py-12">
-        <div className="bg-[#F8F4E8] rounded-lg shadow-lg p-6 md:p-8 max-w-6xl mx-auto text-center">
+        <div className="bg-white rounded-lg shadow-lg p-6 md:p-8 max-w-6xl mx-auto text-center">
           <p className="text-lg md:text-xl text-gray-700 mb-4">See our recent works</p>
           <a
             href="/media"

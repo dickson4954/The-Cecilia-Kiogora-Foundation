@@ -7,7 +7,24 @@ export default function Preloader() {
   const [isVisible, setIsVisible] = useState(true);
   const [currentNumber, setCurrentNumber] = useState(0);
   const numbers = [0, 10, 27, 40, 67, 98, 99];
-  
+
+  const hidePreloader = () => {
+    const tl = gsap.timeline();
+
+    tl.to('.preloader-content', {
+      opacity: 0,
+      duration: 1.0,
+      ease: 'power2.out'
+    }).to('.preloader', {
+      y: '-100%',
+      duration: 1.0,
+      ease: 'power4.inOut',
+      onComplete: () => {
+        setIsVisible(false);
+        document.body.style.overflow = 'auto';
+      }
+    });
+  };
 
   useEffect(() => {
     // Disable scrolling when preloader is visible
@@ -33,24 +50,6 @@ export default function Preloader() {
       document.body.style.overflow = 'auto';
     };
   }, []);
-
-  const hidePreloader = () => {
-    const tl = gsap.timeline();
-
-    tl.to('.preloader-content', {
-      opacity: 0,
-      duration: 1.0,
-      ease: 'power2.out'
-    }).to('.preloader', {
-      y: '-100%',
-      duration: 1.0,
-      ease: 'power4.inOut',
-      onComplete: () => {
-        setIsVisible(false);
-        document.body.style.overflow = 'auto';
-      }
-    });
-  };
 
   if (!isVisible) return null;
 

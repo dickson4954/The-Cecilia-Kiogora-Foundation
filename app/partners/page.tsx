@@ -360,7 +360,50 @@ export default function PartnersPage() {
   const [searchTerm, setSearchTerm] = useState('');
   const countryDropdownRef = useRef<HTMLDivElement>(null);
   const quillRef = useRef<HTMLDivElement>(null);
-  const quillInstance = useRef<any>(null);
+
+  // Define Quill instance interface
+  interface QuillInstance {
+    on: (event: string, handler: () => void) => void;
+    off: (event: string, handler?: () => void) => void;
+    root: HTMLElement;
+  }
+
+  const quillInstance = useRef<QuillInstance | null>(null);
+
+  // Sanitize HTML to prevent XSS attacks
+  const sanitizeHTML = (html: string): string => {
+    const tempDiv = document.createElement('div');
+    tempDiv.innerHTML = html;
+
+    // Remove dangerous elements
+    const dangerousTags = ['script', 'iframe', 'object', 'embed', 'form', 'input', 'button'];
+    dangerousTags.forEach(tag => {
+      const elements = tempDiv.getElementsByTagName(tag);
+      while (elements[0]) {
+        elements[0].remove();
+      }
+    });
+
+    // Remove dangerous attributes from all elements
+    const allElements = tempDiv.querySelectorAll('*');
+    const dangerousAttributes = ['onclick', 'onerror', 'onload', 'onmouseover', 'onmouseout', 'onfocus', 'onblur', 'onkeydown', 'onkeyup', 'onsubmit', 'onchange', 'oninput', 'onreset', 'onselect', 'ondblclick', 'oncontextmenu', 'ondrag', 'ondrop', 'href', 'src', 'data-*'];
+    allElements.forEach(element => {
+      dangerousAttributes.forEach(attr => {
+        if (attr === 'data-*') {
+          // Remove all data attributes
+          Array.from(element.attributes).forEach(attribute => {
+            if (attribute.name.startsWith('data-')) {
+              element.removeAttribute(attribute.name);
+            }
+          });
+        } else {
+          element.removeAttribute(attr);
+        }
+      });
+    });
+
+    return tempDiv.innerHTML;
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -465,9 +508,10 @@ export default function PartnersPage() {
       if (quillInstance.current && mounted) {
         quillInstance.current.on('text-change', () => {
           if (quillInstance.current && mounted) {
+            const sanitizedContent = sanitizeHTML(quillInstance.current.root.innerHTML);
             setFormData(prev => ({
               ...prev,
-              message: quillInstance.current.root.innerHTML
+              message: sanitizedContent
             }));
           }
         });

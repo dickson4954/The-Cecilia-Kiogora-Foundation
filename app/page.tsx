@@ -5,6 +5,8 @@ import { setupCardSlider } from './utils/cardAnimation';
 import Partners from './components/Partners';
 import Image from 'next/image';
 
+const cardImageSizes = '(max-width: 767px) 68vw, 520px';
+
 export default function Home() {
   useEffect(() => {
     return setupCardSlider();
@@ -16,28 +18,52 @@ export default function Home() {
         <div className="slider-scene">
           <div className="slider">
             <div className="card">
-              <Image src="/image.webp" alt="The Cecilia Kiogora Foundation" />
+              <Image
+                src="/image.webp"
+                alt="The Cecilia Kiogora Foundation"
+                fill
+                sizes={cardImageSizes}
+                className="object-cover"
+              />
               <div className="copy">
                 <h1>EST 2025</h1>
               </div>
             </div>
 
             <div className="card">
-              <Image src="/element-1775259360-1787774581362.jpg" alt="Foundation work" />
+              <Image
+                src="/element-1775259360-1787774581362.jpg"
+                alt="Foundation work"
+                fill
+                sizes={cardImageSizes}
+                className="object-cover"
+              />
               <div className="copy">
                 <h1>GROW</h1>
               </div>
             </div>
 
             <div className="card">
-              <Image src="/element-1777100284-1787773015255.jpg" alt="Community" />
+              <Image
+                src="/element-1777100284-1787773015255.jpg"
+                alt="Community"
+                fill
+                sizes={cardImageSizes}
+                className="object-cover"
+              />
               <div className="copy">
                 <h1>NURTURE</h1>
               </div>
             </div>
 
             <div className="card">
-              <Image  src="/element-1055445307-1787774731627.jpg" alt="Impact" />
+              <Image
+                src="/element-1055445307-1787774731627.jpg"
+                alt="Impact"
+                fill
+                sizes={cardImageSizes}
+                className="object-cover"
+              />
               <div className="copy">
                 <h1>RISE</h1>
               </div>
@@ -45,7 +71,7 @@ export default function Home() {
           </div>
         </div>
       </div>
-      
+
       <Partners />
     </div>
   );
