@@ -13,7 +13,7 @@ export default function Partners() {
   ];
 
   return (
-    <div className="relative z-20 w-full py-10 md:py-12 overflow-hidden" style={{ backgroundColor: '#EEE6D2' }}>
+    <div className="relative z-20 w-full py-10 md:py-12 overflow-hidden" style={{ backgroundColor: '#F8F4E8' }}>
       <div className="text-center mb-6">
         <h3 className="text-2xl md:text-3xl font-bold text-gray-800">Our Partners</h3>
       </div>

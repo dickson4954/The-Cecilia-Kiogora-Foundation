@@ -49,7 +49,7 @@ export default function Preloader() {
       clearInterval(timer);
       document.body.style.overflow = 'auto';
     };
-  }, []);
+  }, [numbers]);
 
   if (!isVisible) return null;
 
