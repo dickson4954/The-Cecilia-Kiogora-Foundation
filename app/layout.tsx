@@ -31,15 +31,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" style={{ backgroundColor: '#EEE6D2' }}>
+    <html lang="en" style={{ backgroundColor: '#F8F4E8' }}>
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </head>
-      <body className={`${powerGrotesque.variable} antialiased`} style={{ fontFamily: 'var(--font-power-grotesque)', backgroundColor: '#EEE6D2' }}>
+      <body className={`${powerGrotesque.variable} antialiased`} style={{ fontFamily: 'var(--font-power-grotesque)', backgroundColor: '#F8F4E8' }}>
         <Preloader />
         <SmoothScroll />
         <Navigation />
-        <main className="min-h-screen pt-12 sm:pt-16 md:pt-20" style={{ backgroundColor: 'transparent' }}>
+        <main className="min-h-screen pt-12 sm:pt-16 md:pt-20" style={{ backgroundColor: '#F8F4E8' }}>
           <TransitionProvider>
             {children}
           </TransitionProvider>
