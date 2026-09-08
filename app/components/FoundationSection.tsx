@@ -95,9 +95,9 @@ export default function FoundationSection() {
 
   return (
     <section
-      className="relative w-full min-h-screen py-6 md:py-8 lg:py-10 z-10"
-      style={{ backgroundColor: 'var(--color-dark-green)' }}
-      aria-label="Navigation tiles carousel: Wimbledon Foundation"
+      className="relative w-full min-h-[40vh] md:min-h-screen py-8 md:py-12 lg:py-16 z-10"
+      style={{ backgroundColor: '#0B5A36' }}
+      aria-label="Foundation section"
     >
       <div className="container mx-auto px-4 sm:px-6 md:px-8">
         {/* Title Section */}
@@ -146,7 +146,7 @@ export default function FoundationSection() {
                   {/* Content Below Image */}
                   <div 
                     className="p-8"
-                    style={{ backgroundColor: 'var(--color-dark-green)' }}
+                    style={{ backgroundColor: '#0B5A36' }}
                     aria-hidden="true"
                   >
                     <div className="flex items-center justify-between">
@@ -184,8 +184,8 @@ export default function FoundationSection() {
                 : 'opacity-0 pointer-events-none'
             }`}
             style={{ 
-              backgroundColor: 'var(--color-cream)',
-              color: 'var(--color-dark-green)'
+              backgroundColor: '#F8F4E8',
+              color: '#0B5A36'
             }}
             aria-label="Scroll carousel left"
             type="button"
@@ -203,8 +203,8 @@ export default function FoundationSection() {
                 : 'opacity-0 pointer-events-none'
             }`}
             style={{ 
-              backgroundColor: 'var(--color-cream)',
-              color: 'var(--color-dark-green)'
+              backgroundColor: '#F8F4E8',
+              color: '#0B5A36'
             }}
             aria-label="Scroll carousel right"
             type="button"
