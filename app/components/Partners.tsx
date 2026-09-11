@@ -4,9 +4,9 @@ import Link from 'next/link';
 
 export default function Partners() {
   const partners = [
-    { name: 'Partner 1', logo: '/image-1.jpeg' },
-    { name: 'Partner 2', logo: '/image-2.jpeg' },
-    { name: 'Partner 3', logo: '/image-3.jpeg' },
+    { name: 'Partner 1', logo: '/image-1.webp' },
+    { name: 'Partner 2', logo: '/image-2.webp' },
+    { name: 'Partner 3', logo: '/image-3.webp' },
     { name: 'Partner 4', logo: '/image-1.webp' },
     { name: 'Partner 5', logo: '/image-2.webp' },
     { name: 'Partner 6', logo: '/image-3.webp' },

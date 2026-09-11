@@ -9,7 +9,8 @@ export default function MediaPage() {
       <PageHero
         title="Media Gallery"
         subtitle="Explore our collection of photos showcasing the impactful work of The Cecilia Kiogora Foundation in communities across Kenya."
-        image="/element-1775259360-1787774581362.jpg"
+        image="/Cecilia (Banner Landscape).png"
+        mobileImage="/About us.png"
       />
 
       <div className="container mx-auto px-4 sm:px-6 md:px-8 py-6 sm:py-8 md:py-12 lg:py-16">

@@ -73,7 +73,8 @@ export default function Biography() {
       <PageHero
         title="Biography"
         subtitle="The inspiring story of Cecilia Kiogora"
-        image="/cosmos 2.webp"
+        image="/Cecilia (Banner Landscape).png"
+        mobileImage="/About us.png"
       />
 
       <div className="container mx-auto px-4 sm:px-6 md:px-8 py-8 sm:py-12 md:py-16 lg:py-20">
@@ -88,6 +89,9 @@ export default function Biography() {
                 <p className="text-sm sm:text-base text-gray-800 mb-4">
                   Cecilia Kiogora is a passionate advocate for community development and social change. Her journey began with a simple vision: to create sustainable solutions for the challenges facing communities in Kenya and beyond.
                 </p>
+                <p className="text-sm sm:text-base text-gray-800 mb-4">
+                  She was married to Kiogora, and together they were blessed with three children: Tim Kiogora, Mark Kiogora, and Gloria Kiogora. Her family has been a source of strength and inspiration throughout her journey.
+                </p>
                 <p className="text-sm sm:text-base text-gray-800">
                   Through dedication, perseverance, and unwavering commitment, she has transformed this vision into reality, establishing The Cecilia Kiogora Foundation as a beacon of hope and opportunity for countless individuals.
                 </p>
@@ -101,9 +105,100 @@ export default function Biography() {
                 <Image
                   src="/cosmos 2.webp"
                   alt="Cecilia Kiogora"
+                  width={500}
+                  height={600}
                   className="w-full h-full object-cover"
                 />
               </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-12 px-4">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            <div className="flex flex-col justify-center">
+              <div className="bg-white rounded-lg shadow-lg p-4 sm:p-6 md:p-8">
+                <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-black mb-3 sm:mb-4">Family</h2>
+                <p className="text-sm sm:text-base text-gray-800 mb-4">
+                  Cecilia was married to Kiogora, her loving husband and partner in life. Together they built a beautiful family and shared a deep commitment to serving their community.
+                </p>
+                <p className="text-sm sm:text-base text-gray-800">
+                  They were blessed with three wonderful children: Tim Kiogora, Mark Kiogora, and Gloria Kiogora, who continue to carry forward their parents&apos; legacy of service and compassion.
+                </p>
+              </div>
+            </div>
+            <div className="flex flex-col items-center">
+              <div className="relative w-full max-w-md">
+                <div className="relative bg-gradient-to-br from-gray-100 to-gray-200 rounded-tl-[3rem] rounded-br-[3rem] rounded-tr-[1rem] rounded-bl-[1rem] overflow-hidden shadow-2xl">
+                  <Image
+                    src="/Kiogora and Cecilia.webp"
+                    alt="Kiogora and Cecilia"
+                    width={500}
+                    height={300}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+              <p className="mt-4 text-lg font-semibold text-black">Kiogora & Cecilia</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-12 px-4">
+          <h2 className="text-2xl sm:text-3xl font-bold text-black text-center mb-8">Our Children</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-4xl mx-auto">
+            <div className="flex flex-col items-center">
+              <div className="relative w-full aspect-square max-w-xs">
+                <div className="relative bg-gradient-to-br from-gray-100 to-gray-200 rounded-tl-[2rem] rounded-br-[2rem] rounded-tr-[1rem] rounded-bl-[1rem] overflow-hidden shadow-xl">
+                  <Image
+                    src="/image-1.webp"
+                    alt="Tim Kiogora"
+                    width={300}
+                    height={300}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+              <p className="mt-4 text-lg font-semibold text-black">Tim Kiogora</p>
+            </div>
+            <div className="flex flex-col items-center">
+              <div className="relative w-full aspect-square max-w-xs">
+                <div className="relative bg-gradient-to-br from-gray-100 to-gray-200 rounded-tl-[2rem] rounded-br-[2rem] rounded-tr-[1rem] rounded-bl-[1rem] overflow-hidden shadow-xl">
+                  <Image
+                    src="/image-2.webp"
+                    alt="Mark Kiogora"
+                    width={300}
+                    height={300}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+              <p className="mt-4 text-lg font-semibold text-black">Mark Kiogora</p>
+            </div>
+            <div className="flex flex-col items-center">
+              <div className="relative w-full aspect-square max-w-xs">
+                <div className="relative bg-gradient-to-br from-gray-100 to-gray-200 rounded-tl-[2rem] rounded-br-[2rem] rounded-tr-[1rem] rounded-bl-[1rem] overflow-hidden shadow-xl">
+                  <Image
+                    src="/image-3.webp"
+                    alt="Gloria Kiogora"
+                    width={300}
+                    height={300}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+              <p className="mt-4 text-lg font-semibold text-black">Gloria Kiogora</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-16 px-4">
+          <div className="max-w-4xl mx-auto">
+            <div className="bg-white rounded-lg shadow-lg p-4 sm:p-6 md:p-8">
+              <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-black mb-3 sm:mb-4">Golden Girls</h2>
+              <p className="text-sm sm:text-base text-gray-800">
+                The Golden Girls initiative represents Cecilia&apos;s commitment to empowering women and girls in the community. Through mentorship, education, and support programs, she has created opportunities for countless women to achieve their dreams and become leaders in their own right.
+              </p>
             </div>
           </div>
         </div>

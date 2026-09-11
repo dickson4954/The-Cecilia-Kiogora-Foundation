@@ -15,19 +15,19 @@ const tiles: Tile[] = [
     id: 0,
     title: 'Welcome',
     href: '/',
-    image: '/image-1.jpeg'
+    image: '/image-1.webp'
   },
   {
     id: 1,
     title: 'Media',
     href: '/media',
-    image: '/image-2.jpeg'
+    image: '/image-2.webp'
   },
   {
     id: 2,
     title: 'What We Do',
     href: 'whatwedo',
-    image: '/image-3.jpeg'
+    image: '/image-3.webp'
   },
   {
     id: 3,

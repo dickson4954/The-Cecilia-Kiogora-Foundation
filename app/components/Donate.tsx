@@ -9,7 +9,8 @@ export default function Donate() {
       <PageHero
         title="Donate Now"
         subtitle="Your support helps us make a difference in our community. Choose your preferred donation method below."
-        image="/element-1766991376-1787774550457.jpg"
+        image="/Cecilia (Banner Landscape).png"
+        mobileImage="/About us.png"
       />
 
       <div className="container mx-auto px-4 sm:px-6 md:px-8 py-6 sm:py-8 md:py-12 lg:py-16">
@@ -20,7 +21,7 @@ export default function Donate() {
             <div className="text-center mb-6">
               <div className="w-32 h-16 flex items-center justify-center mx-auto mb-4">
                 <Image
-                  src="/mpesa.png"
+                  src="/mpesa.webp"
                   alt="M-Pesa"
                   width={128}
                   height={64}
@@ -51,7 +52,7 @@ export default function Donate() {
             <div className="text-center mb-6">
               <div className="w-32 h-16 flex items-center justify-center mx-auto mb-4">
                 <Image
-                  src="/Family Bank.png"
+                  src="/Family Bank.webp"
                   alt="Family Bank"
                   width={128}
                   height={64}

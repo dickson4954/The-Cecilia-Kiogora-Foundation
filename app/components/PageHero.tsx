@@ -4,18 +4,25 @@ interface PageHeroProps {
   title: string;
   subtitle?: string;
   image: string;
+  mobileImage?: string;
 }
 
-export default function PageHero({ title, subtitle, image }: PageHeroProps) {
+export default function PageHero({ title, subtitle, image, mobileImage }: PageHeroProps) {
   return (
     <section
       className="relative w-full overflow-hidden -mt-12 sm:-mt-16 md:-mt-20 h-[calc(50dvh+3rem)] sm:h-[calc(50dvh+4rem)] md:h-[calc(50dvh+5rem)] min-h-[320px]"
     >
       <Image
+        src={mobileImage || image}
+        alt=""
+        fill
+        className="object-cover object-top sm:hidden"
+      />
+      <Image
         src={image}
         alt=""
         fill
-        className="object-cover object-center"
+        className="object-cover object-top hidden sm:block"
       />
       <div className="absolute inset-0 bg-black/45 flex items-center justify-center pt-12 sm:pt-16 md:pt-20">
         <div className="text-center px-4 max-w-3xl">

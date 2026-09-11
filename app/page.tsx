@@ -32,7 +32,7 @@ export default function Home() {
 
             <div className="card">
               <Image
-                src="/element-1775259360-1787774581362.jpg"
+                src="/element-1775259360-1787774581362.webp"
                 alt="Foundation work"
                 fill
                 sizes={cardImageSizes}
@@ -45,7 +45,7 @@ export default function Home() {
 
             <div className="card">
               <Image
-                src="/element-1777100284-1787773015255.jpg"
+                src="/element-1777100284-1787773015255.webp"
                 alt="Community"
                 fill
                 sizes={cardImageSizes}
@@ -58,7 +58,7 @@ export default function Home() {
 
             <div className="card">
               <Image
-                src="/element-1055445307-1787774731627.jpg"
+                src="/element-1055445307-1787774731627.webp"
                 alt="Impact"
                 fill
                 sizes={cardImageSizes}

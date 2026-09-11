@@ -10,7 +10,8 @@ export default function Aboutus() {
       <PageHero
         title="About Us"
         subtitle="Empowering communities, transforming lives through sustainable change"
-        image="/element-1775259360-1787774581362.jpg"
+        image="/Cecilia (Banner Landscape for about us).png"
+        mobileImage="/About us.png"
       />
 
       <div className="container mx-auto px-4 sm:px-6 md:px-8 py-8 sm:py-12 md:py-16 lg:py-20">
@@ -53,11 +54,13 @@ export default function Aboutus() {
 
               <Image
 
-                src="/cosmos 2.webp" 
+                src="/image.svg"
 
-                alt="Cecilia Kiogora" 
+                alt="Cecilia Kiogora"
 
-                className="w-full h-full object-cover"
+                width={100}
+                height={200}
+                className="w-full h-full object-contain"
 
               />
 
@@ -103,10 +106,12 @@ export default function Aboutus() {
 
               <Image
 
-                src="/image-1.webp" 
+                src="/image-1.webp"
 
-                alt="Our Mission" 
+                alt="Our Mission"
 
+                width={400}
+                height={250}
                 className="w-full h-full object-cover"
 
               />
@@ -133,10 +138,12 @@ export default function Aboutus() {
 
               <Image
 
-                src="/image-2.webp" 
+                src="/image-2.webp"
 
-                alt="Our Vision" 
+                alt="Our Vision"
 
+                width={400}
+                height={250}
                 className="w-full h-full object-cover"
 
               />

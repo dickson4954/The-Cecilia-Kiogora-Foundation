@@ -544,7 +544,8 @@ export default function VolunteerPage() {
       <PageHero
         title="Become a Volunteer"
         subtitle="Join our community of dedicated volunteers making a real difference. Your time and skills can help transform lives and build stronger communities."
-        image="/element-1777100284-1787773015255.jpg"
+        image="/Cecilia (Banner Landscape).png"
+        mobileImage="/About us.png"
       />
 
       <div className="container mx-auto px-4 sm:px-6 md:px-8 py-6 sm:py-8 md:py-12 lg:py-16">
@@ -553,7 +554,7 @@ export default function VolunteerPage() {
             {/* Image Side */}
             <div className="relative h-64 md:h-auto min-h-[400px]">
               <Image
-                src="/element-1777100284-1787773015255.jpg"
+                src="/element-1777100284-1787773015255.webp"
                 alt="Volunteer"
                 fill
                 className="object-cover"
