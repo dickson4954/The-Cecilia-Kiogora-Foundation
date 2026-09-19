@@ -61,7 +61,7 @@ export default function ReadOurStory() {
                 />
               </div>
               <div className="p-6 sm:p-8">
-                <h3 className="text-xl sm:text-2xl font-bold text-black mb-3">Our Founder's Story</h3>
+                <h3 className="text-xl sm:text-2xl font-bold text-black mb-3">Our Founder&apos;s Story</h3>
                 <p className="text-sm sm:text-base text-gray-800 mb-4">
                   Explore the inspiring journey of Cecilia Kiogora and the vision behind our foundation.
                 </p>
