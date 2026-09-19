@@ -106,7 +106,7 @@ export default function Aboutus() {
 
               <Image
 
-                src="/image-1.webp"
+                src="/Our mission.png"
 
                 alt="Our Mission"
 
@@ -120,7 +120,7 @@ export default function Aboutus() {
 
             <div className="p-4 sm:p-6">
 
-              <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-black mb-2 sm:mb-3">Our Mission</h2>
+              
 
               <p className="text-sm sm:text-base text-gray-800">
 
@@ -138,7 +138,7 @@ export default function Aboutus() {
 
               <Image
 
-                src="/image-2.webp"
+                src="/Our Vision.png"
 
                 alt="Our Vision"
 
@@ -152,7 +152,7 @@ export default function Aboutus() {
 
             <div className="p-4 sm:p-6">
 
-              <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-black mb-2 sm:mb-3">Our Vision</h2>
+              
 
               <p className="text-sm sm:text-base text-gray-800">
 

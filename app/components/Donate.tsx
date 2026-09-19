@@ -10,7 +10,7 @@ export default function Donate() {
         title="Donate Now"
         subtitle="Your support helps us make a difference in our community. Choose your preferred donation method below."
         image="/Cecilia (Banner Landscape).png"
-        mobileImage="/About us.png"
+        mobileImage="/Donate.png"
       />
 
       <div className="container mx-auto px-4 sm:px-6 md:px-8 py-6 sm:py-8 md:py-12 lg:py-16">

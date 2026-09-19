@@ -27,13 +27,13 @@ const tiles: Tile[] = [
     id: 2,
     title: 'What We Do',
     href: 'whatwedo',
-    image: '/image-3.webp'
+    image: '/What we do mobile.png'
   },
   {
     id: 3,
     title: 'Making a Difference',
     href: '/media',
-    image: '/image-1.webp'
+    image: '/Making a difference.png'
   },
   {
     id: 4,
@@ -51,7 +51,7 @@ const tiles: Tile[] = [
     id: 6,
     title: 'Become a volunteer',
     href: '/volunteer',
-    image: '/image.webp'
+    image: '/Volunteer.png'
   }
 ];
 

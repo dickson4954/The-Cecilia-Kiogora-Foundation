@@ -3,6 +3,8 @@
 import { useEffect } from 'react';
 import { setupCardSlider } from './utils/cardAnimation';
 import Partners from './components/Partners';
+import ReadOurStory from './components/ReadOurStory';
+import ReadOurArticles from './components/ReadOurArticles';
 import Image from 'next/image';
 
 const cardImageSizes = '(max-width: 767px) 68vw, 520px';
@@ -73,6 +75,8 @@ export default function Home() {
       </div>
 
       <Partners />
+      <ReadOurStory />
+      <ReadOurArticles />
     </div>
   );
 }
