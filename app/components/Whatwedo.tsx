@@ -110,12 +110,7 @@ export default function Whatwedo() {
 
   return (
     <section id="services" className="services u-section py-20 min-h-screen" style={{ backgroundColor: '#F8F4E8' }}>
-      <PageHero
-        title="What We Do"
-        subtitle="Discover how we're making a difference in communities through education, support, and spiritual growth."
-        image="/What we do mobile.png"
-        mobileImage="/What we do mobile.png"
-      />
+      
       <div className="container mx-auto px-4">
         <div className="headline mb-12">
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-black text-center">

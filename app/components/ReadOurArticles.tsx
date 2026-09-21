@@ -67,7 +67,7 @@ export default function ReadOurArticles() {
   }, []);
 
   return (
-    <div className="relative z-20 w-full py-16 md:py-20 overflow-hidden" style={{ backgroundColor: '#F8F4E8' }}>
+    <div className="relative z-20 w-full py-16 md:py-20 overflow-hidden" style={{ backgroundColor: '#ffffff' }}>
       <div className="container mx-auto px-4 sm:px-6 md:px-8">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-black mb-4">

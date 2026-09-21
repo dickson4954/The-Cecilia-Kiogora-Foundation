@@ -772,7 +772,7 @@ export default function PartnersPage() {
 
       {/* Volunteer CTA Section */}
       <div className="container mx-auto px-4 sm:px-6 md:px-8 py-8 md:py-12">
-        <div className="bg-[#F8F4E8] rounded-lg shadow-lg p-6 md:p-8 max-w-6xl mx-auto text-center">
+        <div className="bg-[#ffffff] rounded-lg shadow-lg p-6 md:p-8 max-w-6xl mx-auto text-center">
           <p className="text-lg md:text-xl text-gray-700 mb-4">Interested in volunteering instead?</p>
           <a
             href="/volunteer"

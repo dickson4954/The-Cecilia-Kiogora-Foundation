@@ -34,11 +34,11 @@ export default function Home() {
 
             <div className="card">
               <Image
-                src="/element-1775259360-1787774581362.webp"
+                src="/Cancer call.png"
                 alt="Foundation work"
                 fill
                 sizes={cardImageSizes}
-                className="object-cover"
+                className="object-fit"
               />
               <div className="copy">
                 <h1>GROW</h1>
