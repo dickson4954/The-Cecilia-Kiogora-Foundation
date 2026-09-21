@@ -6,7 +6,7 @@ export default function Footer(){
     return(
         <div className="border-t border-black">
             <main className="container mx-auto px-4 sm:px-6 md:px-8 py-6 sm:py-8 md:py-12">
-                <div className="rounded-lg shadow-md p-6 sm:p-8 md:p-10 border border-black relative overflow-hidden bg-[url('/footer mobile.png')] bg-cover bg-center sm:bg-[url('/Footer.png')] sm:bg-cover sm:bg-center">
+                <div className="rounded-lg shadow-md p-6 sm:p-8 md:p-10 border border-black relative overflow-hidden bg-[url('/footer-mobile.png')] bg-cover bg-center sm:bg-[url('/Footer.png')]">
                     <div className="relative z-10">
                     <div className="text-center mb-3 sm:mb-4">
                         <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-black">Cecilia Kiogora Foundation</h1>
