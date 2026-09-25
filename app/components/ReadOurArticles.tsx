@@ -26,10 +26,17 @@ export default function ReadOurArticles() {
     },
     {
       title: 'Healthcare Support',
-      description: 'Providing medical assistance and health education to communities in need across the region.',
+      description: 'Providing medical assistance and health education to communities in need across the region, with special focus on cancer awareness and support.',
       location: 'Machakos County, Kenya',
       image: '/image.webp',
       link: '/media'
+    },
+    {
+      title: 'Cancer Care in Kenya',
+      description: 'Kenya records 35,867 new cancer cases annually. We support cancer patients through awareness walks, survivors day celebrations, and partnerships with leading cancer facilities.',
+      location: 'Nairobi, Kenya',
+      image: '/Cancer call.png',
+      link: '/cancer-care'
     }
   ];
 
@@ -124,7 +131,7 @@ export default function ReadOurArticles() {
           </div>
 
           {/* Desktop Grid */}
-          <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 max-w-6xl mx-auto">
+          <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 max-w-7xl mx-auto">
             {articles.map((article, index) => (
               <Link key={index} href={article.link} className="group">
                 <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 h-full">
@@ -134,7 +141,7 @@ export default function ReadOurArticles() {
                       alt={article.title}
                       fill
                       className="object-cover group-hover:scale-105 transition-transform duration-300"
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
                     />
                   </div>
                   <div className="p-4 sm:p-6">
