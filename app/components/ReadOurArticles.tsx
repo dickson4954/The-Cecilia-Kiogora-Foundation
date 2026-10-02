@@ -25,13 +25,6 @@ export default function ReadOurArticles() {
       link: '/education-initiative'
     },
     {
-      title: 'Healthcare Support',
-      description: 'Providing medical assistance and health education to communities in need across the region, with special focus on cancer awareness and support.',
-      location: 'Machakos County, Kenya',
-      image: '/image.webp',
-      link: '/healthcare-support'
-    },
-    {
       title: 'Cancer Care in Kenya',
       description: 'Kenya records 35,867 new cancer cases annually. We support cancer patients through awareness walks, survivors day celebrations, and partnerships with leading cancer facilities.',
       location: 'Nairobi, Kenya',
@@ -97,24 +90,24 @@ export default function ReadOurArticles() {
             {articles.map((article, index) => (
               <div key={index} className="flex-shrink-0 w-80">
                 <Link href={article.link} className="group block">
-                  <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 h-full">
+                  <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 ease-out h-full">
                     <div className="relative h-48 sm:h-56 overflow-hidden">
                       <Image
                         src={article.image}
                         alt={article.title}
                         fill
-                        className="object-cover group-hover:scale-105 transition-transform duration-300"
+                        className="object-cover group-hover:scale-110 transition-transform duration-500 ease-out"
                         sizes="320px"
                       />
                     </div>
                     <div className="p-4 sm:p-6">
-                      <p className="text-sm text-gray-600 mb-2">{article.location}</p>
-                      <h3 className="text-lg sm:text-xl font-bold text-black mb-2">{article.title}</h3>
+                      <p className="text-sm text-gray-600 mb-2 transition-colors duration-300 group-hover:text-gray-800">{article.location}</p>
+                      <h3 className="text-lg sm:text-xl font-bold text-black mb-2 transition-colors duration-300 group-hover:text-gray-700">{article.title}</h3>
                       <p className="text-sm text-gray-700 mb-4">{article.description}</p>
-                      <div className="inline-flex items-center gap-2 text-black font-semibold group-hover:gap-3 transition-all">
-                        <span>Read More</span>
+                      <div className="inline-flex items-center gap-2 text-black font-semibold group-hover:gap-3 transition-all duration-300">
+                        <span className="group-hover:underline underline-offset-4 decoration-2 transition-all duration-300">Read More</span>
                         <svg
-                          className="w-5 h-5"
+                          className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300"
                           fill="none"
                           stroke="currentColor"
                           strokeWidth="2"
@@ -134,24 +127,24 @@ export default function ReadOurArticles() {
           <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 max-w-7xl mx-auto">
             {articles.map((article, index) => (
               <Link key={index} href={article.link} className="group">
-                <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 h-full">
+                <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 ease-out h-full">
                   <div className="relative h-64 sm:h-72 md:h-80 overflow-hidden">
                     <Image
                       src={article.image}
                       alt={article.title}
                       fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-300"
+                      className="object-cover group-hover:scale-110 transition-transform duration-500 ease-out"
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
                     />
                   </div>
                   <div className="p-4 sm:p-6">
-                    <p className="text-sm text-gray-600 mb-2">{article.location}</p>
-                    <h3 className="text-lg sm:text-xl font-bold text-black mb-2">{article.title}</h3>
+                    <p className="text-sm text-gray-600 mb-2 transition-colors duration-300 group-hover:text-gray-800">{article.location}</p>
+                    <h3 className="text-lg sm:text-xl font-bold text-black mb-2 transition-colors duration-300 group-hover:text-gray-700">{article.title}</h3>
                     <p className="text-sm text-gray-700 mb-4">{article.description}</p>
-                    <div className="inline-flex items-center gap-2 text-black font-semibold group-hover:gap-3 transition-all">
-                      <span>Read More</span>
+                    <div className="inline-flex items-center gap-2 text-black font-semibold group-hover:gap-3 transition-all duration-300">
+                      <span className="group-hover:underline underline-offset-4 decoration-2 transition-all duration-300">Read More</span>
                       <svg
-                        className="w-5 h-5"
+                        className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300"
                         fill="none"
                         stroke="currentColor"
                         strokeWidth="2"

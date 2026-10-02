@@ -1,8 +1,40 @@
 'use client';
 
+import { useState, useEffect } from 'react';
+
 export default function CommunityOutreachArticle() {
+  const [communitiesCount, setCommunitiesCount] = useState(0);
+  const [familiesCount, setFamiliesCount] = useState(0);
+
+  useEffect(() => {
+    let communities = 0;
+    let families = 0;
+
+    const communitiesInterval = setInterval(() => {
+      communities += 1;
+      if (communities <= 15) {
+        setCommunitiesCount(communities);
+      } else {
+        clearInterval(communitiesInterval);
+      }
+    }, 400);
+
+    const familiesInterval = setInterval(() => {
+      families += 1;
+      if (families <= 10) {
+        setFamiliesCount(families);
+      } else {
+        clearInterval(familiesInterval);
+      }
+    }, 400);
+
+    return () => {
+      clearInterval(communitiesInterval);
+      clearInterval(familiesInterval);
+    };
+  }, []);
   return (
-    <div className="min-h-screen w-full" style={{ backgroundColor: '#Ffffff' }}>
+    <div className="min-h-screen w-full" style={{ backgroundColor: '#EEE6D2' }}>
       <div className="container mx-auto px-4 sm:px-6 md:px-8 py-12 md:py-16">
         
         {/* Header */}
@@ -24,16 +56,16 @@ export default function CommunityOutreachArticle() {
           </p>
 
           <div className="grid md:grid-cols-2 gap-6 mb-6">
-            <div className="bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-lg">
-              <h3 className="text-xl font-bold text-green-800 mb-2">Communities Reached</h3>
-              <p className="text-4xl font-bold text-green-900 mb-2">15+</p>
-              <p className="text-gray-700">Different communities across Nairobi and Kiambu counties</p>
+            <div className="p-6 rounded-lg" style={{ backgroundColor: '#C85A32' }}>
+              <h3 className="text-xl font-bold text-white mb-2">Communities Reached</h3>
+              <p className="text-4xl font-bold text-white mb-2">{communitiesCount}+</p>
+              <p className="text-white">Different communities across Nairobi and Kiambu counties</p>
             </div>
-            
-            <div className="bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-lg">
-              <h3 className="text-xl font-bold text-blue-800 mb-2">Families Supported</h3>
-              <p className="text-4xl font-bold text-blue-900 mb-2">500+</p>
-              <p className="text-gray-700">Direct beneficiaries of our outreach programs</p>
+
+            <div className="p-6 rounded-lg" style={{ backgroundColor: '#DA9B38' }}>
+              <h3 className="text-xl font-bold text-white mb-2">Families Supported</h3>
+              <p className="text-4xl font-bold text-white mb-2">{familiesCount}+</p>
+              <p className="text-white">Families directly supported by our outreach programs</p>
             </div>
           </div>
         </div>
@@ -43,7 +75,7 @@ export default function CommunityOutreachArticle() {
           <h2 className="text-2xl md:text-3xl font-bold text-black mb-6">Where the Foundation Helped</h2>
           
           <div className="space-y-6">
-            <div className="border-l-4 border-green-500 pl-4">
+            <div className="border-l-4 pl-4" style={{ borderColor: '#C85A32' }}>
               <h3 className="text-xl font-bold text-black mb-2">Nairobi informal settlements</h3>
               <p className="text-gray-700 mb-2">
                 <strong>Location:</strong> Kibera, Mathare, and Korogocho slums
@@ -51,14 +83,14 @@ export default function CommunityOutreachArticle() {
               <p className="text-gray-600">
                 The foundation provided food packages, hygiene supplies, and educational materials to over 200 families living in informal settlements. We partnered with local community leaders to identify the most vulnerable households, including elderly residents, single mothers, and families with disabled members.
               </p>
-              <div className="mt-3 p-3 bg-green-50 rounded">
-                <p className="text-sm text-green-800">
+              <div className="mt-3 p-3 rounded" style={{ backgroundColor: '#C85A32' }}>
+                <p className="text-sm text-white">
                   <strong>Impact:</strong> Distributed 500+ food packages, 300 hygiene kits, and established 3 community support centers that continue to serve residents.
                 </p>
               </div>
             </div>
 
-            <div className="border-l-4 border-blue-500 pl-4">
+            <div className="border-l-4 pl-4" style={{ borderColor: '#DA9B38' }}>
               <h3 className="text-xl font-bold text-black mb-2">Rural Kiambu County communities</h3>
               <p className="text-gray-700 mb-2">
                 <strong>Location:</strong> Limuru, Githunguri, and Ruiru areas
@@ -66,14 +98,14 @@ export default function CommunityOutreachArticle() {
               <p className="text-gray-600">
                 In rural communities, the foundation focused on agricultural support and sustainable farming initiatives. We provided seeds, farming tools, and training to smallholder farmers, helping them improve crop yields and establish sustainable food sources for their families.
               </p>
-              <div className="mt-3 p-3 bg-blue-50 rounded">
-                <p className="text-sm text-blue-800">
+              <div className="mt-3 p-3 rounded" style={{ backgroundColor: '#DA9B38' }}>
+                <p className="text-sm text-white">
                   <strong>Impact:</strong> Supported 50 farming families with agricultural inputs, trained 100+ farmers in sustainable practices, and helped establish 2 community gardens.
                 </p>
               </div>
             </div>
 
-            <div className="border-l-4 border-purple-500 pl-4">
+            <div className="border-l-4 pl-4" style={{ borderColor: '#2C3E4C' }}>
               <h3 className="text-xl font-bold text-black mb-2">Youth empowerment programs</h3>
               <p className="text-gray-700 mb-2">
                 <strong>Location:</strong> Various community centers in Nairobi
@@ -81,14 +113,14 @@ export default function CommunityOutreachArticle() {
               <p className="text-gray-600">
                 The foundation organized youth mentorship programs, vocational training workshops, and entrepreneurship sessions. We connected young people with mentors from various professions and provided starter kits for those interested in small businesses.
               </p>
-              <div className="mt-3 p-3 bg-purple-50 rounded">
-                <p className="text-sm text-purple-800">
+              <div className="mt-3 p-3 rounded" style={{ backgroundColor: '#2C3E4C' }}>
+                <p className="text-sm text-white">
                   <strong>Impact:</strong> Trained 75+ youth in vocational skills, mentored 100+ young people, and supported 15 youth-led small businesses with startup capital.
                 </p>
               </div>
             </div>
 
-            <div className="border-l-4 border-orange-500 pl-4">
+            <div className="border-l-4 pl-4" style={{ borderColor: '#A3B899' }}>
               <h3 className="text-xl font-bold text-black mb-2">Elderly care initiatives</h3>
               <p className="text-gray-700 mb-2">
                 <strong>Location:</strong> Senior centers and homes across Nairobi
@@ -96,8 +128,8 @@ export default function CommunityOutreachArticle() {
               <p className="text-gray-600">
                 Recognizing the vulnerability of elderly community members, the foundation established regular visitation programs, provided nutritional supplements, and arranged medical checkups for isolated seniors. We also organized social activities to reduce loneliness among elderly residents.
               </p>
-              <div className="mt-3 p-3 bg-orange-50 rounded">
-                <p className="text-sm text-orange-800">
+              <div className="mt-3 p-3 rounded" style={{ backgroundColor: '#A3B899' }}>
+                <p className="text-sm text-white">
                   <strong>Impact:</strong> Supported 80+ elderly individuals with regular care packages, facilitated 200+ medical checkups, and created a volunteer network of 50+ youth caregivers.
                 </p>
               </div>
@@ -110,58 +142,58 @@ export default function CommunityOutreachArticle() {
           <h2 className="text-2xl md:text-3xl font-bold text-black mb-6">Key Outreach Initiatives</h2>
           
           <div className="grid md:grid-cols-2 gap-6">
-            <div className="bg-gradient-to-br from-pink-50 to-pink-100 p-6 rounded-lg">
+            <div className="p-6 rounded-lg" style={{ backgroundColor: '#C85A32' }}>
               <div className="flex items-center mb-4">
-                <div className="w-12 h-12 bg-pink-500 rounded-full flex items-center justify-center mr-4">
-                  <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center mr-4">
+                  <svg className="w-6 h-6" style={{ color: '#C85A32' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
                   </svg>
                 </div>
-                <h3 className="text-xl font-bold text-pink-800">Food Distribution</h3>
+                <h3 className="text-xl font-bold text-black">Food Distribution</h3>
               </div>
-              <p className="text-gray-700">
+              <p className="text-white">
                 Regular food distribution programs targeting food-insecure households, especially during holiday seasons and drought periods.
               </p>
             </div>
 
-            <div className="bg-gradient-to-br from-purple-50 to-purple-100 p-6 rounded-lg">
+            <div className="p-6 rounded-lg" style={{ backgroundColor: '#DA9B38' }}>
               <div className="flex items-center mb-4">
-                <div className="w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center mr-4">
-                  <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center mr-4">
+                  <svg className="w-6 h-6" style={{ color: '#DA9B38' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                   </svg>
                 </div>
-                <h3 className="text-xl font-bold text-purple-800">Educational Support</h3>
+                <h3 className="text-xl font-bold text-black">Educational Support</h3>
               </div>
-              <p className="text-gray-700">
+              <p className="text-white">
                 Providing school supplies, textbooks, and tuition assistance to children from low-income families to ensure education access.
               </p>
             </div>
 
-            <div className="bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-lg">
+            <div className="p-6 rounded-lg" style={{ backgroundColor: '#2C3E4C' }}>
               <div className="flex items-center mb-4">
-                <div className="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center mr-4">
-                  <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center mr-4">
+                  <svg className="w-6 h-6" style={{ color: '#2C3E4C' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
                   </svg>
                 </div>
-                <h3 className="text-xl font-bold text-blue-800">Health Screenings</h3>
+                <h3 className="text-xl font-bold text-white">Health Screenings</h3>
               </div>
-              <p className="text-gray-700">
+              <p className="text-white">
                 Organizing free health screening camps in partnership with local healthcare providers for early detection of common health issues.
               </p>
             </div>
 
-            <div className="bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-lg">
+            <div className="p-6 rounded-lg" style={{ backgroundColor: '#A3B899' }}>
               <div className="flex items-center mb-4">
-                <div className="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center mr-4">
-                  <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center mr-4">
+                  <svg className="w-6 h-6" style={{ color: '#A3B899' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
                   </svg>
                 </div>
-                <h3 className="text-xl font-bold text-green-800">Community Building</h3>
+                <h3 className="text-xl font-bold text-black">Community Building</h3>
               </div>
-              <p className="text-gray-700">
+              <p className="text-white">
                 Facilitating community dialogues, conflict resolution sessions, and cultural exchange programs to strengthen social cohesion.
               </p>
             </div>
