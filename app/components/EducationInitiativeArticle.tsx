@@ -102,6 +102,21 @@ export default function EducationInitiativeArticle() {
                 </p>
               </div>
             </div>
+
+            <div className="border-l-4 pl-4" style={{ borderColor: '#C85A32' }}>
+              <h3 className="text-xl font-bold text-black mb-2">Direct Student Support Program</h3>
+              <p className="text-gray-700 mb-2">
+                <strong>Location:</strong> Various schools across Kenya
+              </p>
+              <p className="text-gray-600">
+                We have directly supported 5+ students by paying their school fees and securing admission to schools for them. These students, who were unable to continue their education due to financial constraints, are now attending school regularly. The foundation covers their tuition, examination fees, and provides essential learning materials to ensure they can focus on their studies without financial burden.
+              </p>
+              <div className="mt-3 p-3 rounded" style={{ backgroundColor: '#C85A32' }}>
+                <p className="text-sm text-white">
+                  <strong>Impact:</strong> Successfully enrolled 5+ students in school, with full fee payment and ongoing support. These students are now progressing well in their studies and have a clear path to completing their education.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
 
