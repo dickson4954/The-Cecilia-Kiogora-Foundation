@@ -13,9 +13,9 @@ interface Tile {
 const tiles: Tile[] = [
   {
     id: 0,
-    title: 'Welcome',
-    href: '/',
-    image: '/image-1.webp'
+    title: 'Meet Our Team',
+    href: '/team',
+    image: '/Meet our team mobile.png'
   },
   {
     id: 1,
