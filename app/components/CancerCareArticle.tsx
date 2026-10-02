@@ -39,7 +39,7 @@ export default function CancerCareArticle() {
           <h2 className="text-2xl md:text-3xl font-bold text-black mb-6">Cancer Treatment Facilities in Kenya</h2>
           
           <div className="space-y-6">
-            <div className="border-l-4 border-green-500 pl-4">
+            <div className="border-l-4 pl-4" style={{ borderColor: '#C85A32' }}>
               <h3 className="text-xl font-bold text-black mb-2">Kenyatta University Teaching, Referral & Research Hospital (KUTRRH)</h3>
               <p className="text-gray-700 mb-2">Location: Along Northern Bypass, Kahawa West, Nairobi</p>
               <p className="text-gray-600">
@@ -47,7 +47,7 @@ export default function CancerCareArticle() {
               </p>
             </div>
 
-            <div className="border-l-4 border-blue-500 pl-4">
+            <div className="border-l-4 pl-4" style={{ borderColor: '#DA9B38' }}>
               <h3 className="text-xl font-bold text-black mb-2">Aga Khan University Hospital, Nairobi</h3>
               <p className="text-gray-700 mb-2">Location: Nairobi, Kenya</p>
               <p className="text-gray-600">
@@ -55,7 +55,7 @@ export default function CancerCareArticle() {
               </p>
             </div>
 
-            <div className="border-l-4 border-purple-500 pl-4">
+            <div className="border-l-4 pl-4" style={{ borderColor: '#2C3E4C' }}>
               <h3 className="text-xl font-bold text-black mb-2">HCG CCK Cancer Centre</h3>
               <p className="text-gray-700 mb-2">Location: Shivachi Road, Parklands, Nairobi</p>
               <p className="text-gray-600">
@@ -63,7 +63,7 @@ export default function CancerCareArticle() {
               </p>
             </div>
 
-            <div className="border-l-4 border-orange-500 pl-4">
+            <div className="border-l-4 pl-4" style={{ borderColor: '#6C8293' }}>
               <h3 className="text-xl font-bold text-black mb-2">Jaramogi Oginga Odinga Teaching & Referral Hospital (JOOTRH)</h3>
               <p className="text-gray-700 mb-2">Location: Along Kisumu – Kakamega Road, Kisumu</p>
               <p className="text-gray-600">
@@ -141,7 +141,7 @@ export default function CancerCareArticle() {
         </div>
 
         {/* Important Dates Section */}
-        <div className="rounded-lg shadow-lg p-6 md:p-8 mb-8" style={{ backgroundColor: '#F8F4E8' }}>
+        <div className="rounded-lg shadow-lg p-6 md:p-8 mb-8" style={{ backgroundColor: '#A3B899' }}>
           <h2 className="text-2xl md:text-3xl font-bold text-black mb-6">Important Cancer Awareness Dates</h2>
           
           <div className="space-y-4">

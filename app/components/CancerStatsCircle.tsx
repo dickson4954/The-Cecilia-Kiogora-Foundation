@@ -53,8 +53,26 @@ export default function CancerStatsCircle({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const centerX = canvas.width / 2;
-    const centerY = canvas.height / 2;
+    // Handle high DPI displays for crisp rendering
+    const dpr = window.devicePixelRatio || 1;
+    const size = 300;
+
+    const setupCanvas = () => {
+      canvas.width = size * dpr;
+      canvas.height = size * dpr;
+      canvas.style.width = `${size}px`;
+      canvas.style.height = `${size}px`;
+      ctx.scale(dpr, dpr);
+    };
+
+    setupCanvas();
+
+    // Enable image smoothing for crisp rendering
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+
+    const centerX = size / 2;
+    const centerY = size / 2;
     const radius = Math.min(centerX, centerY) - 20;
 
     // Clear canvas
@@ -168,8 +186,7 @@ export default function CancerStatsCircle({
         <div className="relative">
           <canvas
             ref={canvasRef}
-            width={300}
-            height={300}
+            style={{ width: '300px', height: '300px' }}
             className="max-w-full h-auto"
           />
         </div>
@@ -181,7 +198,7 @@ export default function CancerStatsCircle({
       </div>
 
       {/* Right side - Leading Cancer Types Card */}
-      <div className="rounded-lg p-6" style={{ backgroundColor: '#F8F4E8' }}>
+      <div className="rounded-lg p-6" style={{ backgroundColor: '#6C8293' }}>
         <h3 className="text-xl font-bold text-black mb-6">Leading Cancer Types in Kenya</h3>
         <div ref={timelineRef} className="relative">
           {/* Timeline Line */}
@@ -201,8 +218,8 @@ export default function CancerStatsCircle({
                 <div className="flex-1 pt-2">
                   <h4 className="font-bold text-black text-lg">{cancer.name}</h4>
                   <div className="flex items-center gap-2 mt-1">
-                    <span className="text-gray-600">{cancer.cases.toLocaleString()} cases</span>
-                    <span className="text-gray-500 text-sm">({cancer.percentage})</span>
+                    <span className="text-white">{cancer.cases.toLocaleString()} cases</span>
+                    <span className="text-white text-sm">({cancer.percentage})</span>
                   </div>
                 </div>
               </div>
@@ -210,7 +227,7 @@ export default function CancerStatsCircle({
           </div>
         </div>
         <div className="mt-6 p-4 bg-yellow-50 border-l-4 border-yellow-400 rounded">
-          <p className="text-gray-700 text-sm">
+          <p className="text-black text-sm">
             <strong>Important:</strong> Cancer is the second leading cause of death in Kenya and the leading cause among females.
           </p>
         </div>
