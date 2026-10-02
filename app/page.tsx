@@ -39,6 +39,7 @@ export default function Home() {
                 fill
                 sizes={cardImageSizes}
                 className="object-fit"
+                loading="eager"
               />
               <div className="copy">
                 <h1>GROW</h1>
@@ -52,6 +53,7 @@ export default function Home() {
                 fill
                 sizes={cardImageSizes}
                 className="object-cover"
+                loading="eager"
               />
               <div className="copy">
                 <h1>NURTURE</h1>
@@ -65,6 +67,7 @@ export default function Home() {
                 fill
                 sizes={cardImageSizes}
                 className="object-cover"
+                loading="eager"
               />
               <div className="copy">
                 <h1>RISE</h1>

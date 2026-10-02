@@ -9,7 +9,7 @@ export default function MediaPage() {
       <PageHero
         title="Media Gallery"
         subtitle="Explore our collection of photos showcasing the impactful work of The Cecilia Kiogora Foundation in communities across Kenya."
-        image="/Cecilia (Banner Landscape).png"
+        image="/Cecilia (Banner Landscape).webp"
         mobileImage="/About us.png"
       />
 
@@ -32,7 +32,7 @@ export default function MediaPage() {
               <h3 className="text-lg sm:text-xl font-bold text-black mb-2">Community Outreach Program</h3>
               <p className="text-sm text-gray-700 mb-4">Engaging with local communities to provide essential support and resources.</p>
               <a
-                href="/media"
+                href="/community-outreach"
                 className="inline-flex items-center gap-2 text-black font-semibold hover:gap-3 transition-all"
               >
                 <span>Read More</span>
@@ -65,7 +65,7 @@ export default function MediaPage() {
               <h3 className="text-lg sm:text-xl font-bold text-black mb-2">Education Initiative</h3>
               <p className="text-sm text-gray-700 mb-4">Supporting educational programs for underprivileged children in rural areas.</p>
               <a
-                href="/media"
+                href="/education-initiative"
                 className="inline-flex items-center gap-2 text-black font-semibold hover:gap-3 transition-all"
               >
                 <span>Read More</span>
@@ -98,7 +98,7 @@ export default function MediaPage() {
               <h3 className="text-lg sm:text-xl font-bold text-black mb-2">Healthcare Support</h3>
               <p className="text-sm text-gray-700 mb-4">Providing medical assistance and health education to communities in need.</p>
               <a
-                href="/media"
+                href="/healthcare-support"
                 className="inline-flex items-center gap-2 text-black font-semibold hover:gap-3 transition-all"
               >
                 <span>Read More</span>

@@ -544,7 +544,7 @@ export default function VolunteerPage() {
       <PageHero
         title="Become a Volunteer"
         subtitle="Join our community of dedicated volunteers making a real difference. Your time and skills can help transform lives and build stronger communities."
-        image="/Cecilia (Banner Landscape).png"
+        image="/Cecilia (Banner Landscape).webp"
         mobileImage="/Volunteer.png"
       />
 
@@ -559,6 +559,7 @@ export default function VolunteerPage() {
                 fill
                 className="object-cover"
                 sizes="(max-width: 768px) 100vw, 50vw"
+                loading="eager"
               />
             </div>
             

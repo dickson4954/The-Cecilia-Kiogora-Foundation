@@ -9,7 +9,7 @@ export default function Donate() {
       <PageHero
         title="Donate Now"
         subtitle="Your support helps us make a difference in our community. Choose your preferred donation method below."
-        image="/Cecilia (Banner Landscape).png"
+        image="/Cecilia (Banner Landscape).webp"
         mobileImage="/Donate.png"
       />
 

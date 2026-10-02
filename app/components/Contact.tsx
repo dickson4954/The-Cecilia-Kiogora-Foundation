@@ -736,7 +736,7 @@ export default function Contact() {
       <PageHero
         title="Contact Us"
         subtitle="We'd love to hear from you. Reach out and let's make a difference together."
-        image="/Cecilia (Banner Landscape).png"
+        image="/Cecilia (Banner Landscape).webp"
         mobileImage="/Get in Touch.png"
       />
 

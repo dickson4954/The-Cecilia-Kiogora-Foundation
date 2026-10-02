@@ -542,7 +542,7 @@ export default function PartnersPage() {
       <PageHero
         title="Become a Partner"
         subtitle="Join us in making a difference through meaningful partnerships"
-        image="/Cecilia (Banner Landscape).png"
+        image="/Cecilia (Banner Landscape).webp"
         mobileImage="/About us.png"
       />
 
@@ -563,6 +563,7 @@ export default function PartnersPage() {
                 fill
                 className="object-cover"
                 sizes="(max-width: 768px) 100vw, 50vw"
+                loading="eager"
               />
             </div>
             

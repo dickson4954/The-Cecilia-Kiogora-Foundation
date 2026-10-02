@@ -73,7 +73,7 @@ export default function Biography() {
       <PageHero
         title="Biography"
         subtitle="The inspiring story of Cecilia Kiogora"
-        image="/Cecilia (Banner Landscape).png"
+        image="/Cecilia (Banner Landscape).webp"
         mobileImage="/Cecilia  mobile.webp"
       />
 

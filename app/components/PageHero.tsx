@@ -16,12 +16,14 @@ export default function PageHero({ title, subtitle, image, mobileImage }: PageHe
         src={mobileImage || image}
         alt=""
         fill
+        sizes="100vw"
         className="object-cover object-top sm:hidden"
       />
       <Image
         src={image}
         alt=""
         fill
+        sizes="100vw"
         className="object-cover object-top hidden sm:block"
       />
       <div className="absolute inset-0 bg-black/45 flex items-center justify-center pt-12 sm:pt-16 md:pt-20">

@@ -15,21 +15,21 @@ export default function ReadOurArticles() {
       description: 'Engaging with local communities to provide essential support and resources for sustainable development.',
       location: 'Nairobi, Kenya',
       image: '/image.webp',
-      link: '/media'
+      link: '/community-outreach'
     },
     {
       title: 'Education Initiative',
       description: 'Supporting educational programs for underprivileged children in rural areas to build brighter futures.',
       location: 'Kiambu County, Kenya',
       image: '/image.webp',
-      link: '/media'
+      link: '/education-initiative'
     },
     {
       title: 'Healthcare Support',
       description: 'Providing medical assistance and health education to communities in need across the region, with special focus on cancer awareness and support.',
       location: 'Machakos County, Kenya',
       image: '/image.webp',
-      link: '/media'
+      link: '/healthcare-support'
     },
     {
       title: 'Cancer Care in Kenya',
