@@ -4,7 +4,7 @@ import CancerStatsCircle from './CancerStatsCircle';
 
 export default function CancerCareArticle() {
   return (
-    <div className="min-h-screen w-full" style={{ backgroundColor: '#Ffffff' }}>
+    <div className="min-h-screen w-full" style={{ backgroundColor: '#F8F4E8' }}>
       <div className="container mx-auto px-4 sm:px-6 md:px-8 py-12 md:py-16">
         
         {/* Header */}
@@ -18,7 +18,7 @@ export default function CancerCareArticle() {
         </div>
 
         {/* Cancer Statistics Section */}
-        <div className="bg-white rounded-lg shadow-lg p-6 md:p-8 mb-8">
+        <div className="rounded-lg shadow-lg p-6 md:p-8 mb-8" style={{ backgroundColor: '#F8F4E8' }}>
           <h2 className="text-2xl md:text-3xl font-bold text-black mb-6">Cancer Statistics in Kenya</h2>
           
           <CancerStatsCircle
@@ -35,7 +35,7 @@ export default function CancerCareArticle() {
         </div>
 
         {/* Cancer Facilities Section */}
-        <div className="bg-white rounded-lg shadow-lg p-6 md:p-8 mb-8">
+        <div className="rounded-lg shadow-lg p-6 md:p-8 mb-8" style={{ backgroundColor: '#F8F4E8' }}>
           <h2 className="text-2xl md:text-3xl font-bold text-black mb-6">Cancer Treatment Facilities in Kenya</h2>
           
           <div className="space-y-6">
@@ -74,7 +74,7 @@ export default function CancerCareArticle() {
         </div>
 
         {/* Our Cancer Support Activities */}
-        <div className="bg-white rounded-lg shadow-lg p-6 md:p-8 mb-8">
+        <div className="rounded-lg shadow-lg p-6 md:p-8 mb-8" style={{ backgroundColor: '#F8F4E8' }}>
           <h2 className="text-2xl md:text-3xl font-bold text-black mb-6">Our Cancer Support Initiatives</h2>
           
           <p className="text-gray-700 mb-6">
@@ -141,7 +141,7 @@ export default function CancerCareArticle() {
         </div>
 
         {/* Important Dates Section */}
-        <div className="bg-white rounded-lg shadow-lg p-6 md:p-8 mb-8">
+        <div className="rounded-lg shadow-lg p-6 md:p-8 mb-8" style={{ backgroundColor: '#F8F4E8' }}>
           <h2 className="text-2xl md:text-3xl font-bold text-black mb-6">Important Cancer Awareness Dates</h2>
           
           <div className="space-y-4">
@@ -192,7 +192,7 @@ export default function CancerCareArticle() {
         </div>
 
         {/* Call to Action */}
-        <div className="bg-white rounded-lg shadow-lg p-8 text-center">
+        <div className="rounded-lg shadow-lg p-8 text-center" style={{ backgroundColor: '#F8F4E8' }}>
           <h2 className="text-2xl md:text-3xl font-bold text-black mb-4">Join Us in the Fight Against Cancer</h2>
           <p className="text-black mb-6 max-w-2xl mx-auto">
             Your support can make a difference in the lives of cancer patients and their families. Together, we can raise awareness, provide support, and ensure access to quality cancer care.

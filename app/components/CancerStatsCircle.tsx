@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
 
 interface CancerStatsCircleProps {
   annualCases: number;
@@ -19,6 +20,8 @@ export default function CancerStatsCircle({
 }: CancerStatsCircleProps) {
   const [progress, setProgress] = useState(0);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const timelineLineRef = useRef<HTMLDivElement>(null);
   
   const survivalRate = ((annualCases - annualDeaths) / annualCases) * 100;
   const deathRate = (annualDeaths / annualCases) * 100;
@@ -87,22 +90,81 @@ export default function CancerStatsCircle({
     ctx.stroke();
 
     // Draw center text
-    ctx.fillStyle = '#1f2937';
-    ctx.font = 'bold 24px Arial';
+    ctx.fillStyle = '#000000';
+    ctx.font = 'bold 28px Arial';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(`${annualCases.toLocaleString()}`, centerX, centerY - 10);
-    
+    ctx.fillText(`${annualCases.toLocaleString()}`, centerX, centerY);
+
     ctx.fillStyle = '#6b7280';
     ctx.font = '14px Arial';
-    ctx.fillText('Annual Cases', centerX, centerY + 15);
+    ctx.fillText('Annual Cases', centerX, centerY + 25);
 
   }, [progress, survivalRate, deathRate, annualCases]);
+
+  // Animate timeline line on scroll
+  useEffect(() => {
+    if (!timelineLineRef.current || !timelineRef.current) return;
+
+    const line = timelineLineRef.current;
+    const container = timelineRef.current;
+
+    // Set initial state
+    gsap.set(line, { height: '0%' });
+
+    let ticking = false;
+
+    const handleScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const containerRect = container.getBoundingClientRect();
+          const windowHeight = window.innerHeight;
+
+          // Calculate how much of the container has been scrolled through
+          const containerTop = containerRect.top;
+          const containerHeight = containerRect.height;
+
+          // Calculate progress (0 to 1) based on scroll position
+          let progress = 1 - (containerTop / windowHeight);
+          progress = Math.max(0, Math.min(1, progress));
+
+          // Animate line height based on scroll progress
+          gsap.set(line, { height: `${progress * 100}%` });
+
+          ticking = false;
+        });
+
+        ticking = true;
+      }
+    };
+
+    // Add scroll event listener
+    window.addEventListener('scroll', handleScroll);
+    // Initial call
+    handleScroll();
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      gsap.killTweensOf(line);
+    };
+  }, []);
 
   return (
     <div className="grid md:grid-cols-2 gap-8 items-center">
       {/* Left side - Circular Progress */}
       <div className="flex flex-col items-center">
+        {/* Legend Labels */}
+        <div className="flex items-center justify-center gap-8 mb-4">
+          <div className="flex items-center gap-2">
+            <div className="w-4 h-4 bg-green-500 rounded-full"></div>
+            <span className="text-sm text-black">Survival Rate: {survivalRate.toFixed(1)}%</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <div className="w-4 h-4 bg-red-500 rounded-full"></div>
+            <span className="text-sm text-black">Death Rate: {deathRate.toFixed(1)}%</span>
+          </div>
+        </div>
+
         <div className="relative">
           <canvas
             ref={canvasRef}
@@ -110,40 +172,42 @@ export default function CancerStatsCircle({
             height={300}
             className="max-w-full h-auto"
           />
-          <div className="absolute top-4 left-4 flex items-center gap-2">
-            <div className="w-4 h-4 bg-green-500 rounded-full"></div>
-            <span className="text-sm text-gray-700">Survival Rate: {survivalRate.toFixed(1)}%</span>
-          </div>
-          <div className="absolute top-4 right-4 flex items-center gap-2">
-            <div className="w-4 h-4 bg-red-500 rounded-full"></div>
-            <span className="text-sm text-gray-700">Death Rate: {deathRate.toFixed(1)}%</span>
-          </div>
         </div>
         <div className="mt-6 text-center">
-          <p className="text-gray-600 text-sm">
+          <p className="text-black text-sm">
             Based on GLOBOCAN 2024 data for Kenya
           </p>
         </div>
       </div>
 
       {/* Right side - Leading Cancer Types Card */}
-      <div className="bg-white rounded-lg p-6">
-        <h3 className="text-xl font-bold text-black mb-4">Leading Cancer Types in Kenya</h3>
-        <div className="space-y-4">
-          {cancerTypes.map((cancer, index) => (
-            <div key={index} className="flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-full bg-gradient-to-br from-green-100 to-green-200 flex items-center justify-center text-green-800 font-bold text-sm">
+      <div className="rounded-lg p-6" style={{ backgroundColor: '#F8F4E8' }}>
+        <h3 className="text-xl font-bold text-black mb-6">Leading Cancer Types in Kenya</h3>
+        <div ref={timelineRef} className="relative">
+          {/* Timeline Line */}
+          <div className="absolute left-6 top-0 bottom-0 w-0.5 bg-gray-300">
+            <div ref={timelineLineRef} className="w-full bg-[#C85A32]"></div>
+          </div>
+
+          {/* Cancer Types List */}
+          <div className="space-y-6">
+            {cancerTypes.map((cancer, index) => (
+              <div key={index} className="flex items-start gap-4 relative">
+                {/* Timeline Dot */}
+                <div className="w-12 h-12 rounded-full bg-black flex items-center justify-center text-white font-bold text-sm flex-shrink-0 z-10">
                   {index + 1}
                 </div>
-                <span className="font-semibold text-gray-800">{cancer.name}</span>
+                {/* Content */}
+                <div className="flex-1 pt-2">
+                  <h4 className="font-bold text-black text-lg">{cancer.name}</h4>
+                  <div className="flex items-center gap-2 mt-1">
+                    <span className="text-gray-600">{cancer.cases.toLocaleString()} cases</span>
+                    <span className="text-gray-500 text-sm">({cancer.percentage})</span>
+                  </div>
+                </div>
               </div>
-              <div className="text-right">
-                <span className="text-gray-600 text-sm">{cancer.cases.toLocaleString()} cases</span>
-                <span className="text-gray-500 text-xs ml-2">({cancer.percentage})</span>
-              </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
         <div className="mt-6 p-4 bg-yellow-50 border-l-4 border-yellow-400 rounded">
           <p className="text-gray-700 text-sm">

@@ -30,6 +30,9 @@ export default function TransitionProvider({ children }: { children: React.React
   // Intercept browser back/forward navigation
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
+      // Only handle if not on homepage
+      if (pathname === "/") return;
+
       // Alt + Left Arrow (Windows/Linux) or Command + Left Arrow (Mac)
       if ((event.altKey || event.metaKey) && event.key === 'ArrowLeft') {
         event.preventDefault();
@@ -42,7 +45,7 @@ export default function TransitionProvider({ children }: { children: React.React
         }
       }
       // Backspace (when not in an input field)
-      if (event.key === 'Backspace' && 
+      if (event.key === 'Backspace' &&
           !['INPUT', 'TEXTAREA'].includes((event.target as HTMLElement).tagName) &&
           !(event.target as HTMLElement).isContentEditable) {
         event.preventDefault();
@@ -61,7 +64,7 @@ export default function TransitionProvider({ children }: { children: React.React
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [transitionRouter]);
+  }, [transitionRouter, pathname]);
 
   useEffect(() => {
     initializePaths();
