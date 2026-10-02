@@ -11,6 +11,7 @@ export default function PageHero({ title, subtitle, image, mobileImage }: PageHe
   return (
     <section
       className="relative w-full overflow-hidden -mt-12 sm:-mt-16 md:-mt-20 h-[calc(50dvh+3rem)] sm:h-[calc(50dvh+4rem)] md:h-[calc(50dvh+5rem)] min-h-[320px]"
+      style={{ marginLeft: 'calc(-50vw + 50%)', marginRight: 'calc(-50vw + 50%)', width: '100vw' }}
     >
       <Image
         src={mobileImage || image}

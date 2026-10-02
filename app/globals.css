@@ -388,7 +388,7 @@ html.home-lock main {
   min-height: calc(100dvh - 3.5rem);
   padding-bottom: 5.5rem;
   background: #EEE6D2;
-  overflow: visible;
+  overflow: hidden;
   clip-path: inset(-35% -15% 0 -15%);
   isolation: isolate;
   z-index: 1;

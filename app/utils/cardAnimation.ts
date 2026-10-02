@@ -95,6 +95,7 @@ const advanceSlider = (): void => {
   // Slide front card down (bottom-clipped). Never let it animate into the back.
   gsap.to(lastCard, {
     y: '+=130%',
+    autoAlpha: 0,
     duration: 0.7,
     ease: 'cubic',
     onComplete: () => {
