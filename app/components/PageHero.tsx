@@ -27,7 +27,7 @@ export default function PageHero({ title, subtitle, image, mobileImage }: PageHe
         sizes="100vw"
         className="object-cover object-top hidden sm:block"
       />
-      <div className="absolute inset-0 flex items-center justify-center pt-12 sm:pt-16 md:pt-20" style={{ backgroundColor: '#73818c', opacity: 0.85 }}>
+      <div className="absolute inset-0 bg-black/45 flex items-center justify-center pt-12 sm:pt-16 md:pt-20">
         <div className="text-center px-4 max-w-3xl">
           <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-3 sm:mb-4">
             {title}
