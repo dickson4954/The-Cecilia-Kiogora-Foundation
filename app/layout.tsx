@@ -7,6 +7,8 @@ import FoundationSection from "./components/FoundationSection";
 import TransitionProvider from "./transitions/TransitionProvider";
 import SmoothScroll from "./components/SmoothScroll";
 import Preloader from "./components/Preloader";
+import CookieConsent from "./components/CookieConsent";
+import AnalyticsLoader from "./components/AnalyticsLoader";
 
 const powerGrotesque = localFont({
   src: [
@@ -46,6 +48,8 @@ export default function RootLayout({
         </main>
         <FoundationSection />
         <Footer />
+        <CookieConsent />
+        <AnalyticsLoader />
       </body>
     </html>
   );
