@@ -78,6 +78,8 @@ export default function Footer(){
                         </div>
                         <div className="mt-2 sm:mt-0">
                             <a href="https://devsamsonkinyua.com" className="text-black hover:text-gray-800 transition-colors">Developed by Devsamsonkinyua.com</a>
+                            <span className="mx-2">|</span>
+                            <a href="https://github.com/Danielgitau34" className="text-black hover:text-gray-800 transition-colors">GitHub</a>
                         </div>
                     </div>
                     </div>
