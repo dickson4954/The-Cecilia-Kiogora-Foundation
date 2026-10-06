@@ -4,7 +4,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useState, useRef, useEffect } from 'react';
 import gsap from 'gsap';
-import PageHero from './PageHero';
 
 export default function Whatwedo() {
   const [currentIndex, setCurrentIndex] = useState(0);

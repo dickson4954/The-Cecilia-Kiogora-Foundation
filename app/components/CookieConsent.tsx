@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 
 interface CookiePreferences {
   essential: boolean;
@@ -10,7 +10,10 @@ interface CookiePreferences {
 }
 
 export default function CookieConsent() {
-  const [showConsent, setShowConsent] = useState(false);
+  const [showConsent, setShowConsent] = useState(() => {
+    const consent = localStorage.getItem('cookieConsent');
+    return !consent;
+  });
   const [showCustomize, setShowCustomize] = useState(false);
   const [preferences, setPreferences] = useState<CookiePreferences>({
     essential: true,
@@ -18,13 +21,6 @@ export default function CookieConsent() {
     marketing: false,
     functional: false,
   });
-
-  useEffect(() => {
-    const consent = localStorage.getItem('cookieConsent');
-    if (!consent) {
-      setShowConsent(true);
-    }
-  }, []);
 
   const handleAccept = () => {
     localStorage.setItem('cookieConsent', 'accepted');

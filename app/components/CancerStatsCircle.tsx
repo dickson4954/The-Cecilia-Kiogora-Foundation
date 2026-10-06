@@ -140,7 +140,6 @@ export default function CancerStatsCircle({
 
           // Calculate how much of the container has been scrolled through
           const containerTop = containerRect.top;
-          const containerHeight = containerRect.height;
 
           // Calculate progress (0 to 1) based on scroll position
           let progress = 1 - (containerTop / windowHeight);

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 
 interface CookiePreferences {
   essential: boolean;
@@ -10,21 +10,19 @@ interface CookiePreferences {
 }
 
 export function useCookiePreferences() {
-  const [preferences, setPreferences] = useState<CookiePreferences>({
-    essential: true,
-    analytics: false,
-    marketing: false,
-    functional: false,
-  });
-  const [isLoaded, setIsLoaded] = useState(false);
-
-  useEffect(() => {
+  const [preferences] = useState<CookiePreferences>(() => {
     const stored = localStorage.getItem('cookiePreferences');
     if (stored) {
-      setPreferences(JSON.parse(stored));
+      return JSON.parse(stored);
     }
-    setIsLoaded(true);
-  }, []);
+    return {
+      essential: true,
+      analytics: false,
+      marketing: false,
+      functional: false,
+    };
+  });
+  const [isLoaded] = useState(true);
 
   const canRunAnalytics = () => {
     return preferences.analytics;
