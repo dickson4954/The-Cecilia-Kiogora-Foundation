@@ -542,8 +542,8 @@ export default function PartnersPage() {
       <PageHero
         title="Become a Partner"
         subtitle="Join us in making a difference through meaningful partnerships"
-        image="/Cecilia (Banner Landscape).webp"
-        mobileImage="/About us.png"
+        image="/Partners hero bg.webp"
+        mobileImage="/Partners mobile.webp"
       />
 
       <div className="container mx-auto px-4 sm:px-6 md:px-8 py-6 sm:py-8 md:py-12 lg:py-16">
@@ -558,7 +558,7 @@ export default function PartnersPage() {
             {/* Image Side */}
             <div className="hidden md:block relative h-64 md:h-auto min-h-[400px]">
               <Image
-                src="/element-1055445307-1787774731627.webp"
+                src="/Partners.webp"
                 alt="Partnership"
                 fill
                 className="object-cover"

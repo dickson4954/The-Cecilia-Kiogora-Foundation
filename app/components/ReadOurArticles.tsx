@@ -28,7 +28,7 @@ export default function ReadOurArticles() {
       title: 'Cancer Care in Kenya',
       description: 'Kenya records 35,867 new cancer cases annually. We support cancer patients through awareness walks, survivors day celebrations, and partnerships with leading cancer facilities.',
       location: 'Nairobi, Kenya',
-      image: '/Cancer call.png',
+      image: '/Cancer call.webp',
       link: '/cancer-care'
     }
   ];

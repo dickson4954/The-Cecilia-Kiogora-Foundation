@@ -34,7 +34,7 @@ export default function Home() {
 
             <div className="card">
               <Image
-                src="/Cancer call.png"
+                src="/Cancer call.webp"
                 alt="Foundation work"
                 fill
                 sizes={cardImageSizes}

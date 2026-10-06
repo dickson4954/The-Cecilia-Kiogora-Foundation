@@ -8,8 +8,8 @@ export default function Ourteam() {
       <PageHero
         title="Our Team"
         subtitle="Meet the dedicated people behind our foundation"
-        image="/Our team (Banner Landscape).png"
-        mobileImage="/Meet our team mobile.png"
+        image="/Our team (Banner Landscape).webp"
+        mobileImage="/Meet our team mobile.webp"
       />
 
       <div className="container rounded-md mx-auto px-4 sm:px-6 md:px-8 py-8 sm:py-12 md:py-16 lg:py-12">

@@ -82,7 +82,7 @@ export default function Biography() {
           <div className="flex flex-col justify-center lg:order-first order-1">
             <div className="max-w-4xl">
               <p className="text-sm sm:text-base md:text-lg lg:text-xl text-black mb-4 sm:mb-6">
-                The inspiring story and lasting legacy of Cecilia Kiogora (1958-2024).
+                The inspiring story and lasting legacy of Cecilia Kiogora (1975-2025).
               </p>
               <div className="bg-white rounded-lg shadow-lg p-4 sm:p-6 md:p-8">
                 <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-black mb-3 sm:mb-4">In Loving Memory of Our Founder</h2>

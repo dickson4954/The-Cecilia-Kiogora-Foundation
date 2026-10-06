@@ -13,9 +13,9 @@ interface Tile {
 const tiles: Tile[] = [
   {
     id: 0,
-    title: 'Meet Our Team',
-    href: '/team',
-    image: '/Meet our team mobile.png'
+    title: 'Meet our team',
+    href: '/ourteam',
+    image: '/Meet our team mobile.webp'
   },
   {
     id: 1,
@@ -27,13 +27,13 @@ const tiles: Tile[] = [
     id: 2,
     title: 'What We Do',
     href: 'whatwedo',
-    image: '/What we do mobile.png'
+    image: '/What we do mobile.webp'
   },
   {
     id: 3,
     title: 'Making a Difference',
     href: '/media',
-    image: '/Making a difference.png'
+    image: '/Making a difference.webp'
   },
   {
     id: 4,
@@ -45,13 +45,13 @@ const tiles: Tile[] = [
     id: 5,
     title: 'Become a partner',
     href: '/partners',
-    image: '/image-3.webp'
+    image: '/Partners.webp'
   },
   {
     id: 6,
     title: 'Become a volunteer',
     href: '/volunteer',
-    image: '/Volunteer.png'
+    image: '/Volunteer.webp'
   }
 ];
 
@@ -102,12 +102,12 @@ export default function FoundationSection() {
       <div className="container mx-auto px-4 sm:px-6 md:px-8">
         {/* Title Section */}
         <div className="flex items-center justify-center gap-4 mb-26 md:mb-16 lg:mb-20">
-          
+
           <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white text-center">
             Cecilia Kiogora Foundation
+            <span className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-normal ml-2">Est. 2025</span>
           </h2>
-          
-      
+
         </div>
 
         {/* Carousel Container */}

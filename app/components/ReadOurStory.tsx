@@ -22,7 +22,7 @@ export default function ReadOurStory() {
             <div className="bg-white rounded-tl-[3rem] rounded-br-[3rem] rounded-tr-[1rem] rounded-bl-[1rem] shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
               <div className="relative h-48 sm:h-56 overflow-hidden">
                 <Image
-                  src="/Cecilia (Banner Landscape for about us).png"
+                  src="/Cecilia (Banner Landscape for about us).webp"
                   alt="About Us"
                   fill
                   className="object-cover group-hover:scale-105 transition-transform duration-300"

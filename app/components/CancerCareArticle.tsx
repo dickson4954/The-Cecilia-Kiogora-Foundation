@@ -141,14 +141,14 @@ export default function CancerCareArticle() {
           <div className="mt-8 pt-8 border-t border-gray-300">
             <div className="flex flex-col items-center">
               <Image
-                src="/Events we attend.png"
+                src="/Events we attend.webp"
                 alt="Events we attend"
                 width={800}
                 height={500}
                 className="rounded-lg shadow-lg mb-6 w-full max-w-3xl object-cover"
               />
               <a
-                href="/Events we attend.png"
+                href="/Events we attend.webp"
                 download
                 className="inline-block bg-[#2C3E4C] text-white px-8 py-3 rounded-lg font-semibold hover:bg-[#1a2e3d] transition-colors"
               >

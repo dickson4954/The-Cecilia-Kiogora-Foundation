@@ -10,8 +10,8 @@ export default function Aboutus() {
       <PageHero
         title="About Us"
         subtitle="Empowering communities, transforming lives through sustainable change"
-        image="/Cecilia (Banner Landscape for about us).png"
-        mobileImage="/About us.png"
+        image="/Cecilia (Banner Landscape for about us).webp"
+        mobileImage="/About us.webp"
       />
 
       <div className="container mx-auto px-4 sm:px-6 md:px-8 py-8 sm:py-12 md:py-16 lg:py-20">
@@ -106,7 +106,7 @@ export default function Aboutus() {
 
               <Image
 
-                src="/Our mission.png"
+                src="/Our mission.webp"
 
                 alt="Our Mission"
 
@@ -138,7 +138,7 @@ export default function Aboutus() {
 
               <Image
 
-                src="/Our Vision.png"
+                src="/Our Vision.webp"
 
                 alt="Our Vision"
 

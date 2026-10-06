@@ -10,7 +10,7 @@ export default function MediaPage() {
         title="Media Gallery"
         subtitle="Explore our collection of photos showcasing the impactful work of The Cecilia Kiogora Foundation in communities across Kenya."
         image="/Cecilia (Banner Landscape).webp"
-        mobileImage="/About us.png"
+        mobileImage="/About us.webp"
       />
 
       <div className="container mx-auto px-4 sm:px-6 md:px-8 py-6 sm:py-8 md:py-12 lg:py-16">
@@ -48,7 +48,7 @@ export default function MediaPage() {
           <div className="group">
             <div className="relative h-64 sm:h-72 md:h-80 bg-gray-200 rounded-lg overflow-hidden">
               <Image
-                src="/Cancer call.png"
+                src="/Cancer call.webp"
                 alt="Cancer Care Support in Nairobi"
                 fill
                 className="object-cover group-hover:scale-105 transition-transform duration-300"
