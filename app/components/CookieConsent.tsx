@@ -11,6 +11,7 @@ interface CookiePreferences {
 
 export default function CookieConsent() {
   const [showConsent, setShowConsent] = useState(() => {
+    if (typeof window === 'undefined') return false;
     const consent = localStorage.getItem('cookieConsent');
     return !consent;
   });

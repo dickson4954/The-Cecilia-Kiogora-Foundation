@@ -11,6 +11,14 @@ interface CookiePreferences {
 
 export function useCookiePreferences() {
   const [preferences] = useState<CookiePreferences>(() => {
+    if (typeof window === 'undefined') {
+      return {
+        essential: true,
+        analytics: false,
+        marketing: false,
+        functional: false,
+      };
+    }
     const stored = localStorage.getItem('cookiePreferences');
     if (stored) {
       return JSON.parse(stored);
