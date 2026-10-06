@@ -11,11 +11,11 @@ const ease = (t: number): number => t * (2 - t);
 const getStackConfig = () => {
   const mobile = window.innerWidth < 768;
   return {
-    yBase: mobile ? -14 : -18,
-    yStep: mobile ? 15 : 17,
-    zStep: mobile ? 56 : 32,
-    scaleStep: mobile ? 0.08 : 0.05,
-    tilt: mobile ? 2.5 : 3,
+    yBase: mobile ? -12 : -18,
+    yStep: mobile ? 12 : 17,
+    zStep: mobile ? 45 : 32,
+    scaleStep: mobile ? 0.06 : 0.05,
+    tilt: mobile ? 2 : 3,
   };
 };
 
@@ -83,12 +83,17 @@ const advanceSlider = (): void => {
 
   isAnimating = true;
 
+  const mobile = window.innerWidth < 768;
+  const slideDuration = mobile ? 0.6 : 0.7;
+  const stackDuration = mobile ? 0.7 : 0.9;
+  const textDuration = mobile ? 0.6 : 0.75;
+
   const lastCard = cards[cards.length - 1];
   const nextCard = cards[cards.length - 2];
 
   gsap.to(lastCard.querySelectorAll('h1 span'), {
     y: 200,
-    duration: 0.75,
+    duration: textDuration,
     ease: 'cubic',
   });
 
@@ -96,7 +101,7 @@ const advanceSlider = (): void => {
   gsap.to(lastCard, {
     y: '+=130%',
     autoAlpha: 0,
-    duration: 0.7,
+    duration: slideDuration,
     ease: 'cubic',
     onComplete: () => {
       // Hide before restacking so the recycle path is never visible
@@ -115,7 +120,7 @@ const advanceSlider = (): void => {
         } else {
           gsap.to(card, {
             ...props,
-            duration: 0.9,
+            duration: stackDuration,
             ease: 'cubic',
           });
         }
@@ -125,15 +130,15 @@ const advanceSlider = (): void => {
 
       window.setTimeout(() => {
         isAnimating = false;
-      }, 950);
+      }, stackDuration * 1000 + 50);
     },
   });
 
   gsap.to(nextCard.querySelectorAll('h1 span'), {
     y: 0,
-    duration: 1,
+    duration: mobile ? 0.8 : 1,
     ease: 'cubic',
-    stagger: 0.05,
+    stagger: mobile ? 0.03 : 0.05,
   });
 };
 
