@@ -105,7 +105,7 @@ export default function FoundationSection() {
 
           <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white text-center">
             Cecilia Kiogora Foundation
-            <span className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-normal ml-2">Est. 2025</span>
+           
           </h2>
 
         </div>

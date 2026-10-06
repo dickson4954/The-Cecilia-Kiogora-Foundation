@@ -115,31 +115,26 @@ export default function Biography() {
         </div>
 
         <div className="mt-12 px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            <div className="flex flex-col justify-center">
-              <div className="bg-white rounded-lg shadow-lg p-4 sm:p-6 md:p-8">
-                <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-black mb-3 sm:mb-4">Family</h2>
-                <p className="text-sm sm:text-base text-gray-800 mb-4">
-                  Cecilia was married to Kiogora, her loving husband and partner in life. Together they built a beautiful family and shared a deep commitment to serving their community.
-                </p>
-                <p className="text-sm sm:text-base text-gray-800">
-                  They were blessed with three wonderful children: Tim Kiogora, Mark Kiogora, and Gloria Kiogora, who continue to carry forward their parents&apos; legacy of service and compassion.
-                </p>
-              </div>
-            </div>
-            <div className="flex flex-col items-center">
-              <div className="relative w-full max-w-md">
-                <div className="relative bg-gradient-to-br from-gray-100 to-gray-200 rounded-tl-[3rem] rounded-br-[3rem] rounded-tr-[1rem] rounded-bl-[1rem] overflow-hidden shadow-2xl">
-                  <Image
-                    src="/Kiogora and Cecilia.webp"
-                    alt=" Norman Kiogora and Cecilia Kiogora"
-                    width={500}
-                    height={300}
-                    className="w-full h-full object-cover"
-                  />
+          <div className="max-w-4xl mx-auto">
+            <div className="bg-white rounded-lg shadow-lg p-4 sm:p-6 md:p-8">
+              <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-black mb-3 sm:mb-4">Family</h2>
+              <p className="text-sm sm:text-base text-gray-800 mb-6">
+                Cecilia was married to Kiogora, her loving husband and partner in life. Together they built a beautiful family and shared a deep commitment to serving their community. They were blessed with three wonderful children: Tim Kiogora, Mark Kiogora, and Gloria Kiogora, who continue to carry forward their parents&apos; legacy of service and compassion.
+              </p>
+              <div className="flex flex-col items-center">
+                <div className="relative w-full max-w-lg">
+                  <div className="relative bg-gradient-to-br from-gray-100 to-gray-200 rounded-tl-[3rem] rounded-br-[3rem] rounded-tr-[1rem] rounded-bl-[1rem] overflow-hidden shadow-2xl">
+                    <Image
+                      src="/Kiogora and Cecilia.webp"
+                      alt="The Kiogora Family - Norman and Cecilia Kiogora"
+                      width={600}
+                      height={400}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
                 </div>
+                <p className="mt-4 text-lg font-semibold text-black">Norman and Cecilia</p>
               </div>
-              <p className="mt-4 text-lg font-semibold text-black"> Norman Kiogora & Cecilia Kiogora</p>
             </div>
           </div>
         </div>
@@ -189,6 +184,23 @@ export default function Biography() {
               </div>
               <p className="mt-4 text-lg font-semibold text-black">Gloria Kiogora</p>
             </div>
+          </div>
+        </div>
+
+        <div className="mt-12 px-4">
+          <div className="flex flex-col items-center">
+            <div className="relative w-full max-w-2xl">
+              <div className="relative bg-gradient-to-br from-gray-100 to-gray-200 rounded-tl-[3rem] rounded-br-[3rem] rounded-tr-[1rem] rounded-bl-[1rem] overflow-hidden shadow-2xl">
+                <Image
+                  src="/Kiogora and Cecilia.webp"
+                  alt="The Kiogora Family"
+                  width={800}
+                  height={500}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+            <p className="mt-4 text-lg font-semibold text-black">Norman and Cecilia</p>
           </div>
         </div>
 

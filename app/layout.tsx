@@ -39,7 +39,7 @@ export default function RootLayout({
         <Preloader />
         <SmoothScroll />
         <Navigation />
-        <main className="min-h-screen pt-12 sm:pt-16 md:pt-20" style={{ backgroundColor: '#F8F4E8' }}>
+        <main className="min-h-screen">
           <TransitionProvider>
             {children}
           </TransitionProvider>
