@@ -23,6 +23,7 @@ export default function Home() {
           subtitle=""
           image="/Hero bg.webp"
           mobileImage="/Hero bg.webp"
+          isFullHeight={true}
         />
         <div className="absolute inset-0">
           <div className="slider-container">
