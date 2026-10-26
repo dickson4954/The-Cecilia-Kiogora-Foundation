@@ -62,7 +62,7 @@ export default function EducationInitiativeArticle() {
               <p className="text-gray-600">
                 The foundation identified 5 primary schools in rural Kiambu County that lacked basic learning materials. We provided textbooks, exercise books, pens, mathematical sets, and school bags to 150 students from low-income families. The foundation also renovated dilapidated classrooms and installed proper lighting to improve the learning environment.
               </p>
-              <div className="mt-3 p-3 rounded" style={{ backgroundColor: '#C85A32' }}>
+              <div className="mt-3 p-3 rounded" style={{ backgroundColor: '#0F8E4B' }}>
                 <p className="text-sm text-white">
                   <strong>Impact:</strong> Supplied 1,500+ textbooks, renovated 8 classrooms, and improved learning conditions for 150 students. School attendance increased by 40% following our intervention.
                 </p>
@@ -77,7 +77,7 @@ export default function EducationInitiativeArticle() {
               <p className="text-gray-600">
                 In partnership with local secondary schools, the foundation established a scholarship program for high-performing students from financially disadvantaged backgrounds. We covered school fees, examination fees, and provided monthly stipends for personal expenses. The program also included mentorship sessions to guide students through their academic journey.
               </p>
-              <div className="mt-3 p-3 rounded" style={{ backgroundColor: '#DA9B38' }}>
+              <div className="mt-3 p-3 rounded" style={{ backgroundColor: '#0F8E4B' }}>
                 <p className="text-sm text-white">
                   <strong>Impact:</strong> Sponsored 45 secondary school students, with 95% progressing to tertiary education. 3 scholarship recipients have since joined universities with full financial support.
                 </p>

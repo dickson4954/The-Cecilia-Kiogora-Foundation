@@ -83,6 +83,9 @@ const advanceSlider = (): void => {
 
   isAnimating = true;
 
+  // Disable pointer events during animation to prevent interruption
+  slider.style.pointerEvents = 'none';
+
   const mobile = window.innerWidth < 768;
   const slideDuration = mobile ? 0.6 : 0.7;
   const stackDuration = mobile ? 0.7 : 0.9;
@@ -103,6 +106,10 @@ const advanceSlider = (): void => {
     autoAlpha: 0,
     duration: slideDuration,
     ease: 'cubic',
+    onStart: () => {
+      // Immediately hide the card as it starts to slide
+      gsap.set(lastCard, { autoAlpha: 0 });
+    },
     onComplete: () => {
       // Hide before restacking so the recycle path is never visible
       gsap.set(lastCard, { autoAlpha: 0 });
@@ -130,6 +137,7 @@ const advanceSlider = (): void => {
 
       window.setTimeout(() => {
         isAnimating = false;
+        slider.style.pointerEvents = 'auto';
       }, stackDuration * 1000 + 50);
     },
   });
