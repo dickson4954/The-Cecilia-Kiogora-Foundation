@@ -117,7 +117,7 @@ export default function FoundationSection() {
             ref={scrollContainerRef}
             className="flex gap-6 md:gap-8 lg:gap-10 overflow-x-auto pb-6 md:pb-8 lg:pb-10 scroll-smooth px-2 hide-scrollbar"
             role="region"
-            aria-label="Wimbledon Foundation: scrollable tiles"
+            aria-label="Cecilia Kiogora Foundation: scrollable tiles"
             tabIndex={0}
           >
             {tiles.map((tile) => (

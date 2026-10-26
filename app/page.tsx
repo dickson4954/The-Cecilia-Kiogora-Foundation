@@ -58,15 +58,15 @@ export default function Home() {
 
                 <div className="card">
                   <Image
-                    src="/element-1777100284-1787773015255.webp"
-                    alt="Community"
+                    src="/Faith.png"
+                    alt="Faith"
                     fill
                     sizes={cardImageSizes}
                     className="object-cover"
                     loading="eager"
                   />
                   <div className="copy">
-                    <h1>NURTURE</h1>
+                    <h1>FAITH</h1>
                   </div>
                 </div>
 

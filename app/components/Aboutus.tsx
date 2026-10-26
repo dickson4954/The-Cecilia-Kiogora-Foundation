@@ -120,11 +120,17 @@ export default function Aboutus() {
 
             <div className="p-4 sm:p-6">
 
-              
+              <h3 className="text-lg sm:text-xl font-bold text-black mb-3 sm:mb-4">Our Mission</h3>
 
               <p className="text-sm sm:text-base text-gray-800">
 
-                Empowering communities through education, healthcare, and sustainable development initiatives.
+                To honor Cecilia&#39;s legacy by:
+                <br /><br />
+                1. Enabling access to education and mentorship for children, especially from needy or marginalized communities.
+                <br /><br />
+                2. Promoting health through awareness, screenings, and treatment support.
+                <br /><br />
+                3. Supporting faith communities to expand their outreach and social impact.
 
               </p>
 
@@ -152,11 +158,11 @@ export default function Aboutus() {
 
             <div className="p-4 sm:p-6">
 
-              
+              <h3 className="text-lg sm:text-xl font-bold text-black mb-3 sm:mb-4">Our Vision</h3>
 
               <p className="text-sm sm:text-base text-gray-800">
 
-                Creating a world where every individual has access to opportunities for growth and prosperity.
+                A society where women, children, and communities are empowered through health, education, and faith, living with dignity, hope, and opportunity.
 
               </p>
 

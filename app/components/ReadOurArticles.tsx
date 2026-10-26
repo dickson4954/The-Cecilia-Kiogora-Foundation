@@ -124,39 +124,74 @@ export default function ReadOurArticles() {
           </div>
 
           {/* Desktop Grid */}
-          <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 max-w-7xl mx-auto">
-            {articles.map((article, index) => (
-              <Link key={index} href={article.link} className="group">
-                <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 ease-out h-full">
-                  <div className="relative h-64 sm:h-72 md:h-80 overflow-hidden">
-                    <Image
-                      src={article.image}
-                      alt={article.title}
-                      fill
-                      className="object-cover group-hover:scale-110 transition-transform duration-500 ease-out"
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
-                    />
-                  </div>
-                  <div className="p-4 sm:p-6">
-                    <p className="text-sm text-gray-600 mb-2 transition-colors duration-300 group-hover:text-gray-800">{article.location}</p>
-                    <h3 className="text-lg sm:text-xl font-bold text-black mb-2 transition-colors duration-300 group-hover:text-gray-700">{article.title}</h3>
-                    <p className="text-sm text-gray-700 mb-4">{article.description}</p>
-                    <div className="inline-flex items-center gap-2 text-black font-semibold group-hover:gap-3 transition-all duration-300">
-                      <span className="group-hover:underline underline-offset-4 decoration-2 transition-all duration-300">Read More</span>
-                      <svg
-                        className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        viewBox="0 0 24 24"
-                      >
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-                      </svg>
-                    </div>
+          <div className="hidden md:grid md:grid-cols-2 gap-6 sm:gap-8 max-w-7xl mx-auto">
+            {/* Main Featured Article - Cancer Care in Kenya */}
+            <Link href={articles[2].link} className="group">
+              <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 ease-out h-full">
+                <div className="relative aspect-[4/3] w-full overflow-hidden">
+                  <Image
+                    src={articles[2].image}
+                    alt={articles[2].title}
+                    fill
+                    className="object-cover group-hover:scale-110 transition-transform duration-500 ease-out"
+                    sizes="(max-width: 500px) 100vw, (max-width700px) 50vw, 50vw"
+                  />
+                </div>
+                <div className="p-4 sm:p-5">
+                  <p className="text-sm text-gray-600 mb-2 transition-colors duration-300 group-hover:text-gray-800">{articles[2].location}</p>
+                  <h3 className="text-lg sm:text-xl font-bold text-black mb-2 transition-colors duration-300 group-hover:text-gray-700">{articles[2].title}</h3>
+                  <p className="text-sm text-gray-700 mb-2">{articles[2].description}</p>
+                  <div className="inline-flex items-center gap-2 text-black font-semibold group-hover:gap-3 transition-all duration-300">
+                    <span className="group-hover:underline underline-offset-4 decoration-2 transition-all duration-300">Read More</span>
+                    <svg
+                      className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      viewBox="0 0 24 24"
+                    >
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                    </svg>
                   </div>
                 </div>
-              </Link>
-            ))}
+              </div>
+            </Link>
+
+            {/* Stacked Articles on the Right */}
+            <div className="flex flex-col gap-4 sm:gap-5">
+              {articles.slice(0, 2).map((article, index) => (
+                <Link key={index} href={article.link} className="group">
+                  <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 ease-out h-full">
+                    <div className="relative h-40 sm:h-44 overflow-hidden">
+                      <Image
+                        src={article.image}
+                        alt={article.title}
+                        fill
+                        className="object-cover group-hover:scale-110 transition-transform duration-500 ease-out"
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 50vw"
+                      />
+                    </div>
+                    <div className="p-3 sm:p-4">
+                      <p className="text-xs sm:text-sm text-gray-600 mb-1 transition-colors duration-300 group-hover:text-gray-800">{article.location}</p>
+                      <h3 className="text-sm sm:text-base font-bold text-black mb-1 transition-colors duration-300 group-hover:text-gray-700">{article.title}</h3>
+                      <p className="text-xs sm:text-sm text-gray-700 mb-3">{article.description}</p>
+                      <div className="inline-flex items-center gap-2 text-black font-semibold group-hover:gap-3 transition-all duration-300">
+                        <span className="group-hover:underline underline-offset-4 decoration-2 transition-all duration-300 text-xs sm:text-sm">Read More</span>
+                        <svg
+                          className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          viewBox="0 0 24 24"
+                        >
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </div>
           </div>
 
           {/* Mobile Navigation Buttons */}

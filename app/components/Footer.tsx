@@ -64,7 +64,7 @@ export default function Footer(){
                             </div>
                         </section>
                     </div>
-                    <div className="mt-6 sm:mt-8 pt-4 sm:pt-6 border-t border-black flex flex-col sm:flex-row justify-between items-center text-xs sm:text-sm text-black">
+                    <div className="mt-6 sm:mt-8 pt-4 sm:pt-6 border-t font-bold border-black flex flex-col sm:flex-row justify-between items-center text-xs sm:text-sm text-black">
                         <div>© 2026 Cecilia Kiogora Foundation. All rights reserved.</div>
                         <div className="flex items-center justify-center">
                              <Image 
@@ -77,9 +77,9 @@ export default function Footer(){
                                                />
                         </div>
                         <div className="mt-2 sm:mt-0">
-                            <a href="https://devsamsonkinyua.com" className="text-black hover:text-gray-800 transition-colors">Developed by Devsamsonkinyua.com</a>
+                            <a href="https://devsamsonkinyua.com" className="text-black font-bold hover:text-gray-800 transition-colors">Developed by Devsamsonkinyua.com</a>
                             <span className="mx-2">|</span>
-                            <a href="https://github.com/Danielgitau34" className="text-black hover:text-gray-800 transition-colors">GitHub</a>
+                            <a href="https://github.com/Danielgitau34" className="text-black font-bold hover:text-gray-800 transition-colors">GitHub</a>
                         </div>
                     </div>
                     </div>

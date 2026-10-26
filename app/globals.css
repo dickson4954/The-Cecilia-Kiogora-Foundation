@@ -77,7 +77,7 @@ html.home-lock main {
   top: 46%;
   left: 50%;
   width: min(520px, 78vw);
-  height: min(360px, 44dvh);
+  height: min(500px, 60dvh);
   border-radius: 12px;
   overflow: hidden;
   background-color: #111;
@@ -452,7 +452,7 @@ html.home-lock main {
   }
 
   .slider-container .card {
-    width: min(520px, 50vw);
-    height: min(400px, 48dvh);
+    width: min(520px, 48vw);
+    height: min(450px, 52dvh);
   }
 }

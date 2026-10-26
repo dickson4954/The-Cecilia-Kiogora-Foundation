@@ -68,7 +68,7 @@ export default function CookieConsent() {
 
   return (
     <>
-      <div className="fixed bottom-0 left-0 right-0 bg-white text-black p-4 sm:p-6 z-50 shadow-lg border-t border-black">
+      <div className="fixed bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 bg-white text-black p-4 sm:p-6 z-50 shadow-lg border border-black rounded-xl">
         <div className="container mx-auto px-4 sm:px-6 md:px-8">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="flex-1">

@@ -174,7 +174,7 @@ export default function Biography() {
               <div className="relative w-full aspect-square max-w-xs h-[300px]">
                 <div className="relative bg-gradient-to-br from-gray-100 to-gray-200 rounded-tl-[2rem] rounded-br-[2rem] rounded-tr-[1rem] rounded-bl-[1rem] overflow-hidden shadow-xl h-full">
                   <Image
-                    src="/image-3.webp"
+                    src="/Gloria Kiogora.jpg"
                     alt="Gloria Kiogora"
                     width={300}
                     height={300}
