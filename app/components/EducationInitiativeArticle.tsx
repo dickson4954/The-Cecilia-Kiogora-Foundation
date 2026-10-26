@@ -54,7 +54,7 @@ export default function EducationInitiativeArticle() {
           <h2 className="text-2xl md:text-3xl font-bold text-black mb-6">Where the Foundation Helped</h2>
           
           <div className="space-y-6">
-            <div className="border-l-4 pl-4" style={{ borderColor: '#C85A32' }}>
+            <div className="pl-4">
               <h3 className="text-xl font-bold text-black mb-2">Kiambu County rural schools</h3>
               <p className="text-gray-700 mb-2">
                 <strong>Location:</strong> Limuru, Githunguri, and Ruiru rural schools
@@ -69,7 +69,7 @@ export default function EducationInitiativeArticle() {
               </div>
             </div>
 
-            <div className="border-l-4 pl-4" style={{ borderColor: '#DA9B38' }}>
+            <div className="pl-4">
               <h3 className="text-xl font-bold text-black mb-2">Machakos County secondary education</h3>
               <p className="text-gray-700 mb-2">
                 <strong>Location:</strong> Machakos Town and surrounding rural areas
@@ -84,7 +84,7 @@ export default function EducationInitiativeArticle() {
               </div>
             </div>
 
-            <div className="border-l-4 pl-4" style={{ borderColor: '#A3B899' }}>
+            <div className="pl-4">
               <h3 className="text-xl font-bold text-black mb-2">Vocational training for youth</h3>
               <p className="text-gray-700 mb-2">
                 <strong>Location:</strong> Technical training institutes in Nairobi and Kiambu
@@ -92,14 +92,14 @@ export default function EducationInitiativeArticle() {
               <p className="text-gray-600">
                 For youth who may not pursue traditional academic paths, the foundation partnered with technical training institutes to sponsor vocational courses. We supported youth in areas such as carpentry, tailoring, electrical installation, and hospitality. The program included practical skills training and business development support for graduates.
               </p>
-              <div className="mt-3 p-3 rounded" style={{ backgroundColor: '#A3B899' }}>
+              <div className="mt-3 p-3 rounded" style={{ backgroundColor: '#0F8E4B' }}>
                 <p className="text-sm text-white">
                   <strong>Impact:</strong> Trained 85 youth in various vocational skills, with 70% now self-employed or working in their chosen trades. 12 graduates have started their own small businesses.
                 </p>
               </div>
             </div>
 
-            <div className="border-l-4 pl-4" style={{ borderColor: '#C85A32' }}>
+            <div className="pl-4">
               <h3 className="text-xl font-bold text-black mb-2">Direct Student Support Program</h3>
               <p className="text-gray-700 mb-2">
                 <strong>Location:</strong> Various schools across Kenya
@@ -107,7 +107,7 @@ export default function EducationInitiativeArticle() {
               <p className="text-gray-600">
                 We have directly supported 5+ students by paying their school fees and securing admission to schools for them. These students, who were unable to continue their education due to financial constraints, are now attending school regularly. The foundation covers their tuition, examination fees, and provides essential learning materials to ensure they can focus on their studies without financial burden.
               </p>
-              <div className="mt-3 p-3 rounded" style={{ backgroundColor: '#C85A32' }}>
+              <div className="mt-3 p-3 rounded" style={{ backgroundColor: '#0F8E4B' }}>
                 <p className="text-sm text-white">
                   <strong>Impact:</strong> Successfully enrolled 5+ students in school, with full fee payment and ongoing support. These students are now progressing well in their studies and have a clear path to completing their education.
                 </p>

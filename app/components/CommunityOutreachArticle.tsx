@@ -34,7 +34,7 @@ export default function CommunityOutreachArticle() {
     };
   }, []);
   return (
-    <div className="min-h-screen w-full" style={{ backgroundColor: '#EEE6D2' }}>
+    <div className="min-h-screen w-full" style={{ backgroundColor: '#EEE6D2', fontFamily: 'var(--font-power-grotesque)' }}>
       <div className="container mx-auto px-4 sm:px-6 md:px-8 py-12 md:py-16">
         
         {/* Header */}
@@ -56,16 +56,16 @@ export default function CommunityOutreachArticle() {
           </p>
 
           <div className="grid md:grid-cols-2 gap-6 mb-6">
-            <div className="p-6 rounded-lg" style={{ backgroundColor: '#C85A32' }}>
-              <h3 className="text-xl font-bold text-white mb-2">Communities Reached</h3>
-              <p className="text-4xl font-bold text-white mb-2">{communitiesCount}+</p>
-              <p className="text-white">Different communities across Nairobi and Kiambu counties</p>
+            <div className="p-6 rounded-lg" style={{ backgroundColor: '#A3B899' }}>
+              <h3 className="text-xl font-bold text-black mb-2">Communities Reached</h3>
+              <p className="text-4xl font-bold text-black mb-2">{communitiesCount}+</p>
+              <p className="text-black italic">Different communities across Nairobi and Kiambu counties</p>
             </div>
 
-            <div className="p-6 rounded-lg" style={{ backgroundColor: '#DA9B38' }}>
-              <h3 className="text-xl font-bold text-white mb-2">Families Supported</h3>
-              <p className="text-4xl font-bold text-white mb-2">{familiesCount}+</p>
-              <p className="text-white">Families directly supported by our outreach programs</p>
+            <div className="p-6 rounded-lg" style={{ backgroundColor: '#A3B899' }}>
+              <h3 className="text-xl font-bold text-black mb-2">Families Supported</h3>
+              <p className="text-4xl font-bold text-black mb-2">{familiesCount}+</p>
+              <p className="text-black italic">Families directly supported by our outreach programs</p>
             </div>
           </div>
         </div>
@@ -75,7 +75,7 @@ export default function CommunityOutreachArticle() {
           <h2 className="text-2xl md:text-3xl font-bold text-black mb-6">Where the Foundation Helped</h2>
           
           <div className="space-y-6">
-            <div className="border-l-4 pl-4" style={{ borderColor: '#C85A32' }}>
+            <div className="pl-4">
               <h3 className="text-xl font-bold text-black mb-2">Nairobi informal settlements</h3>
               <p className="text-gray-700 mb-2">
                 <strong>Location:</strong> Kibera, Mathare, and Korogocho slums
@@ -83,14 +83,14 @@ export default function CommunityOutreachArticle() {
               <p className="text-gray-600">
                 The foundation provided food packages, hygiene supplies, and educational materials to over 200 families living in informal settlements. We partnered with local community leaders to identify the most vulnerable households, including elderly residents, single mothers, and families with disabled members.
               </p>
-              <div className="mt-3 p-3 rounded" style={{ backgroundColor: '#C85A32' }}>
+              <div className="mt-3 p-3 rounded" style={{ backgroundColor: '#0F8E4B' }}>
                 <p className="text-sm text-white">
                   <strong>Impact:</strong> Distributed 500+ food packages, 300 hygiene kits, and established 3 community support centers that continue to serve residents.
                 </p>
               </div>
             </div>
 
-            <div className="border-l-4 pl-4" style={{ borderColor: '#DA9B38' }}>
+            <div className="pl-4">
               <h3 className="text-xl font-bold text-black mb-2">Rural Kiambu County communities</h3>
               <p className="text-gray-700 mb-2">
                 <strong>Location:</strong> Limuru, Githunguri, and Ruiru areas
@@ -98,14 +98,14 @@ export default function CommunityOutreachArticle() {
               <p className="text-gray-600">
                 In rural communities, the foundation focused on agricultural support and sustainable farming initiatives. We provided seeds, farming tools, and training to smallholder farmers, helping them improve crop yields and establish sustainable food sources for their families.
               </p>
-              <div className="mt-3 p-3 rounded" style={{ backgroundColor: '#DA9B38' }}>
+              <div className="mt-3 p-3 rounded" style={{ backgroundColor: '#0F8E4B' }}>
                 <p className="text-sm text-white">
                   <strong>Impact:</strong> Supported 50 farming families with agricultural inputs, trained 100+ farmers in sustainable practices, and helped establish 2 community gardens.
                 </p>
               </div>
             </div>
 
-            <div className="border-l-4 pl-4" style={{ borderColor: '#2C3E4C' }}>
+            <div className="pl-4">
               <h3 className="text-xl font-bold text-black mb-2">Youth empowerment programs</h3>
               <p className="text-gray-700 mb-2">
                 <strong>Location:</strong> Various community centers in Nairobi
@@ -113,14 +113,14 @@ export default function CommunityOutreachArticle() {
               <p className="text-gray-600">
                 The foundation organized youth mentorship programs, vocational training workshops, and entrepreneurship sessions. We connected young people with mentors from various professions and provided starter kits for those interested in small businesses.
               </p>
-              <div className="mt-3 p-3 rounded" style={{ backgroundColor: '#2C3E4C' }}>
+              <div className="mt-3 p-3 rounded" style={{ backgroundColor: '#0F8E4B' }}>
                 <p className="text-sm text-white">
                   <strong>Impact:</strong> Trained 75+ youth in vocational skills, mentored 100+ young people, and supported 15 youth-led small businesses with startup capital.
                 </p>
               </div>
             </div>
 
-            <div className="border-l-4 pl-4" style={{ borderColor: '#A3B899' }}>
+            <div className="pl-4">
               <h3 className="text-xl font-bold text-black mb-2">Elderly care initiatives</h3>
               <p className="text-gray-700 mb-2">
                 <strong>Location:</strong> Senior centers and homes across Nairobi
@@ -128,7 +128,7 @@ export default function CommunityOutreachArticle() {
               <p className="text-gray-600">
                 Recognizing the vulnerability of elderly community members, the foundation established regular visitation programs, provided nutritional supplements, and arranged medical checkups for isolated seniors. We also organized social activities to reduce loneliness among elderly residents.
               </p>
-              <div className="mt-3 p-3 rounded" style={{ backgroundColor: '#A3B899' }}>
+              <div className="mt-3 p-3 rounded" style={{ backgroundColor: '#0F8E4B' }}>
                 <p className="text-sm text-white">
                   <strong>Impact:</strong> Supported 80+ elderly individuals with regular care packages, facilitated 200+ medical checkups, and created a volunteer network of 50+ youth caregivers.
                 </p>
