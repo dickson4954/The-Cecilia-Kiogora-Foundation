@@ -11,6 +11,13 @@ export default function ReadOurArticles() {
 
   const articles = [
     {
+      title: 'Cancer Care in Kenya',
+      description: 'Kenya records 35,867 new cancer cases annually. We support cancer patients through awareness walks, survivors day celebrations, and partnerships with leading cancer facilities.',
+      location: 'Nairobi, Kenya',
+      image: '/Cancer call.webp',
+      link: '/cancer-care'
+    },
+    {
       title: 'Community Outreach Program',
       description: 'Engaging with local communities to provide essential support and resources for sustainable development.',
       location: 'Nairobi, Kenya',
@@ -23,13 +30,6 @@ export default function ReadOurArticles() {
       location: 'Kiambu County, Kenya',
       image: '/image.webp',
       link: '/education-initiative'
-    },
-    {
-      title: 'Cancer Care in Kenya',
-      description: 'Kenya records 35,867 new cancer cases annually. We support cancer patients through awareness walks, survivors day celebrations, and partnerships with leading cancer facilities.',
-      location: 'Nairobi, Kenya',
-      image: '/Cancer call.webp',
-      link: '/cancer-care'
     }
   ];
 
@@ -126,21 +126,21 @@ export default function ReadOurArticles() {
           {/* Desktop Grid */}
           <div className="hidden md:grid md:grid-cols-2 gap-6 sm:gap-8 max-w-7xl mx-auto">
             {/* Main Featured Article - Cancer Care in Kenya */}
-            <Link href={articles[2].link} className="group">
+            <Link href={articles[0].link} className="group">
               <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 ease-out h-full">
                 <div className="relative aspect-[4/3] w-full overflow-hidden">
                   <Image
-                    src={articles[2].image}
-                    alt={articles[2].title}
+                    src={articles[0].image}
+                    alt={articles[0].title}
                     fill
                     className="object-cover group-hover:scale-110 transition-transform duration-500 ease-out"
                     sizes="(max-width: 500px) 100vw, (max-width700px) 50vw, 50vw"
                   />
                 </div>
                 <div className="p-4 sm:p-5">
-                  <p className="text-sm text-gray-600 mb-2 transition-colors duration-300 group-hover:text-gray-800">{articles[2].location}</p>
-                  <h3 className="text-lg sm:text-xl font-bold text-black mb-2 transition-colors duration-300 group-hover:text-gray-700">{articles[2].title}</h3>
-                  <p className="text-sm text-gray-700 mb-2">{articles[2].description}</p>
+                  <p className="text-sm text-gray-600 mb-2 transition-colors duration-300 group-hover:text-gray-800">{articles[0].location}</p>
+                  <h3 className="text-lg sm:text-xl font-bold text-black mb-2 transition-colors duration-300 group-hover:text-gray-700">{articles[0].title}</h3>
+                  <p className="text-sm text-gray-700 mb-2">{articles[0].description}</p>
                   <div className="inline-flex items-center gap-2 text-black font-semibold group-hover:gap-3 transition-all duration-300">
                     <span className="group-hover:underline underline-offset-4 decoration-2 transition-all duration-300">Read More</span>
                     <svg
@@ -159,7 +159,7 @@ export default function ReadOurArticles() {
 
             {/* Stacked Articles on the Right */}
             <div className="flex flex-col gap-4 sm:gap-5">
-              {articles.slice(0, 2).map((article, index) => (
+              {articles.slice(1, 3).map((article, index) => (
                 <Link key={index} href={article.link} className="group">
                   <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 ease-out h-full">
                     <div className="relative h-40 sm:h-44 overflow-hidden">
@@ -239,7 +239,7 @@ export default function ReadOurArticles() {
             href="/media"
             className="inline-flex items-center gap-2 bg-black text-white px-6 sm:px-8 py-3 sm:py-4 rounded-full text-sm sm:text-base font-medium hover:bg-gray-800 transition-colors"
           >
-            View All Articles
+            View All Media
             <svg
               className="w-5 h-5 flex-shrink-0"
               fill="none"
