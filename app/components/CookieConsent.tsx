@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 
 interface CookiePreferences {
   essential: boolean;
@@ -10,8 +10,13 @@ interface CookiePreferences {
 }
 
 export default function CookieConsent() {
-  const [mounted, setMounted] = useState(false);
-  const [showConsent, setShowConsent] = useState(false);
+  const [showConsent, setShowConsent] = useState(() => {
+    if (typeof window !== 'undefined') {
+      const consent = localStorage.getItem('cookieConsent');
+      return !consent;
+    }
+    return true;
+  });
   const [showCustomize, setShowCustomize] = useState(false);
   const [preferences, setPreferences] = useState<CookiePreferences>({
     essential: true,
@@ -19,12 +24,6 @@ export default function CookieConsent() {
     marketing: false,
     functional: false,
   });
-
-  useEffect(() => {
-    setMounted(true);
-    const consent = localStorage.getItem('cookieConsent');
-    setShowConsent(!consent);
-  }, []);
 
   const handleAccept = () => {
     localStorage.setItem('cookieConsent', 'accepted');
@@ -67,7 +66,7 @@ export default function CookieConsent() {
     }));
   };
 
-  if (!mounted || !showConsent) return null;
+  if (!showConsent) return null;
 
   return (
     <div className="fixed bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 bg-white text-black z-50 shadow-lg border border-black rounded-xl overflow-hidden transition-all duration-300">

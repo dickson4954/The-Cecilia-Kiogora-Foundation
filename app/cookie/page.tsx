@@ -1,3 +1,16 @@
+import { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Cookie Policy | The Cecilia Kiogora Foundation',
+  description: 'Learn about The Cecilia Kiogora Foundation\'s use of cookies and similar technologies on our website, and how to manage your cookie preferences.',
+  keywords: ['cookie policy', 'cookies', 'browser cookies', 'privacy', 'data tracking'],
+  openGraph: {
+    title: 'Cookie Policy | The Cecilia Kiogora Foundation',
+    description: 'Learn about our use of cookies and how to manage your preferences.',
+    type: 'website',
+  },
+};
+
 export default function CookiePage() {
   return (
     <main className="min-h-screen py-20" style={{ backgroundColor: '#F8F4E8' }}>

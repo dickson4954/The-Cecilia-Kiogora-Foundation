@@ -1,3 +1,16 @@
+import { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Privacy Policy | The Cecilia Kiogora Foundation',
+  description: 'Learn about The Cecilia Kiogora Foundation\'s privacy policy and how we protect your personal data in compliance with the Kenya Data Protection Act and GDPR.',
+  keywords: ['privacy policy', 'data protection', 'GDPR', 'Kenya Data Protection Act', 'personal data'],
+  openGraph: {
+    title: 'Privacy Policy | The Cecilia Kiogora Foundation',
+    description: 'Learn about our privacy policy and how we protect your personal data.',
+    type: 'website',
+  },
+};
+
 export default function PrivacyPage() {
   return (
     <main className="min-h-screen py-20" style={{ backgroundColor: '#F8F4E8' }}>

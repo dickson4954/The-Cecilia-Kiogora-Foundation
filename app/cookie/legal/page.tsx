@@ -1,3 +1,16 @@
+import { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Cookie Legal Notice | The Cecilia Kiogora Foundation',
+  description: 'Legal notice regarding The Cecilia Kiogora Foundation\'s use of cookies and similar technologies on our website.',
+  keywords: ['cookie legal notice', 'cookie compliance', 'legal information', 'data privacy'],
+  openGraph: {
+    title: 'Cookie Legal Notice | The Cecilia Kiogora Foundation',
+    description: 'Legal notice regarding our use of cookies.',
+    type: 'website',
+  },
+};
+
 export default function LegalPage() {
   return (
     <main className="min-h-screen py-20" style={{ backgroundColor: '#F8F4E8' }}>

@@ -1,3 +1,16 @@
+import { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Terms of Service | The Cecilia Kiogora Foundation',
+  description: 'Read the Terms of Service for The Cecilia Kiogora Foundation website, including donation policies, volunteer guidelines, and user conduct rules.',
+  keywords: ['terms of service', 'terms and conditions', 'donation policy', 'volunteer agreement', 'legal terms'],
+  openGraph: {
+    title: 'Terms of Service | The Cecilia Kiogora Foundation',
+    description: 'Read our Terms of Service including donation policies and volunteer guidelines.',
+    type: 'website',
+  },
+};
+
 export default function TermsPage() {
   return (
     <main className="min-h-screen py-20" style={{ backgroundColor: ' #F8F4E8' }}>
