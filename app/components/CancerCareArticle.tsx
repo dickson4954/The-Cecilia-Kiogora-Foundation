@@ -6,7 +6,7 @@ import Image from 'next/image';
 export default function CancerCareArticle() {
   return (
     <div className="min-h-screen w-full" style={{ backgroundColor: '#F8F4E8' }}>
-      <div className="container mx-auto px-4 sm:px-6 md:px-8 py-12 md:py-16" style={{ fontFamily: 'var(--font-neutral-sans)' }}>
+      <div className="container mx-auto px-4 sm:px-6 md:px-8 pt-16 md:pt-20 pb-12 md:pb-16" style={{ fontFamily: 'var(--font-neutral-sans)' }}>
         <style>{`
           p {
             font-family: var(--font-neutral-sans) !important;
@@ -15,7 +15,7 @@ export default function CancerCareArticle() {
         
         {/* Header */}
         <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-black mb-4">
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-black mb-6">
             Cancer Care in Kenya
           </h1>
           <p className="text-lg md:text-xl text-gray-700 max-w-3xl mx-auto">
@@ -45,7 +45,7 @@ export default function CancerCareArticle() {
           <h2 className="text-2xl md:text-3xl font-bold text-black mb-6">Cancer Treatment Facilities in Kenya</h2>
           
           <div className="space-y-6">
-            <div className="border-l-4 pl-4" style={{ borderColor: '#C85A32' }}>
+            <div className="pl-4">
               <h3 className="text-xl font-bold text-black mb-2">Kenyatta University Teaching, Referral & Research Hospital (KUTRRH)</h3>
               <p className="text-gray-700 mb-2">Location: Along Northern Bypass, Kahawa West, Nairobi</p>
               <p className="text-gray-600">
@@ -53,7 +53,7 @@ export default function CancerCareArticle() {
               </p>
             </div>
 
-            <div className="border-l-4 pl-4" style={{ borderColor: '#DA9B38' }}>
+            <div className="pl-4">
               <h3 className="text-xl font-bold text-black mb-2">Aga Khan University Hospital, Nairobi</h3>
               <p className="text-gray-700 mb-2">Location: Nairobi, Kenya</p>
               <p className="text-gray-600">
@@ -61,7 +61,7 @@ export default function CancerCareArticle() {
               </p>
             </div>
 
-            <div className="border-l-4 pl-4" style={{ borderColor: '#2C3E4C' }}>
+            <div className="pl-4">
               <h3 className="text-xl font-bold text-black mb-2">HCG CCK Cancer Centre</h3>
               <p className="text-gray-700 mb-2">Location: Shivachi Road, Parklands, Nairobi</p>
               <p className="text-gray-600">
@@ -69,7 +69,7 @@ export default function CancerCareArticle() {
               </p>
             </div>
 
-            <div className="border-l-4 pl-4" style={{ borderColor: '#6C8293' }}>
+            <div className="pl-4">
               <h3 className="text-xl font-bold text-black mb-2">Jaramogi Oginga Odinga Teaching & Referral Hospital (JOOTRH)</h3>
               <p className="text-gray-700 mb-2">Location: Along Kisumu – Kakamega Road, Kisumu</p>
               <p className="text-gray-600">

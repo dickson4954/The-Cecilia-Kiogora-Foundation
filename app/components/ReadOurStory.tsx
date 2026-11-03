@@ -18,8 +18,8 @@ export default function ReadOurStory() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
           {/* About Us Card */}
-          <Link href="/aboutus" className="group">
-            <div className="bg-white rounded-tl-[3rem] rounded-br-[3rem] rounded-tr-[1rem] rounded-bl-[1rem] shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
+          <Link href="/aboutus" className="group h-full">
+            <div className="bg-white rounded-tl-[3rem] rounded-br-[3rem] rounded-tr-[1rem] rounded-bl-[1rem] shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 h-full flex flex-col">
               <div className="relative h-48 sm:h-56 overflow-hidden">
                 <Image
                   src="/Cecilia (Banner Landscape for about us).webp"
@@ -30,8 +30,11 @@ export default function ReadOurStory() {
               </div>
               <div className="p-6 sm:p-8">
                 <h3 className="text-xl sm:text-2xl font-bold text-black mb-3">About Us</h3>
+                <p className="text-sm sm:text-base text-gray-800 mb-2 font-semibold">
+                  Our Pillars
+                </p>
                 <p className="text-sm sm:text-base text-gray-800 mb-4">
-                  Learn about our mission, vision, and the values that guide our work in empowering communities.
+                  Education, Faith, Helping Less Fortunate, and Care for the Sick
                 </p>
                 <div className="inline-flex items-center gap-2 text-black font-semibold group-hover:gap-3 transition-all">
                   <span>Learn More</span>
@@ -50,8 +53,8 @@ export default function ReadOurStory() {
           </Link>
 
           {/* Biography Card */}
-          <Link href="/biography" className="group">
-            <div className="bg-white rounded-tl-[3rem] rounded-br-[3rem] rounded-tr-[1rem] rounded-bl-[1rem] shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
+          <Link href="/biography" className="group h-full">
+            <div className="bg-white rounded-tl-[3rem] rounded-br-[3rem] rounded-tr-[1rem] rounded-bl-[1rem] shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 h-full flex flex-col">
               <div className="relative h-48 sm:h-56 overflow-hidden">
                 <Image
                   src="/Cecilia (Banner Landscape).webp"
@@ -63,6 +66,9 @@ export default function ReadOurStory() {
               </div>
               <div className="p-6 sm:p-8">
                 <h3 className="text-xl sm:text-2xl font-bold text-black mb-3">Our Founder&apos;s Story</h3>
+                <p className="text-sm sm:text-base text-gray-800 mb-2 font-semibold">
+                  Our Founder
+                </p>
                 <p className="text-sm sm:text-base text-gray-800 mb-4">
                   Explore the inspiring journey of Cecilia Kiogora and the vision behind our foundation.
                 </p>

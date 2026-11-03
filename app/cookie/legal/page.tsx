@@ -7,7 +7,7 @@ export default function LegalPage() {
 
           <div className="bg-white rounded-lg p-8 md:p-12 space-y-8">
             <section>
-              <h2 className="text-2xl font-bold text-black mb-4">Last Updated: August 2026</h2>
+              
               <p className="text-black leading-relaxed">
                 The Cecilia Kiogora Foundation (&quot;we&quot;, &quot;our&quot;, or &quot;us&quot;) uses cookies and similar technologies on our website to enhance your browsing experience, analyze site traffic, and improve our services. This Cookie Policy explains how we use cookies and your choices regarding their use.
               </p>

@@ -1,29 +1,12 @@
-'use client';
-
-import { useState } from 'react';
-
 export default function CookiePage() {
-  const [copiedItem, setCopiedItem] = useState<string | null>(null);
-
-  const handleCopy = async (text: string, item: string) => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopiedItem(item);
-      setTimeout(() => setCopiedItem(null), 2000);
-    } catch (err) {
-      console.error('Failed to copy:', err);
-    }
-  };
-
   return (
-    <main className="min-h-screen" style={{ backgroundColor: '#F8F4E8' }}>
+    <main className="min-h-screen py-20" style={{ backgroundColor: '#F8F4E8' }}>
       <div className="container mx-auto px-4 sm:px-6 md:px-8">
         <div className="max-w-4xl mx-auto">
           <h1 className="text-4xl md:text-5xl font-bold text-black mb-8">Cookie Policy</h1>
 
           <div className="bg-white rounded-lg p-8 md:p-12 space-y-8">
             <section>
-              <h2 className="text-2xl font-bold text-black mb-4">Last Updated: August 2026</h2>
               <p className="text-black leading-relaxed">
                 The Cecilia Kiogora Foundation (&quot;we&quot;, &quot;our&quot;, or &quot;us&quot;) uses cookies and similar technologies on our website to enhance your browsing experience, analyze site traffic, and improve our services. This Cookie Policy explains how we use cookies and your choices regarding their use.
               </p>
@@ -123,7 +106,7 @@ export default function CookiePage() {
             <section>
               <h2 className="text-2xl font-bold text-black mb-4">Updates to This Cookie Policy</h2>
               <p className="text-black leading-relaxed">
-                We may update this Cookie Policy from time to time to reflect changes in our cookie practices or for other operational, legal, or regulatory reasons. We will notify you of any material changes by posting the new policy on our website and updating the &quot;Last Updated&quot; date.
+                We may update this Cookie Policy from time to time to reflect changes in our cookie practices or for other operational, legal, or regulatory reasons. We will notify you of any material changes by posting the new policy on our website.
               </p>
             </section>
 
@@ -132,55 +115,10 @@ export default function CookiePage() {
               <p className="text-black leading-relaxed">
                 If you have any questions about this Cookie Policy or our use of cookies, please contact us:
               </p>
-              <div className="mt-4 space-y-3">
-                <div className="flex items-center gap-2">
-                  <span className="text-black"><strong>Email:</strong> info@ceciliakiogorafoundation.org</span>
-                  <button
-                    onClick={() => handleCopy('info@ceciliakiogorafoundation.org', 'email')}
-                    className="text-black hover:text-gray-700 transition-colors"
-                    title="Copy email"
-                  >
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                    </svg>
-                  </button>
-                  {copiedItem === 'email' && (
-                    <span className="text-black text-sm font-medium animate-pulse">Copied!</span>
-                  )}
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="text-black"><strong>Phone:</strong> (+254) 0119009000</span>
-                  <button
-                    onClick={() => handleCopy('+254 0119009000', 'phone')}
-                    className="text-black hover:text-gray-700 transition-colors"
-                    title="Copy phone"
-                  >
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                    </svg>
-                  </button>
-                  {copiedItem === 'phone' && (
-                    <span className="text-black text-sm font-medium animate-pulse">Copied!</span>
-                  )}
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="text-black"><strong>Address:</strong> Spurmall, off Thika Superhighway, First Floor F29, Nairobi, Kenya</span>
-                  <button
-                    onClick={() => handleCopy('Spurmall, off Thika Superhighway, First Floor F29, Nairobi, Kenya', 'address')}
-                    className="text-black hover:text-gray-700 transition-colors"
-                    title="Copy address"
-                  >
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                    </svg>
-                  </button>
-                  {copiedItem === 'address' && (
-                    <span className="text-black text-sm font-medium animate-pulse">Copied!</span>
-                  )}
-                </div>
+              <div className="mt-4 space-y-2 text-black">
+                <p><strong>Email:</strong> info@ceciliakiogorafoundation.org</p>
+                <p><strong>Phone:</strong> (+254) 0119009000</p>
+                <p><strong>Address:</strong> Spurmall, off Thika Superhighway, First Floor F29, Nairobi, Kenya</p>
               </div>
             </section>
           </div>

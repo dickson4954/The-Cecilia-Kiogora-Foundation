@@ -40,7 +40,7 @@ export default function Navbar({ isOpen, setIsOpen }: NavbarProps){
             {isOpen ? (
                 <button
                     onClick={() => setIsOpen(false)}
-                    className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full text-black flex items-center justify-center pointer-events-all hover:bg-gray-200 transition-colors"
+                    className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full bg-black text-white flex items-center justify-center pointer-events-all"
                 >
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
                         <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -50,7 +50,7 @@ export default function Navbar({ isOpen, setIsOpen }: NavbarProps){
             ) : (
                 <button
                     onClick={() => setIsOpen(true)}
-                    className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full text-black flex items-center justify-center pointer-events-all hover:bg-gray-200 transition-colors"
+                    className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full bg-black text-white flex items-center justify-center pointer-events-all"
                 >
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
                         <line x1="3" y1="12" x2="21" y2="12"></line>

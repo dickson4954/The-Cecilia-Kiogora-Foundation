@@ -7,7 +7,6 @@ export default function TermsPage() {
 
           <div className="bg-white rounded-lg p-8 md:p-12 space-y-8">
             <section>
-              <h2 className="text-2xl font-bold text-black mb-4">Last Updated: August 2026</h2>
               <p className="text-black leading-relaxed">
                 Welcome to the Cecilia Kiogora Foundation website. By accessing or using our website and services, you agree to be bound by these Terms of Service (&quot;Terms&quot;). Please read these Terms carefully before using our platform.
               </p>
@@ -131,7 +130,7 @@ export default function TermsPage() {
             <section>
               <h2 className="text-2xl font-bold text-black mb-4">Modifications to Terms</h2>
               <p className="text-black leading-relaxed">
-                The Cecilia Kiogora Foundation reserves the right to modify these Terms at any time. We will notify users of material changes by posting the updated Terms on our website with a revised &quot;Last Updated&quot; date. Your continued use of our services after such changes constitutes acceptance of the modified Terms.
+                The Cecilia Kiogora Foundation reserves the right to modify these Terms at any time. We will notify users of material changes by posting the updated Terms on our website. Your continued use of our services after such changes constitutes acceptance of the modified Terms.
               </p>
             </section>
 

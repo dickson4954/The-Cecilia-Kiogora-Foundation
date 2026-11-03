@@ -7,7 +7,6 @@ export default function PrivacyPage() {
           
           <div className="bg-white rounded-lg p-8 md:p-12 space-y-8">
             <section>
-              <h2 className="text-2xl font-bold text-black mb-4">Last Updated: August 2026</h2>
               <p className="text-black leading-relaxed">
                 The Cecilia Kiogora Foundation (&quot;we&quot;, &quot;our&quot;, or &quot;us&quot;) is committed to protecting the privacy and personal data of our donors, beneficiaries, partners, and website visitors. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you interact with our foundation.
               </p>
@@ -118,7 +117,7 @@ export default function PrivacyPage() {
             <section>
               <h2 className="text-2xl font-bold text-gray-900 mb-4">Changes to This Privacy Policy</h2>
               <p className="text-black leading-relaxed">
-                We may update this Privacy Policy from time to time. We will notify you of any material changes by posting the new policy on our website and updating the &quot;Last Updated&quot; date.
+                We may update this Privacy Policy from time to time. We will notify you of any material changes by posting the new policy on our website.
               </p>
             </section>
 

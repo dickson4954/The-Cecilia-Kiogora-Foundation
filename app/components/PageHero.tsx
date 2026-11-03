@@ -17,7 +17,7 @@ export default function PageHero({ title, subtitle, image, mobileImage, isFullHe
       className={`relative w-full overflow-hidden ${
         isFullHeight
           ? 'h-[calc(100dvh-3.5rem)]'
-          : '-mt-12 sm:-mt-16 md:-mt-20 h-[calc(50dvh+3rem)] sm:h-[calc(50dvh+4rem)] md:h-[calc(50dvh+5rem)]'
+          : 'h-[50dvh] sm:h-[50dvh] md:h-[50dvh]'
       } min-h-[320px]`}
       style={{ marginLeft: 'calc(-50vw + 50%)', marginRight: 'calc(-50vw + 50%)', width: '100vw' }}
     >
@@ -41,7 +41,7 @@ export default function PageHero({ title, subtitle, image, mobileImage, isFullHe
       )}
       {hasContent && (
         <div className={`absolute inset-0 bg-black/45 flex items-center justify-center ${
-          isFullHeight ? '' : 'pt-12 sm:pt-16 md:pt-20'
+          isFullHeight ? '' : ''
         }`}>
           <div className="text-center px-4 max-w-3xl">
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-3 sm:mb-4">

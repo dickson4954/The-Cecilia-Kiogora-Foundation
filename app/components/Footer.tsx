@@ -64,11 +64,11 @@ export default function Footer(){
                             </div>
                         </section>
                     </div>
-                    <div className="mt-6 sm:mt-8 pt-4 sm:pt-6 border-t font-bold border-black flex flex-col sm:flex-row justify-between items-center text-xs sm:text-sm text-black">
+                    <div className="mt-6 sm:mt-8 pt-4 sm:pt-6 border-t font-bold border-black flex flex-col sm:flex-row justify-between items-center text-xs sm:text-sm text-black" style={{ fontFamily: 'var(--font-neutral-sans-bold)' }}>
                         <div>© 2026 Cecilia Kiogora Foundation. All rights reserved.</div>
                         <div className="flex items-center justify-center">
-                             <Image 
-                                                   src="/image.webp" 
+                             <Image
+                                                   src="/image.webp"
                                                    alt="The Cecilia Kiogora Foundation Logo"
                                                    width={150}
                                                    height={120}
