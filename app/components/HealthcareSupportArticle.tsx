@@ -3,7 +3,12 @@
 export default function HealthcareSupportArticle() {
   return (
     <div className="min-h-screen w-full" style={{ backgroundColor: '#Ffffff' }}>
-      <div className="container mx-auto px-4 sm:px-6 md:px-8 py-12 md:py-16">
+      <div className="container mx-auto px-4 sm:px-6 md:px-8 py-12 md:py-16" style={{ fontFamily: 'var(--font-neutral-sans)' }}>
+        <style>{`
+          p {
+            font-family: var(--font-neutral-sans) !important;
+          }
+        `}</style>
         
         {/* Header */}
         <div className="text-center mb-12">

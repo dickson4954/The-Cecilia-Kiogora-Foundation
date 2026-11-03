@@ -22,6 +22,18 @@ const powerGrotesque = localFont({
   display: "swap",
 });
 
+const neutralSans = localFont({
+  src: [
+    {
+      path: "../public/fonts/NeutralSans-Regular.ttf",
+      weight: "400",
+      style: "normal",
+    },
+  ],
+  variable: "--font-neutral-sans",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: "The Cecilia Kiogora Foundation",
   description: "Making a difference in our community",
@@ -37,7 +49,7 @@ export default function RootLayout({
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </head>
-      <body className={`${powerGrotesque.variable} antialiased`} style={{ fontFamily: 'var(--font-power-grotesque)', backgroundColor: '#F8F4E8' }}>
+      <body className={`${powerGrotesque.variable} ${neutralSans.variable} antialiased`} style={{ fontFamily: 'var(--font-power-grotesque)', backgroundColor: '#F8F4E8' }}>
         <Preloader />
         <SmoothScroll />
         <Navigation />

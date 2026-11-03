@@ -6,7 +6,12 @@ import Image from 'next/image';
 export default function CancerCareArticle() {
   return (
     <div className="min-h-screen w-full" style={{ backgroundColor: '#F8F4E8' }}>
-      <div className="container mx-auto px-4 sm:px-6 md:px-8 py-12 md:py-16">
+      <div className="container mx-auto px-4 sm:px-6 md:px-8 py-12 md:py-16" style={{ fontFamily: 'var(--font-neutral-sans)' }}>
+        <style>{`
+          p {
+            font-family: var(--font-neutral-sans) !important;
+          }
+        `}</style>
         
         {/* Header */}
         <div className="text-center mb-12">

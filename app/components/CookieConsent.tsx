@@ -70,136 +70,136 @@ export default function CookieConsent() {
   if (!mounted || !showConsent) return null;
 
   return (
-    <>
-      <div className="fixed bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 bg-white text-black p-4 sm:p-6 z-50 shadow-lg border border-black rounded-xl">
-        <div className="container mx-auto px-4 sm:px-6 md:px-8">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div className="flex-1">
-              <p className="text-sm sm:text-base">
-                We use cookies to improve your experience. By continuing to use this site, you agree to our use of cookies.
-                <a href="/cookie" target="_blank" rel="noopener noreferrer" className="underline ml-2 hover:text-gray-600">Learn more</a>
-              </p>
-            </div>
-            <div className="flex gap-3 flex-shrink-0 flex-wrap">
-              <button
-                onClick={handleCustomize}
-                className="px-4 py-2 sm:px-6 sm:py-2 bg-transparent border border-black text-black rounded hover:bg-gray-100 transition-colors text-sm sm:text-base"
-              >
-                Customize
-              </button>
-              <button
-                onClick={handleDeny}
-                className="px-4 py-2 sm:px-6 sm:py-2 bg-transparent border border-black text-black rounded hover:bg-black hover:text-white transition-colors text-sm sm:text-base"
-              >
-                Deny
-              </button>
-              <button
-                onClick={handleAccept}
-                className="px-4 py-2 sm:px-6 sm:py-2 bg-black text-white rounded hover:bg-gray-800 transition-colors text-sm sm:text-base"
-              >
-                Accept
-              </button>
-            </div>
+    <div className="fixed bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 bg-white text-black z-50 shadow-lg border border-black rounded-xl overflow-hidden transition-all duration-300">
+      <div className="p-3 sm:p-4">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex-1 min-w-0">
+            <p className="text-xs sm:text-sm truncate">
+              We use cookies to improve your experience.
+              <a href="/cookie" target="_blank" rel="noopener noreferrer" className="underline ml-1 hover:text-gray-600">Learn more</a>
+            </p>
+          </div>
+          <div className="flex items-center gap-2 flex-shrink-0">
+            <button
+              onClick={handleCustomize}
+              className="p-2 hover:bg-gray-100 rounded transition-colors"
+              aria-label="Customize cookie preferences"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+            </button>
+            <button
+              onClick={handleDeny}
+              className="px-3 py-1.5 sm:px-4 sm:py-2 bg-transparent border border-black text-black rounded hover:bg-black hover:text-white transition-colors text-xs sm:text-sm"
+            >
+              Deny
+            </button>
+            <button
+              onClick={handleAccept}
+              className="px-3 py-1.5 sm:px-4 sm:py-2 bg-black text-white rounded hover:bg-gray-800 transition-colors text-xs sm:text-sm"
+            >
+              Accept
+            </button>
           </div>
         </div>
-      </div>
 
-      {showCustomize && (
-        <div className="fixed inset-0 bg-black/50 z-[60] flex items-center justify-center p-4">
-          <div className="bg-white rounded-lg shadow-xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8">
-            <h2 className="text-2xl font-bold mb-6">Cookie Preferences</h2>
-
-            <div className="space-y-4 mb-6">
-              <div className="flex items-start gap-3 p-4 bg-gray-50 rounded">
-                <input
-                  type="checkbox"
-                  id="essential"
-                  checked={preferences.essential}
-                  disabled
-                  className="mt-1 w-5 h-5 cursor-not-allowed rounded-full"
-                />
-                <div className="flex-1">
-                  <label htmlFor="essential" className="font-semibold text-black block">
-                    Essential Cookies
-                  </label>
-                  <p className="text-sm text-gray-600 mt-1">
-                    Required for the site to function properly. These cannot be disabled.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3 p-4 bg-gray-50 rounded">
-                <input
-                  type="checkbox"
-                  id="analytics"
-                  checked={preferences.analytics}
-                  onChange={() => togglePreference('analytics')}
-                  className="mt-1 w-5 h-5 cursor-pointer rounded-full"
-                />
-                <div className="flex-1">
-                  <label htmlFor="analytics" className="font-semibold text-black block cursor-pointer">
-                    Analytics Cookies
-                  </label>
-                  <p className="text-sm text-gray-600 mt-1">
-                    Help us understand how visitors use our site by collecting anonymous data.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3 p-4 bg-gray-50 rounded">
-                <input
-                  type="checkbox"
-                  id="marketing"
-                  checked={preferences.marketing}
-                  onChange={() => togglePreference('marketing')}
-                  className="mt-1 w-5 h-5 cursor-pointer rounded-full"
-                />
-                <div className="flex-1">
-                  <label htmlFor="marketing" className="font-semibold text-black block cursor-pointer">
-                    Marketing Cookies
-                  </label>
-                  <p className="text-sm text-gray-600 mt-1">
-                    Used to deliver personalized advertisements and track marketing campaigns.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3 p-4 bg-gray-50 rounded">
-                <input
-                  type="checkbox"
-                  id="functional"
-                  checked={preferences.functional}
-                  onChange={() => togglePreference('functional')}
-                  className="mt-1 w-5 h-5 cursor-pointer rounded-full"
-                />
-                <div className="flex-1">
-                  <label htmlFor="functional" className="font-semibold text-black block cursor-pointer">
-                    Functional Cookies
-                  </label>
-                  <p className="text-sm text-gray-600 mt-1">
-                    Remember your preferences and settings to enhance your experience.
-                  </p>
-                </div>
+        <div
+          className={`overflow-hidden transition-all duration-300 ease-in-out ${
+            showCustomize ? 'max-h-[500px] opacity-100 mt-3' : 'max-h-0 opacity-0'
+          }`}
+        >
+          <div className="border-t border-gray-200 pt-3 space-y-3">
+            <div className="flex items-start gap-2 p-2 bg-gray-50 rounded">
+              <input
+                type="checkbox"
+                id="essential"
+                checked={preferences.essential}
+                disabled
+                className="mt-0.5 w-4 h-4 cursor-not-allowed rounded"
+              />
+              <div className="flex-1">
+                <label htmlFor="essential" className="font-semibold text-sm text-black block">
+                  Essential
+                </label>
+                <p className="text-xs text-gray-600 mt-0.5">
+                  Required for the site to function. Cannot be disabled.
+                </p>
               </div>
             </div>
 
-            <div className="flex gap-3 justify-end">
+            <div className="flex items-start gap-2 p-2 bg-gray-50 rounded">
+              <input
+                type="checkbox"
+                id="analytics"
+                checked={preferences.analytics}
+                onChange={() => togglePreference('analytics')}
+                className="mt-0.5 w-4 h-4 cursor-pointer rounded"
+              />
+              <div className="flex-1">
+                <label htmlFor="analytics" className="font-semibold text-sm text-black block cursor-pointer">
+                  Analytics
+                </label>
+                <p className="text-xs text-gray-600 mt-0.5">
+                  Help us understand how visitors use our site.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-2 p-2 bg-gray-50 rounded">
+              <input
+                type="checkbox"
+                id="marketing"
+                checked={preferences.marketing}
+                onChange={() => togglePreference('marketing')}
+                className="mt-0.5 w-4 h-4 cursor-pointer rounded"
+              />
+              <div className="flex-1">
+                <label htmlFor="marketing" className="font-semibold text-sm text-black block cursor-pointer">
+                  Marketing
+                </label>
+                <p className="text-xs text-gray-600 mt-0.5">
+                  Used for personalized advertisements.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-2 p-2 bg-gray-50 rounded">
+              <input
+                type="checkbox"
+                id="functional"
+                checked={preferences.functional}
+                onChange={() => togglePreference('functional')}
+                className="mt-0.5 w-4 h-4 cursor-pointer rounded"
+              />
+              <div className="flex-1">
+                <label htmlFor="functional" className="font-semibold text-sm text-black block cursor-pointer">
+                  Functional
+                </label>
+                <p className="text-xs text-gray-600 mt-0.5">
+                  Remember your preferences and settings.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex gap-2 justify-end pt-2">
               <button
                 onClick={() => setShowCustomize(false)}
-                className="px-4 py-2 bg-transparent border border-black text-black rounded hover:bg-gray-100 transition-colors"
+                className="px-3 py-1.5 bg-transparent border border-black text-black rounded hover:bg-gray-100 transition-colors text-xs sm:text-sm"
               >
                 Cancel
               </button>
               <button
                 onClick={handleSavePreferences}
-                className="px-4 py-2 bg-black text-white rounded hover:bg-gray-800 transition-colors"
+                className="px-3 py-1.5 bg-black text-white rounded hover:bg-gray-800 transition-colors text-xs sm:text-sm"
               >
-                Save Preferences
+                Save
               </button>
             </div>
           </div>
         </div>
-      )}
-    </>
+      </div>
+    </div>
   );
 }
