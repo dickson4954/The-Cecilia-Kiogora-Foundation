@@ -5,9 +5,24 @@ import Image from 'next/image';
 
 export default function CancerCareArticle() {
   return (
-    <div className="min-h-screen w-full" style={{ backgroundColor: '#F8F4E8' }}>
+    <div className="min-h-screen w-full animate-fade-in" style={{ backgroundColor: '#F8F4E8' }}>
       <div className="container mx-auto px-4 sm:px-6 md:px-8 pt-16 md:pt-20 pb-12 md:pb-16">
         <style>{`
+          @keyframes fadeIn {
+            from {
+              opacity: 0;
+              transform: translateY(20px);
+            }
+            to {
+              opacity: 1;
+              transform: translateY(0);
+            }
+          }
+
+          .animate-fade-in {
+            animation: fadeIn 0.6s ease-out;
+          }
+
           p {
             font-family: var(--font-neutral-sans) !important;
           }
