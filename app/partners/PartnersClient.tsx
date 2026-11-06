@@ -672,7 +672,7 @@ export default function PartnersClient() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full bg-[#0B5A36] text-white py-3 px-4 rounded-md font-semibold hover:bg-[#09482a] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full bg-black text-white py-3 px-4 rounded-md font-semibold hover:bg-gray-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {isSubmitting ? 'Submitting...' : 'Submit Partnership Request'}
                 </button>
