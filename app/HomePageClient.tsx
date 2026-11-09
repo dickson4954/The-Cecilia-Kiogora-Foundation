@@ -51,7 +51,6 @@ export default function HomePageClient() {
                     sizes={cardImageSizes}
                     className="object-fit"
                     loading="eager"
-                    fetchPriority="high"
                     quality={75}
                   />
                   <div className="copy">
@@ -82,6 +81,7 @@ export default function HomePageClient() {
                     sizes={cardImageSizes}
                     className="object-cover"
                     loading="eager"
+                    fetchPriority="high"
                     quality={75}
                   />
                   <div className="copy">

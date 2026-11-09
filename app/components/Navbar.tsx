@@ -18,8 +18,8 @@ export default function Navbar({ isOpen, setIsOpen }: NavbarProps){
                     <Image
                         src="/image.webp"
                         alt="The Cecilia Kiogora Foundation Logo"
-                        width={120}
-                        height={120}
+                        width={100}
+                        height={100}
                         className="h-14 sm:h-16 md:h-20 w-auto"
                     />
                 </Link>
