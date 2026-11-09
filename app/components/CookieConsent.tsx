@@ -86,7 +86,7 @@ export default function CookieConsent() {
           <div className="flex-1">
             <p className="text-sm sm:text-xs mb-2">
               We use cookies to improve your experience on our website. By continuing to use this site, you agree to our use of cookies.
-              <a href="/cookie" target="_blank" rel="noopener noreferrer" className="underline ml-1 hover:text-gray-600 font-semibold">Learn more</a>
+              <a href="/cookie" target="_blank" rel="noopener noreferrer" className="underline ml-1 hover:text-gray-600 font-semibold">Learn more about cookies</a>
             </p>
           </div>
           <div className="flex items-center gap-2 flex-shrink-0 w-full sm:w-auto">

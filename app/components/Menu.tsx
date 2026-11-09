@@ -177,13 +177,12 @@ return (
             <div className="flex justify-between items-start w-full">
                 <div ref={logoRef} className="logo w-[3.5rem] sm:w-[5rem] md:w-[6rem] p-0.5 mb-6 sm:mb-10 md:mb-4 opacity-0 self-start">
                     <Link href="/" onClick={() => setIsOpen(false)}>
-                        <Image 
-                            src="/image.webp" 
+                        <Image
+                            src="/image.webp"
                             alt="The Cecilia Kiogora Foundation Logo"
-                            width={150}
-                            height={120}
+                            width={100}
+                            height={100}
                             className="w-full h-auto"
-                            style={{ width: 'auto', height: 'auto' }}
                         />
                     </Link>
                 </div>
