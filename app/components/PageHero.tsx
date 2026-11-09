@@ -25,14 +25,14 @@ export default function PageHero({ title, subtitle, image, mobileImage, isFullHe
         <>
           <Image
             src={mobileImage || image}
-            alt=""
+            alt={title || "Page hero image"}
             fill
             sizes="100vw"
             className="object-cover object-top sm:hidden"
           />
           <Image
             src={image}
-            alt=""
+            alt={title || "Page hero image"}
             fill
             sizes="100vw"
             className="object-cover object-top hidden sm:block"

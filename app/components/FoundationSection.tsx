@@ -139,7 +139,8 @@ export default function FoundationSection() {
                       alt=""
                       fill
                       className="object-cover"
-                      sizes="320px"
+                      sizes="(max-width: 768px) 320px, 400px"
+                      quality={75}
                     />
                   </div>
 

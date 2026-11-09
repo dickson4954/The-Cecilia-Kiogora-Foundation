@@ -15,7 +15,7 @@ export default function Partners() {
   return (
     <div className="relative z-20 w-full py-10 md:py-12 overflow-hidden" style={{ backgroundColor: '#F8F4E8' }}>
       <div className="text-center mb-6">
-        <h3 className="text-2xl md:text-3xl font-bold text-gray-800">Our Partners</h3>
+        <h2 className="text-2xl md:text-3xl font-bold text-gray-800">Our Partners</h2>
       </div>
       <div className="grid grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 px-4 md:px-8">
         {partners.map((partner, index) => (
@@ -24,7 +24,7 @@ export default function Partners() {
             className="flex items-center justify-center"
           >
             <div className="w-32 h-16 md:w-40 md:h-20 bg-gray-100 rounded-lg flex items-center justify-center">
-              <span className="text-gray-400 text-sm font-medium">{partner.name}</span>
+              <span className="text-gray-700 text-sm font-medium">{partner.name}</span>
             </div>
           </div>
         ))}

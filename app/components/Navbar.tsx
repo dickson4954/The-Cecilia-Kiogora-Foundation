@@ -15,13 +15,12 @@ export default function Navbar({ isOpen, setIsOpen }: NavbarProps){
         {!isOpen && (
             <div className="flex items-center">
                 <Link href="/">
-                    <Image 
-                        src="/image.webp" 
+                    <Image
+                        src="/image.webp"
                         alt="The Cecilia Kiogora Foundation Logo"
-                        width={150}
+                        width={120}
                         height={120}
                         className="h-14 sm:h-16 md:h-20 w-auto"
-                        style={{ width: '150', height: '120' }}
                     />
                 </Link>
             </div>
@@ -41,6 +40,7 @@ export default function Navbar({ isOpen, setIsOpen }: NavbarProps){
                 <button
                     onClick={() => setIsOpen(false)}
                     className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full bg-black text-white flex items-center justify-center pointer-events-all"
+                    aria-label="Close menu"
                 >
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
                         <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -51,6 +51,7 @@ export default function Navbar({ isOpen, setIsOpen }: NavbarProps){
                 <button
                     onClick={() => setIsOpen(true)}
                     className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full bg-black text-white flex items-center justify-center pointer-events-all"
+                    aria-label="Open menu"
                 >
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
                         <line x1="3" y1="12" x2="21" y2="12"></line>

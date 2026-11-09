@@ -60,6 +60,7 @@ export default function RootLayout({
     <html lang="en" style={{ backgroundColor: '#F8F4E8' }}>
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="preload" href="/Cancer call.webp" as="image" fetchPriority="high" />
       </head>
       <body className={`${powerGrotesque.variable} ${neutralSans.variable} ${neutralSansBold.variable} antialiased`} style={{ fontFamily: 'var(--font-power-grotesque)', backgroundColor: '#F8F4E8' }}>
         <Preloader />

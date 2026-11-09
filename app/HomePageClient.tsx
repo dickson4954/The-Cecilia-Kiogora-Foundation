@@ -19,8 +19,8 @@ export default function HomePageClient() {
     <div className="homepage">
       <div className="relative">
         <PageHero
-          title=""
-          subtitle=""
+          title="The Cecilia Kiogora Foundation"
+          subtitle="Making a difference in our community"
           image="/Hero bg.webp"
           mobileImage="/Hero bg.webp"
           isFullHeight={true}
@@ -36,6 +36,7 @@ export default function HomePageClient() {
                     fill
                     sizes={cardImageSizes}
                     className="object-cover"
+                    quality={75}
                   />
                   <div className="copy">
                     <h1>EST 2025</h1>
@@ -50,6 +51,8 @@ export default function HomePageClient() {
                     sizes={cardImageSizes}
                     className="object-fit"
                     loading="eager"
+                    fetchPriority="high"
+                    quality={75}
                   />
                   <div className="copy">
                     <h1>GROW</h1>
@@ -64,6 +67,7 @@ export default function HomePageClient() {
                     sizes={cardImageSizes}
                     className="object-cover"
                     loading="eager"
+                    quality={75}
                   />
                   <div className="copy">
                     <h1>FAITH</h1>
@@ -72,12 +76,13 @@ export default function HomePageClient() {
 
                 <div className="card">
                   <Image
-                    src="/element-1055445307-1787774731627.webp"
+                    src="/image.webp"
                     alt="Impact"
                     fill
                     sizes={cardImageSizes}
                     className="object-cover"
                     loading="eager"
+                    quality={75}
                   />
                   <div className="copy">
                     <h1>RISE</h1>
