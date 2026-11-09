@@ -26,37 +26,25 @@ export default function CookieConsent() {
   });
 
   const handleAccept = () => {
-    console.log('Accept button clicked');
-    try {
-      localStorage.setItem('cookieConsent', 'accepted');
-      localStorage.setItem('cookiePreferences', JSON.stringify({
-        essential: true,
-        analytics: true,
-        marketing: true,
-        functional: true,
-      }));
-      console.log('Cookies accepted, hiding banner');
-      setShowConsent(false);
-    } catch (error) {
-      console.error('Error accepting cookies:', error);
-    }
+    localStorage.setItem('cookieConsent', 'accepted');
+    localStorage.setItem('cookiePreferences', JSON.stringify({
+      essential: true,
+      analytics: true,
+      marketing: true,
+      functional: true,
+    }));
+    setShowConsent(false);
   };
 
   const handleDeny = () => {
-    console.log('Deny button clicked');
-    try {
-      localStorage.setItem('cookieConsent', 'denied');
-      localStorage.setItem('cookiePreferences', JSON.stringify({
-        essential: true,
-        analytics: false,
-        marketing: false,
-        functional: false,
-      }));
-      console.log('Cookies denied, hiding banner');
-      setShowConsent(false);
-    } catch (error) {
-      console.error('Error denying cookies:', error);
-    }
+    localStorage.setItem('cookieConsent', 'denied');
+    localStorage.setItem('cookiePreferences', JSON.stringify({
+      essential: true,
+      analytics: false,
+      marketing: false,
+      functional: false,
+    }));
+    setShowConsent(false);
   };
 
   const handleCustomize = () => {
@@ -92,7 +80,7 @@ export default function CookieConsent() {
   if (!showConsent) return null;
 
   return (
-    <div className="fixed bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 bg-white text-black z-[9999] shadow-lg border border-black rounded-xl overflow-hidden transition-all duration-300">
+    <div className="fixed bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 bg-white text-black z-[99999] shadow-lg border border-black rounded-xl overflow-hidden transition-all duration-300">
       <div className="p-4 sm:p-3">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-3">
           <div className="flex-1">

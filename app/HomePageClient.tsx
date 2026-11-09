@@ -36,6 +36,7 @@ export default function HomePageClient() {
                     fill
                     sizes={cardImageSizes}
                     className="object-cover"
+                    loading="eager"
                     quality={75}
                   />
                   <div className="copy">

@@ -29,6 +29,7 @@ export default function PageHero({ title, subtitle, image, mobileImage, isFullHe
             fill
             sizes="100vw"
             className="object-cover object-top sm:hidden"
+            priority
           />
           <Image
             src={image}
@@ -36,6 +37,7 @@ export default function PageHero({ title, subtitle, image, mobileImage, isFullHe
             fill
             sizes="100vw"
             className="object-cover object-top hidden sm:block"
+            priority
           />
         </>
       )}

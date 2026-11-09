@@ -140,7 +140,7 @@ export default function FoundationSection() {
                       fill
                       className="object-cover"
                       sizes="(max-width: 768px) 320px, 400px"
-                      quality={75}
+                      quality={70}
                     />
                   </div>
 
