@@ -25,6 +25,7 @@ export default function ReadOurStory() {
                   src="/Cecilia (Banner Landscape for about us).webp"
                   alt="About Us"
                   fill
+                  sizes="(max-width: 768px) 100vw, 512px"
                   className="object-cover group-hover:scale-105 transition-transform duration-300"
                 />
               </div>

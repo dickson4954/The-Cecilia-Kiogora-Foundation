@@ -1,4 +1,4 @@
-import Image from'next/image';
+import { getImageProps } from 'next/image';
 
 interface PageHeroProps {
   title: string;
@@ -11,6 +11,16 @@ interface PageHeroProps {
 
 export default function PageHero({ title, subtitle, image, mobileImage, isFullHeight = false, hideImage = false }: PageHeroProps) {
   const hasContent = title || subtitle;
+  const alt = title || "Page hero image";
+
+  let mobileImgProps: ReturnType<typeof getImageProps>['props'] | null = null;
+  let desktopImgProps: ReturnType<typeof getImageProps>['props'] | null = null;
+
+  if (!hideImage) {
+    const common = { alt, fill: true, sizes: '100vw', priority: true } as const;
+    mobileImgProps = getImageProps({ ...common, src: mobileImage || image }).props;
+    desktopImgProps = getImageProps({ ...common, src: image }).props;
+  }
 
   return (
     <section
@@ -21,25 +31,21 @@ export default function PageHero({ title, subtitle, image, mobileImage, isFullHe
       } min-h-[320px]`}
       style={{ marginLeft: 'calc(-50vw + 50%)', marginRight: 'calc(-50vw + 50%)', width: '100vw' }}
     >
-      {!hideImage && (
-        <>
-          <Image
-            src={mobileImage || image}
-            alt={title || "Page hero image"}
-            fill
-            sizes="100vw"
-            className="object-cover object-top sm:hidden"
-            priority
-          />
-          <Image
-            src={image}
-            alt={title || "Page hero image"}
-            fill
-            sizes="100vw"
-            className="object-cover object-top hidden sm:block"
-            priority
-          />
-        </>
+      {!hideImage && mobileImgProps && desktopImgProps && (
+        <div className="absolute inset-0">
+          <picture>
+            <source
+              media="(max-width: 639.98px)"
+              srcSet={mobileImgProps.srcSet}
+              sizes={mobileImgProps.sizes}
+            />
+            <img
+              {...desktopImgProps}
+              alt={alt}
+              className="absolute inset-0 h-full w-full object-cover object-top"
+            />
+          </picture>
+        </div>
       )}
       {hasContent && (
         <div className={`absolute inset-0 bg-black/45 flex items-center justify-center ${
