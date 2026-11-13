@@ -202,7 +202,7 @@ return (
                 <p className="text-lg sm:text-5xl md:text-sm font-bold hover:opacity-70 transition-opacity w-full break-words">(+254) 0119009000</p>
                 <p className="text-sm hover:opacity-70 transition-opacity mt-1 w-full break-words">Spurmall, off Thika Superhighway, First Floor F29, Nairobi, Kenya</p>
             </div>
-            <svg ref={menuBgSvgRef} className="absolute top-0 left-0 w-full h-full pointer-events-none z-[-1]" viewBox="0 0 100 2000" preserveAspectRatio="none">
+            <svg aria-hidden="true" ref={menuBgSvgRef} className="absolute top-0 left-0 w-full h-full pointer-events-none z-[-1]" viewBox="0 0 100 2000" preserveAspectRatio="none">
                 <path ref={menuBgRef} id="menu-path" fill="#FFFFFF" d="M100,2000 L0,2000 L0,0 L100,0 Z"/>
             </svg>
         </div>

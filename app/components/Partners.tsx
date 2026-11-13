@@ -35,7 +35,7 @@ export default function Partners() {
           className="inline-flex items-center gap-1.5 bg-black text-white px-4 py-1.5 sm:px-5 sm:py-2 rounded-full text-sm font-medium hover:bg-gray-800 transition-colors"
         >
           Become a Partner
-          <svg
+          <svg aria-hidden="true"
             className="w-5 h-5 flex-shrink-0"
             fill="none"
             stroke="currentColor"

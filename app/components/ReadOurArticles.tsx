@@ -106,7 +106,7 @@ export default function ReadOurArticles() {
                       <p className="text-sm text-gray-700 mb-4">{article.description}</p>
                       <div className="inline-flex items-center gap-2 text-black font-semibold group-hover:gap-3 transition-all duration-300">
                         <span className="group-hover:underline underline-offset-4 decoration-2 transition-all duration-300">Read More</span>
-                        <svg
+                        <svg aria-hidden="true"
                           className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300"
                           fill="none"
                           stroke="currentColor"
@@ -143,7 +143,7 @@ export default function ReadOurArticles() {
                   <p className="text-sm text-gray-700 mb-2">{articles[0].description}</p>
                   <div className="inline-flex items-center gap-2 text-black font-semibold group-hover:gap-3 transition-all duration-300">
                     <span className="group-hover:underline underline-offset-4 decoration-2 transition-all duration-300">Read More</span>
-                    <svg
+                    <svg aria-hidden="true"
                       className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300"
                       fill="none"
                       stroke="currentColor"
@@ -177,7 +177,7 @@ export default function ReadOurArticles() {
                       <p className="text-xs sm:text-sm text-gray-700 mb-3">{article.description}</p>
                       <div className="inline-flex items-center gap-2 text-black font-semibold group-hover:gap-3 transition-all duration-300">
                         <span className="group-hover:underline underline-offset-4 decoration-2 transition-all duration-300 text-xs sm:text-sm">Read More</span>
-                        <svg
+                        <svg aria-hidden="true"
                           className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300"
                           fill="none"
                           stroke="currentColor"
@@ -209,7 +209,7 @@ export default function ReadOurArticles() {
             aria-label="Scroll carousel left"
             type="button"
           >
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg aria-hidden="true" className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
             </svg>
           </button>
@@ -228,7 +228,7 @@ export default function ReadOurArticles() {
             aria-label="Scroll carousel right"
             type="button"
           >
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg aria-hidden="true" className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
             </svg>
           </button>
@@ -240,7 +240,7 @@ export default function ReadOurArticles() {
             className="inline-flex items-center gap-2 bg-black text-white px-6 sm:px-8 py-3 sm:py-4 rounded-full text-sm sm:text-base font-medium hover:bg-gray-800 transition-colors"
           >
             View All Media
-            <svg
+            <svg aria-hidden="true"
               className="w-5 h-5 flex-shrink-0"
               fill="none"
               stroke="currentColor"

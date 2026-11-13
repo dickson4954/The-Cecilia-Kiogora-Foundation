@@ -21,7 +21,7 @@ export default function Ourteam() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 lg:gap-10 xl:gap-20 mt-6 sm:mt-8">
             <div className="bg-white rounded-lg shadow-lg overflow-hidden">
               <div className="h-48 rounded-lg bg-gray-200 flex items-center justify-center">
-                <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                <svg aria-hidden="true" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
                   <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                   <circle cx="12" cy="7" r="4"></circle>
                 </svg>
@@ -38,7 +38,7 @@ export default function Ourteam() {
             </div>
             <div className="bg-white rounded-lg shadow-lg overflow-hidden">
               <div className="h-48 rounded-lg bg-gray-200 flex items-center justify-center">
-                <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                <svg aria-hidden="true" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
                   <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                   <circle cx="12" cy="7" r="4"></circle>
                 </svg>
@@ -55,7 +55,7 @@ export default function Ourteam() {
             </div>
             <div className="bg-white rounded-lg shadow-lg overflow-hidden">
               <div className="h-48 rounded-lg bg-gray-200 flex items-center justify-center">
-                <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                <svg aria-hidden="true" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
                   <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                   <circle cx="12" cy="7" r="4"></circle>
                 </svg>
@@ -72,7 +72,7 @@ export default function Ourteam() {
             </div>
             <div className="bg-white rounded-lg shadow-lg overflow-hidden">
               <div className="h-48 rounded-lg bg-gray-200 flex items-center justify-center">
-                <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                <svg aria-hidden="true" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
                   <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                   <circle cx="12" cy="7" r="4"></circle>
                 </svg>

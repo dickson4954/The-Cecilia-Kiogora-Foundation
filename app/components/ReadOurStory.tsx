@@ -39,7 +39,7 @@ export default function ReadOurStory() {
                 </p>
                 <div className="inline-flex items-center gap-2 text-black font-semibold group-hover:gap-3 transition-all">
                   <span>Learn more about us</span>
-                  <svg
+                  <svg aria-hidden="true"
                     className="w-5 h-5"
                     fill="none"
                     stroke="currentColor"
@@ -75,7 +75,7 @@ export default function ReadOurStory() {
                 </p>
                 <div className="inline-flex items-center gap-2 text-black font-semibold group-hover:gap-3 transition-all">
                   <span>Read the founder&apos;s story</span>
-                  <svg
+                  <svg aria-hidden="true"
                     className="w-5 h-5"
                     fill="none"
                     stroke="currentColor"

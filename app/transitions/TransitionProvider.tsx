@@ -151,7 +151,7 @@ enter={(next) => {
   }}>
 
       <div className={`transition-svg ${isTransitioning ? 'opacity-100' : 'opacity-0'}`}> 
-        <svg
+        <svg aria-hidden="true"
           ref={svgRef}
           viewBox="0 0 2453 2535"
           fill="none"
