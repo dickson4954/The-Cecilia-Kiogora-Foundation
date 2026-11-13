@@ -16,11 +16,11 @@ export default function Navbar({ isOpen, setIsOpen }: NavbarProps){
             <div className="flex items-center">
                 <Link href="/">
                     <Image
-                        src="/image.webp"
+                        src="/mainlogo.webp"
                         alt="The Cecilia Kiogora Foundation Logo"
                         width={100}
                         height={100}
-                        className="h-14 sm:h-16 md:h-20 w-auto"
+                        className="w-[100px] h-[100px] object-contain"
                     />
                 </Link>
             </div>

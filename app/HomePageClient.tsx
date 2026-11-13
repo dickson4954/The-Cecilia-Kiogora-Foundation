@@ -19,8 +19,6 @@ export default function HomePageClient() {
     <div className="homepage">
       <div className="relative">
         <PageHero
-          title="The Cecilia Kiogora Foundation"
-          subtitle="Making a difference in our community"
           image="/Hero bg.webp"
           mobileImage="/Hero bg.webp"
           isFullHeight={true}

@@ -65,11 +65,9 @@ export default function RootLayout({
         <Preloader />
         <SmoothScroll />
         <Navigation />
-        <main className="min-h-screen">
-          <TransitionProvider>
-            {children}
-          </TransitionProvider>
-        </main>
+        <TransitionProvider>
+          {children}
+        </TransitionProvider>
         <FoundationSection />
         <Footer />
         <CookieConsent />

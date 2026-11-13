@@ -68,11 +68,11 @@ export default function Footer(){
                         <div>© 2026 Cecilia Kiogora Foundation. All rights reserved.</div>
                         <div className="flex items-center justify-center">
                              <Image
-                                                   src="/image.webp"
+                                                   src="/mainlogo.webp"
                                                    alt="The Cecilia Kiogora Foundation Logo"
-                                                   width={100}
-                                                   height={100}
-                                                   className="h-14 sm:h-16 md:h-20 w-auto"
+                                                   width={120}
+                                                   height={120}
+                                                   className="w-[120px] h-[120px] object-contain"
                                                />
                         </div>
                         <div className="mt-2 sm:mt-0">

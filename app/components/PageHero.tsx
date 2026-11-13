@@ -1,7 +1,7 @@
 import { getImageProps } from 'next/image';
 
 interface PageHeroProps {
-  title: string;
+  title?: string;
   subtitle?: string;
   image: string;
   mobileImage?: string;
@@ -47,10 +47,10 @@ export default function PageHero({ title, subtitle, image, mobileImage, isFullHe
           </picture>
         </div>
       )}
-      {hasContent && (
-        <div className={`absolute inset-0 bg-black/45 flex items-center justify-center ${
+      <div className={`absolute inset-0 bg-black/45 flex items-center justify-center ${
           isFullHeight ? '' : ''
         }`}>
+          {hasContent && (
           <div className="text-center px-4 max-w-3xl">
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-3 sm:mb-4">
               {title}
@@ -61,8 +61,8 @@ export default function PageHero({ title, subtitle, image, mobileImage, isFullHe
               </p>
             ) : null}
           </div>
+          )}
         </div>
-      )}
     </section>
   );
 }

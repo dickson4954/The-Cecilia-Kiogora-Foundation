@@ -18,7 +18,7 @@ export default function ReadOurStory() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
           {/* About Us Card */}
-          <Link href="/aboutus" aria-label="Learn more about the Cecilia Kiogora Foundation" className="group h-full">
+          <Link href="/aboutus" className="group h-full">
             <div className="bg-white rounded-tl-[3rem] rounded-br-[3rem] rounded-tr-[1rem] rounded-bl-[1rem] shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 h-full flex flex-col">
               <div className="relative h-48 sm:h-56 overflow-hidden">
                 <Image
@@ -38,7 +38,7 @@ export default function ReadOurStory() {
                   Education, Faith, Helping Less Fortunate, and Care for the Sick
                 </p>
                 <div className="inline-flex items-center gap-2 text-black font-semibold group-hover:gap-3 transition-all">
-                  <span>Learn More</span>
+                  <span>Learn more about us</span>
                   <svg
                     className="w-5 h-5"
                     fill="none"
@@ -54,7 +54,7 @@ export default function ReadOurStory() {
           </Link>
 
           {/* Biography Card */}
-          <Link href="/biography" aria-label="Read the biography of Cecilia Kiogora" className="group h-full">
+          <Link href="/biography" className="group h-full">
             <div className="bg-white rounded-tl-[3rem] rounded-br-[3rem] rounded-tr-[1rem] rounded-bl-[1rem] shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 h-full flex flex-col">
               <div className="relative h-48 sm:h-56 overflow-hidden">
                 <Image
@@ -74,7 +74,7 @@ export default function ReadOurStory() {
                   Explore the inspiring journey of Cecilia Kiogora and the vision behind our foundation.
                 </p>
                 <div className="inline-flex items-center gap-2 text-black font-semibold group-hover:gap-3 transition-all">
-                  <span>Read Biography</span>
+                  <span>Read the founder&apos;s story</span>
                   <svg
                     className="w-5 h-5"
                     fill="none"

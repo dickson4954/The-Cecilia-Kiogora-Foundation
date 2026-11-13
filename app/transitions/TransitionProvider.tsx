@@ -70,12 +70,7 @@ export default function TransitionProvider({ children }: { children: React.React
     initializePaths();
    }, [pathname, initializePaths]);
 
-  // Skip transition on homepage
-  if (pathname === "/") {
-    return <>{children}</>;
-  }
-  
-    return (
+  return (
     <TransitionRouter auto
     
     leave={(next) => {
@@ -112,6 +107,12 @@ export default function TransitionProvider({ children }: { children: React.React
   }}
 
 enter={(next) => {
+  if (pathname === "/") {
+    setIsTransitioning(false);
+    next();
+    return;
+  }
+
   const tl = gsap.timeline({ 
     onComplete: () => {
       setIsTransitioning(false);
@@ -172,7 +173,7 @@ enter={(next) => {
 />
         </svg>
       </div>
-      {children}
+      <main className="min-h-screen">{children}</main>
     </TransitionRouter>
   );
 }

@@ -43,6 +43,10 @@ html, body {
   color: #000000;
 }
 
+html {
+  scroll-padding-top: 5.5rem;
+}
+
 .sticky-cards {
   perspective: 850px;
 }
