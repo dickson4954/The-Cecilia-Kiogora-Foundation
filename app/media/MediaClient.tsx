@@ -5,7 +5,7 @@ import PageHero from '../components/PageHero';
 
 export default function MediaClient() {
   return (
-    <main className="min-h-screen" style={{ backgroundColor: '#F8F4E8' }}>
+    <div className="min-h-screen" style={{ backgroundColor: '#F8F4E8' }}>
       <PageHero
         title="Media Gallery"
         subtitle="Explore our collection of photos showcasing the impactful work of The Cecilia Kiogora Foundation in communities across Kenya."
@@ -73,6 +73,6 @@ export default function MediaClient() {
           </a>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

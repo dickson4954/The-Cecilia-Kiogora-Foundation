@@ -5,7 +5,7 @@ import PageHero from './PageHero';
 
 export default function Donate() {
   return (
-    <main className="min-h-screen" style={{ backgroundColor: '#F8F4E8' }}>
+    <div className="min-h-screen" style={{ backgroundColor: '#F8F4E8' }}>
       <PageHero
         title="Donate Now"
         subtitle="Your support helps us make a difference in our community. Choose your preferred donation method below."
@@ -136,6 +136,6 @@ export default function Donate() {
           </div>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

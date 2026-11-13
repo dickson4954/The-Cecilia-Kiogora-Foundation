@@ -160,6 +160,7 @@ export default function FoundationSection() {
                         stroke="white"
                         strokeWidth="2"
                         viewBox="0 0 48 24"
+                        aria-hidden="true"
                       >
                         <line x1="0" y1="12" x2="36" y2="12" />
                         <path 
@@ -191,7 +192,7 @@ export default function FoundationSection() {
             aria-label="Scroll carousel left"
             type="button"
           >
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
             </svg>
           </button>
@@ -210,7 +211,7 @@ export default function FoundationSection() {
             aria-label="Scroll carousel right"
             type="button"
           >
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
             </svg>
           </button>

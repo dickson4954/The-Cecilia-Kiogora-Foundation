@@ -173,7 +173,7 @@ export default function Menu({ isOpen, setIsOpen }: MenuProps){
 
 return (
     <div>
-        <div ref={menuRef} className={`menu fixed h-[calc(100dvh-2.5rem)] sm:h-[calc(100dvh-4rem)] md:h-[calc(100dvh-5rem)] w-full p-[0.75rem] sm:p-[1.5rem] md:p-[2rem] flex flex-col justify-between text-black z-[100] ${isOpen ? 'pointer-events-all opacity-100' : 'pointer-events-none opacity-0'}`}>
+        <div ref={menuRef} aria-hidden={!isOpen} inert={!isOpen} className={`menu fixed h-[calc(100dvh-2.5rem)] sm:h-[calc(100dvh-4rem)] md:h-[calc(100dvh-5rem)] w-full p-[0.75rem] sm:p-[1.5rem] md:p-[2rem] flex flex-col justify-between text-black z-[100] ${isOpen ? 'pointer-events-all opacity-100' : 'pointer-events-none opacity-0'}`}>
             <div className="flex justify-between items-start w-full">
                 <div ref={logoRef} className="logo w-[3.5rem] sm:w-[5rem] md:w-[6rem] p-0.5 mb-6 sm:mb-10 md:mb-4 opacity-0 self-start">
                     <Link href="/" onClick={() => setIsOpen(false)}>
@@ -187,7 +187,7 @@ return (
                     </Link>
                 </div>
             </div>
-            <nav ref={navRef} className="menu-links flex-1 flex flex-col justify-start items-start sm:items-center text-[clamp(2.5rem,10vw,3.5rem)] sm:text-[clamp(2rem,4vw,3rem)] md:text-[clamp(1.5rem,2.5vw,2rem)] leading-[1.1] w-full opacity-0">
+            <nav ref={navRef} aria-label="Primary navigation" className="menu-links flex-1 flex flex-col justify-start items-start sm:items-center text-[clamp(2.5rem,10vw,3.5rem)] sm:text-[clamp(2rem,4vw,3rem)] md:text-[clamp(1.5rem,2.5vw,2rem)] leading-[1.1] w-full opacity-0">
                 <Link href="/" onClick={() => setIsOpen(false)} className="font-bold hover:opacity-70 transition-opacity mb-1 relative"> home</Link>
                 <Link href="/aboutus" onClick={() => setIsOpen(false)} className="font-bold hover:opacity-70 transition-opacity mb-1">about us</Link>
                 <Link href="/contact" onClick={() => setIsOpen(false)} className="font-bold hover:opacity-70 transition-opacity mb-1">contact</Link>

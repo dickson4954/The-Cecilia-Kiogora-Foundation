@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function CookiePage() {
   return (
-    <main className="min-h-screen py-20" style={{ backgroundColor: '#F8F4E8' }}>
+    <div className="min-h-screen py-20" style={{ backgroundColor: '#F8F4E8' }}>
       <div className="container mx-auto px-4 sm:px-6 md:px-8">
         <div className="max-w-4xl mx-auto">
           <h1 className="text-4xl md:text-5xl font-bold text-black mb-8">Cookie Policy</h1>
@@ -137,6 +137,6 @@ export default function CookiePage() {
           </div>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

@@ -4,7 +4,7 @@ import PageHero from './PageHero';
 
 export default function Ourteam() {
   return (
-    <main className="min-h-screen" style={{ backgroundColor: '#F8F4E8' }}>
+    <div className="min-h-screen" style={{ backgroundColor: '#F8F4E8' }}>
       <PageHero
         title="Our Team"
         subtitle="Meet the dedicated people behind our foundation"
@@ -90,6 +90,6 @@ export default function Ourteam() {
           </div>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

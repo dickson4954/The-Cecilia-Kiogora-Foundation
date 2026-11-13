@@ -10,7 +10,7 @@ interface NavbarProps {
 
 export default function Navbar({ isOpen, setIsOpen }: NavbarProps){
     return(
-    <nav className="fixed top-0 left-0 right-0 flex items-center justify-between px-2 sm:px-4 md:px-6 py-2 sm:py-3 md:py-4 z-[150] bg-transparent">
+    <header className="fixed top-0 left-0 right-0 flex items-center justify-between px-2 sm:px-4 md:px-6 py-2 sm:py-3 md:py-4 z-[150] bg-transparent">
       
         {!isOpen && (
             <div className="flex items-center">
@@ -61,6 +61,6 @@ export default function Navbar({ isOpen, setIsOpen }: NavbarProps){
                 </button>
             )}
         </div>
-    </nav>
+    </header>
     )
 }

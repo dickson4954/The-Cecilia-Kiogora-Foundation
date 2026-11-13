@@ -460,6 +460,11 @@ export default function Contact() {
         }
       });
 
+      if (quillInstance.current) {
+        quillInstance.current.root.setAttribute('aria-label', 'Message');
+        quillInstance.current.root.setAttribute('aria-multiline', 'true');
+      }
+
       if (quillInstance.current && mounted) {
         quillInstance.current.on('text-change', () => {
           if (quillInstance.current && mounted) {
@@ -732,7 +737,7 @@ export default function Contact() {
   };
 
   return (
-    <main className="min-h-screen" style={{ backgroundColor: '#F8F4E8' }}>
+    <div className="min-h-screen" style={{ backgroundColor: '#F8F4E8' }}>
       <PageHero
         title="Contact Us"
         subtitle="We'd love to hear from you. Reach out and let's make a difference together."
@@ -813,7 +818,7 @@ export default function Contact() {
                   onClick={handleOpenInMaps}
                   className="flex items-center gap-2 bg-black hover:bg-gray-800 text-white px-4 py-2 rounded-md transition-colors text-sm font-medium mb-4"
                 >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                     <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
                   </svg>
                   Open in Maps
@@ -821,6 +826,7 @@ export default function Contact() {
                 <div className="w-full h-64 sm:h-72 md:h-80 rounded-lg overflow-hidden border-2 border-gray-200">
                   <iframe
                     src="https://maps.google.com/maps?q=Spur+Mall+Ruiru+Thika+Superhighway&t=&z=13&ie=UTF8&iwloc=&output=embed"
+                    title="Map showing the Cecilia Kiogora Foundation location in Nairobi"
                     width="100%"
                     height="100%"
                     style={{ border: 0 }}
@@ -919,13 +925,16 @@ export default function Contact() {
                   <button
                     type="button"
                     onClick={() => setIsCountryDropdownOpen(!isCountryDropdownOpen)}
+                    aria-label={`Select country code, currently +${selectedCountry.dialCode}`}
+                    aria-expanded={isCountryDropdownOpen}
+                    aria-haspopup="true"
                     className="w-full px-2 sm:px-3 py-2 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-transparent outline-none transition-all bg-white flex items-center justify-between"
                   >
                     <span className="flex items-center gap-2">
                       <ReactCountryFlag countryCode={selectedCountry.code} svg className="w-5 h-5 sm:w-6 sm:h-6" />
                       <span className="text-base sm:text-base">+{selectedCountry.dialCode}</span>
                     </span>
-                    <svg className={`w-4 h-4 sm:w-5 sm:h-5 transition-transform ${isCountryDropdownOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className={`w-4 h-4 sm:w-5 sm:h-5 transition-transform ${isCountryDropdownOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                     </svg>
                   </button>
@@ -936,6 +945,7 @@ export default function Contact() {
                         <input
                           type="text"
                           placeholder="Search country..."
+                          aria-label="Search country"
                           value={searchTerm}
                           onChange={(e) => setSearchTerm(e.target.value)}
                           className="w-full px-2 sm:px-3 py-1 sm:py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-transparent outline-none text-base sm:text-base"
@@ -1077,6 +1087,6 @@ export default function Contact() {
         </div>
       </div>
       </div>
-    </main>
+    </div>
   );
 }

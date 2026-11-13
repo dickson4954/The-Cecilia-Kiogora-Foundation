@@ -18,7 +18,7 @@ export default function ReadOurStory() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
           {/* About Us Card */}
-          <Link href="/aboutus" className="group h-full">
+          <Link href="/aboutus" aria-label="Learn more about the Cecilia Kiogora Foundation" className="group h-full">
             <div className="bg-white rounded-tl-[3rem] rounded-br-[3rem] rounded-tr-[1rem] rounded-bl-[1rem] shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 h-full flex flex-col">
               <div className="relative h-48 sm:h-56 overflow-hidden">
                 <Image
@@ -54,7 +54,7 @@ export default function ReadOurStory() {
           </Link>
 
           {/* Biography Card */}
-          <Link href="/biography" className="group h-full">
+          <Link href="/biography" aria-label="Read the biography of Cecilia Kiogora" className="group h-full">
             <div className="bg-white rounded-tl-[3rem] rounded-br-[3rem] rounded-tr-[1rem] rounded-bl-[1rem] shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 h-full flex flex-col">
               <div className="relative h-48 sm:h-56 overflow-hidden">
                 <Image

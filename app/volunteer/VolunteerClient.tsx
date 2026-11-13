@@ -507,6 +507,11 @@ export default function VolunteerClient() {
         }
       });
 
+      if (quillInstance.current) {
+        quillInstance.current.root.setAttribute('aria-label', 'Motivation');
+        quillInstance.current.root.setAttribute('aria-multiline', 'true');
+      }
+
       if (quillInstance.current && mounted) {
         quillInstance.current.on('text-change', () => {
           if (quillInstance.current && mounted) {
@@ -540,7 +545,7 @@ export default function VolunteerClient() {
   };
 
   return (
-    <main className="min-h-screen" style={{ backgroundColor: '#F8F4E8' }}>
+    <div className="min-h-screen" style={{ backgroundColor: '#F8F4E8' }}>
       <PageHero
         title="Become a Volunteer"
         subtitle="Join our community of dedicated volunteers making a real difference. Your time and skills can help transform lives and build stronger communities."
@@ -601,6 +606,9 @@ export default function VolunteerClient() {
                       <button
                         type="button"
                         onClick={() => setIsCountryDropdownOpen(!isCountryDropdownOpen)}
+                        aria-label={`Select country code, currently +${selectedCountry.dialCode}`}
+                        aria-expanded={isCountryDropdownOpen}
+                        aria-haspopup="true"
                         className="flex items-center gap-2 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#0B5A36] bg-white min-w-[100px]"
                       >
                         <ReactCountryFlag countryCode={selectedCountry.code} svg />
@@ -612,6 +620,7 @@ export default function VolunteerClient() {
                           <input
                             type="text"
                             placeholder="Search country..."
+                            aria-label="Search country"
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
                             className="w-full px-3 py-2 border-b border-gray-300 focus:outline-none"
@@ -711,6 +720,6 @@ export default function VolunteerClient() {
           </div>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

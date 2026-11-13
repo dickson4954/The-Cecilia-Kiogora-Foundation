@@ -4,41 +4,41 @@ import Link from'next/link';
 export default function Footer(){
 
     return(
-        <div className="border-t border-black">
-            <main className="container mx-auto px-4 sm:px-6 md:px-8 py-6 sm:py-8 md:py-12">
+        <footer className="border-t border-black">
+            <div className="container mx-auto px-4 sm:px-6 md:px-8 py-6 sm:py-8 md:py-12">
                 <div className="rounded-lg shadow-md p-6 sm:p-8 md:p-10 border border-black relative overflow-hidden bg-[url('/footer-mobile.webp')] bg-cover bg-center sm:bg-[url('/Footer.webp')]">
                     <div className="relative z-10">
                     <div className="text-center mb-3 sm:mb-4">
                         <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-black">Cecilia Kiogora Foundation</h1>
                     </div>
                     <div className="flex flex-col sm:flex-row justify-between items-center sm:items-start gap-4 sm:gap-6 md:gap-8">
-                        <section className="flex flex-col space-y-1.5 sm:space-y-2 md:space-y-3 w-full sm:w-auto">
+                        <section className="flex flex-col  w-full sm:w-auto">
                             <div className="text-base sm:text-lg md:text-xl font-bold mb-1 sm:mb-2 pb-2 border-b border-black">
                                 Quick Links
                             </div>
-                            <Link href="/" className="text-sm sm:text-sm md:text-base text-black hover:text-gray-800 transition-colors py-2">Home</Link>
-                            <Link href="/aboutus" className="text-sm sm:text-sm md:text-base text-black hover:text-gray-800 transition-colors py-2">About us</Link>
-                            <Link href="/whatwedo" className="text-sm sm:text-sm md:text-base text-black hover:text-gray-800 transition-colors py-2">What We Do</Link>
-                            <Link href="/partners" className="text-sm sm:text-sm md:text-base text-black hover:text-gray-800 transition-colors py-2">Our Partners</Link>
-                            <Link href="/ourteam" className="text-sm sm:text-sm md:text-base text-black hover:text-gray-800 transition-colors py-2">Our Team</Link>
-                            <Link href="/contact" className="text-sm sm:text-sm md:text-base text-black hover:text-gray-800 transition-colors py-2">Contact us</Link>
+                            <Link href="/" className="text-sm sm:text-sm md:text-base text-black hover:text-gray-800 transition-colors">Home</Link>
+                            <Link href="/aboutus" className="text-sm sm:text-sm md:text-base text-black hover:text-gray-800 transition-colors">About us</Link>
+                            <Link href="/whatwedo" className="text-sm sm:text-sm md:text-base text-black hover:text-gray-800 transition-colors">What We Do</Link>
+                            <Link href="/partners" className="text-sm sm:text-sm md:text-base text-black hover:text-gray-800 transition-colors">Our Partners</Link>
+                            <Link href="/ourteam" className="text-sm sm:text-sm md:text-base text-black hover:text-gray-800 transition-colors">Our Team</Link>
+                            <Link href="/contact" className="text-sm sm:text-sm md:text-base text-black hover:text-gray-800 transition-colors">Contact us</Link>
                         </section>
 
                         <section className="flex flex-col space-y-1.5 sm:space-y-2 md:space-y-3 w-full sm:w-auto">
                             <div className="text-base sm:text-lg md:text-xl font-bold mb-1 sm:mb-2 pb-2 border-b border-black">
                                 Support
                             </div>
-                            <Link href="/partners" className="text-sm sm:text-sm md:text-base text-black hover:text-gray-800 transition-colors py-2">Become a Partner</Link>
-                            <Link href="/volunteer" className="text-sm sm:text-sm md:text-base text-black hover:text-gray-800 transition-colors py-2">Become a Volunteer</Link>
+                            <Link href="/partners" className="text-sm sm:text-sm md:text-base text-black hover:text-gray-800 transition-colors">Become a Partner</Link>
+                            <Link href="/volunteer" className="text-sm sm:text-sm md:text-base text-black hover:text-gray-800 transition-colors">Become a Volunteer</Link>
                         </section>
 
-                        <section className="flex flex-col space-y-1.5 sm:space-y-2 md:space-y-3 w-full sm:w-auto">
+                        <section className="flex flex-col space-y-1.5 sm:space-y-2 md:space-y-3 w-full sm:w-auto md:ml-8 lg:ml-12">
                             <div className="text-base sm:text-lg md:text-xl font-bold mb-1 sm:mb-2 pb-2 border-b border-black">
                                 Legal
                             </div>
-                            <Link href="/cookie" className="text-xs sm:text-sm md:text-base text-black hover:text-gray-800 transition-colors py-2">Cookie Policy</Link>
-                            <Link href="/privacy" className="text-xs sm:text-sm md:text-base text-black hover:text-gray-800 transition-colors py-2">Privacy Policy</Link>
-                            <Link href="/terms" className="text-xs sm:text-sm md:text-base text-black hover:text-gray-800 transition-colors py-2">Terms of Service</Link>
+                            <Link href="/cookie" className="text-xs sm:text-sm md:text-base text-black hover:text-gray-800 transition-colors">Cookie Policy</Link>
+                            <Link href="/privacy" className="text-xs sm:text-sm md:text-base text-black hover:text-gray-800 transition-colors">Privacy Policy</Link>
+                            <Link href="/terms" className="text-xs sm:text-sm md:text-base text-black hover:text-gray-800 transition-colors">Terms of Service</Link>
                         </section>
 
                         <section className="flex flex-col space-y-1.5 sm:space-y-2 md:space-y-3 w-full sm:w-auto">
@@ -83,8 +83,8 @@ export default function Footer(){
                     </div>
                     </div>
                 </div>
-            </main>
-        </div>
+            </div>
+        </footer>
 
     )
 }

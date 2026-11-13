@@ -89,7 +89,7 @@ export default function ReadOurArticles() {
           >
             {articles.map((article, index) => (
               <div key={index} className="flex-shrink-0 w-80">
-                <Link href={article.link} className="group block">
+                <Link href={article.link} aria-label={`Read article: ${article.title}`} className="group block">
                   <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 ease-out h-full">
                     <div className="relative h-48 sm:h-56 overflow-hidden">
                       <Image
@@ -126,7 +126,7 @@ export default function ReadOurArticles() {
           {/* Desktop Grid */}
           <div className="hidden md:grid md:grid-cols-2 gap-6 sm:gap-8 max-w-7xl mx-auto">
             {/* Main Featured Article - Cancer Care in Kenya */}
-            <Link href={articles[0].link} className="group">
+            <Link href={articles[0].link} aria-label={`Read article: ${articles[0].title}`} className="group">
               <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 ease-out h-full">
                 <div className="relative aspect-[4/3] w-full overflow-hidden">
                   <Image
@@ -160,7 +160,7 @@ export default function ReadOurArticles() {
             {/* Stacked Articles on the Right */}
             <div className="flex flex-col gap-4 sm:gap-5">
               {articles.slice(1, 3).map((article, index) => (
-                <Link key={index} href={article.link} className="group">
+                <Link key={index} href={article.link} aria-label={`Read article: ${article.title}`} className="group">
                   <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 ease-out h-full">
                     <div className="relative h-40 sm:h-44 overflow-hidden">
                       <Image
