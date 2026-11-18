@@ -205,25 +205,6 @@ return (
 
             </div>
 
-            <Link
-                href="/cancer-care"
-                onClick={() => setIsOpen(false)}
-                className="group w-full mt-auto flex items-center gap-3 rounded-xl bg-white shadow-md overflow-hidden hover:shadow-lg transition-shadow self-start"
-            >
-                <div className="relative w-20 h-20 flex-shrink-0">
-                    <Image
-                        src="/Events we attend.webp"
-                        alt="Events"
-                        fill
-                        className="object-cover"
-                        sizes="80px"
-                    />
-                </div>
-                <div className="py-3 pr-3">
-                    <p className="text-base font-bold text-black">Upcoming Event</p>
-                    <p className="text-xs text-gray-600">Cancer awareness walks &amp; community events</p>
-                </div>
-            </Link>
             <svg aria-hidden="true" ref={menuBgSvgRef} className="absolute top-0 left-0 w-full h-full pointer-events-none z-[-1]" viewBox="0 0 100 2000" preserveAspectRatio="none">
                 <path ref={menuBgRef} id="menu-path" fill="#FFFFFF" d="M100,2000 L0,2000 L0,0 L100,0 Z"/>
             </svg>
