@@ -4,6 +4,11 @@ import { usePathname } from "next/navigation";
 import { TransitionRouter, useTransitionRouter as useTransitionRouterHook } from "next-transition-router";
 import gsap from "gsap";
 
+const TRANSITION_PATHS = ["/whatwedo", "/volunteer"];
+
+const shouldTransition = (from?: string, to?: string) =>
+  [from, to].some((p) => p !== undefined && TRANSITION_PATHS.includes(p));
+
 export default function TransitionProvider({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const transitionRouter = useTransitionRouterHook();
@@ -73,7 +78,11 @@ export default function TransitionProvider({ children }: { children: React.React
   return (
     <TransitionRouter auto
     
-    leave={(next) => {
+    leave={(next, from, to) => {
+  if (!shouldTransition(from, to)) {
+    next();
+    return;
+  }
   setIsTransitioning(true);
   const tl = gsap.timeline({ onComplete: next });
 
@@ -106,9 +115,8 @@ export default function TransitionProvider({ children }: { children: React.React
   return () => tl.kill();
   }}
 
-enter={(next) => {
-  if (pathname === "/") {
-    setIsTransitioning(false);
+enter={(next, from, to) => {
+  if (!shouldTransition(from, to ?? pathname)) {
     next();
     return;
   }
