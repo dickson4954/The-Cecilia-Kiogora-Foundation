@@ -1,78 +1,15 @@
 'use client';
 
-import { useState, useRef, useEffect } from 'react';
 import PageHero from './PageHero';
-import Image from'next/image';
+import Image from 'next/image';
 
 export default function Biography() {
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [isFullscreen, setIsFullscreen] = useState(false);
-  const [hasError, setHasError] = useState(false);
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  const handlePlay = async () => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    try {
-      setHasError(false);
-      await video.play();
-      setIsPlaying(true);
-    } catch (error) {
-      console.error('Error playing video:', error);
-      setHasError(true);
-    }
-  };
-
-  const handlePause = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    video.pause();
-    setIsPlaying(false);
-  };
-
-  const togglePlay = () => {
-    if (isPlaying) {
-      handlePause();
-    } else {
-      void handlePlay();
-    }
-  };
-
-  const handleFullscreen = async () => {
-    const container = containerRef.current;
-    if (!container) return;
-
-    try {
-      if (!document.fullscreenElement) {
-        await container.requestFullscreen();
-        setIsFullscreen(true);
-      } else {
-        await document.exitFullscreen();
-        setIsFullscreen(false);
-      }
-    } catch (error) {
-      console.error('Fullscreen error:', error);
-    }
-  };
-
-  useEffect(() => {
-    const handleFullscreenChange = () => {
-      setIsFullscreen(!!document.fullscreenElement);
-    };
-
-    document.addEventListener('fullscreenchange', handleFullscreenChange);
-    return () => {
-      document.removeEventListener('fullscreenchange', handleFullscreenChange);
-    };
-  }, []);
 
   return (
     <div style={{ backgroundColor: '#F8F4E8' }}>
       <PageHero
         title="Biography"
-        subtitle="In loving memory of Cecilia Kiogora - her legacy lives on"
+        subtitle="In loving memory of Rugoji Cecilia Ncekei - her legacy lives on"
         image="/Cecilia (Banner Landscape).webp"
         mobileImage="/Cecilia  mobile.webp"
       />
@@ -82,12 +19,12 @@ export default function Biography() {
           <div className="flex flex-col justify-center lg:order-first order-1">
             <div className="max-w-4xl">
               <p className="text-sm sm:text-base md:text-lg lg:text-xl text-black mb-4 sm:mb-6">
-                The inspiring story and lasting legacy of Cecilia Kiogora (1975-2025).
+                The inspiring story and lasting legacy of Rugoji Cecilia Ncekei (born 16 November 1969).
               </p>
               <div className="bg-white rounded-lg shadow-lg p-4 sm:p-6 md:p-8">
                 <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-black mb-3 sm:mb-4">In Loving Memory of Our Founder</h2>
                 <p className="text-sm sm:text-base text-gray-800 mb-4">
-                  Cecilia Kiogora was a passionate advocate for community development and social change. Her journey began with a simple vision: to create sustainable solutions for the challenges facing communities in Kenya and beyond.
+                  Rugoji Cecilia Ncekei was a passionate advocate for community development and social change. Her journey began with a simple vision: to create sustainable solutions for the challenges facing communities in Kenya and beyond.
                 </p>
                 <p className="text-sm sm:text-base text-gray-800 mb-4">
                   Though she is no longer with us, her legacy lives on through the foundation she established. She was married to <a href="https://kise.ac.ke/norman-kiogora/" target="_blank" rel="noopener noreferrer" className="font-semibold text-blue-600 hover:text-blue-800 hover:underline">Norman Kiogora</a>, and together they were blessed with three children: Tim Kiogora, Mark Kiogora, and Gloria Kiogora. Her family continues to honor her memory by carrying forward her vision.
@@ -104,7 +41,7 @@ export default function Biography() {
               <div className="relative bg-gradient-to-br from-gray-100 to-gray-200 rounded-tl-[3rem] rounded-br-[3rem] rounded-tr-[1rem] rounded-bl-[1rem] overflow-hidden shadow-2xl">
                 <Image
                   src="/cosmos 2.webp"
-                  alt="Cecilia Kiogora"
+                  alt="Rugoji Cecilia Ncekei"
                   width={500}
                   height={600}
                   className="w-full h-full object-cover"
@@ -189,7 +126,7 @@ export default function Biography() {
 
         <div className="mt-12 px-4">
           <div className="flex flex-col items-center">
-            <div className="relative w-full max-w-2xl">
+            <div className="relative w-full max-w-2xl md:max-w-lg">
               <div className="relative bg-gradient-to-br from-gray-100 to-gray-200 rounded-tl-[3rem] rounded-br-[3rem] rounded-tr-[1rem] rounded-bl-[1rem] overflow-hidden shadow-2xl">
                 <Image
                   src="/Kiogora and Cecilia.webp"
@@ -215,80 +152,6 @@ export default function Biography() {
           </div>
         </div>
 
-        <div className="flex justify-center mt-16 px-4">
-          <div
-            ref={containerRef}
-            className="relative w-full max-w-2xl aspect-video bg-black rounded-xl overflow-hidden shadow-lg group"
-          >
-            <video
-              ref={videoRef}
-              className="w-full h-full object-cover"
-              poster="/cosmos 2.webp"
-              playsInline
-              preload="metadata"
-              onPlay={() => setIsPlaying(true)}
-              onPause={() => setIsPlaying(false)}
-              onEnded={() => setIsPlaying(false)}
-              onError={() => {
-                console.error('Video failed to load');
-                setHasError(true);
-              }}
-            >
-              <source src="/biography.mp4" type="video/mp4" />
-              Your browser does not support the video tag.
-            </video>
-
-            {!isPlaying && (
-              <button
-                type="button"
-                onClick={() => void handlePlay()}
-                className="absolute inset-0 flex items-center justify-center bg-black/35 hover:bg-black/45 transition-colors"
-                aria-label="Play video"
-              >
-                <div className="text-center">
-                  <div className="w-16 h-16 sm:w-20 sm:h-20 bg-black rounded-full flex items-center justify-center mx-auto mb-3 hover:bg-gray-800 transition-colors">
-                    <svg aria-hidden="true" className="w-8 h-8 sm:w-10 sm:h-10 text-white ml-1" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M8 5v14l11-7z" />
-                    </svg>
-                  </div>
-                  <p className="text-sm sm:text-base text-white">
-                    {hasError ? 'Video unavailable — try again' : 'Click to play video'}
-                  </p>
-                </div>
-              </button>
-            )}
-
-            {isPlaying && (
-              <div className="absolute inset-x-0 bottom-0 opacity-0 group-hover:opacity-100 transition-opacity bg-gradient-to-t from-black/70 to-transparent p-3 flex items-center justify-between">
-                <button
-                  type="button"
-                  onClick={togglePlay}
-                  className="w-10 h-10 rounded-full bg-black/70 flex items-center justify-center hover:bg-black/90 transition-colors"
-                  aria-label="Pause video"
-                >
-                  <svg aria-hidden="true" className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
-                  </svg>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => void handleFullscreen()}
-                  className="w-10 h-10 rounded-full bg-black/70 flex items-center justify-center hover:bg-black/90 transition-colors"
-                  aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
-                >
-                  <svg aria-hidden="true" className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
-                    {isFullscreen ? (
-                      <path d="M5 16h3v3h2v-5H5v2zm3-8H5v2h5V5H8v3zm6 11h2v-3h3v-2h-5v5zm2-11V5h-2v5h5V8h-3z" />
-                    ) : (
-                      <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z" />
-                    )}
-                  </svg>
-                </button>
-              </div>
-            )}
-          </div>
-        </div>
       </div>
     </div>
   );
