@@ -96,7 +96,7 @@ export default function EducationInitiativeArticle() {
             <div className="p-6 rounded-lg" style={{ backgroundColor: '#C85A32' }}>
               <h3 className="text-xl font-bold text-white mb-2">Students Supported</h3>
               <p className="text-4xl font-bold text-white mb-2">{studentCount}+</p>
-              <p className="text-white">Children receiving educational support across rural Kenya</p>
+              <p className="text-white">From primary school supplies to university sponsorships</p>
             </div>
           </div>
         </div>
@@ -112,7 +112,7 @@ export default function EducationInitiativeArticle() {
                 <strong>Location:</strong> Limuru, Githunguri, and Ruiru rural schools
               </p>
               <p className="text-gray-600">
-                The foundation identified 5 primary schools in rural Kiambu County that lacked basic learning materials. We provided textbooks, exercise books, pens, mathematical sets, and school bags to 150 students from low-income families. The foundation also renovated dilapidated classrooms and installed proper lighting to improve the learning environment.
+                We identified 5 primary schools in rural Kiambu County that lacked basic learning materials, providing textbooks, exercise books, pens, mathematical sets, and school bags to 150 students from low-income families. We also renovated dilapidated classrooms and installed proper lighting to improve the learning environment.
               </p>
               <div className="mt-3 p-3 rounded" style={{ backgroundColor: '#0F8E4B' }}>
                 <p className="text-sm text-white">
@@ -127,7 +127,7 @@ export default function EducationInitiativeArticle() {
                 <strong>Location:</strong> Machakos Town and surrounding rural areas
               </p>
               <p className="text-gray-600">
-                In partnership with local secondary schools, the foundation established a scholarship program for high-performing students from financially disadvantaged backgrounds. We covered school fees, examination fees, and provided monthly stipends for personal expenses. The program also included mentorship sessions to guide students through their academic journey.
+                In partnership with local secondary schools, we established a scholarship program for high-performing students from financially disadvantaged backgrounds, covering school fees, examination fees, and monthly stipends for personal expenses, with mentorship sessions to guide students through their academic journey.
               </p>
               <div className="mt-3 p-3 rounded" style={{ backgroundColor: '#0F8E4B' }}>
                 <p className="text-sm text-white">
@@ -142,7 +142,7 @@ export default function EducationInitiativeArticle() {
                 <strong>Location:</strong> Technical training institutes in Nairobi and Kiambu
               </p>
               <p className="text-gray-600">
-                For youth who may not pursue traditional academic paths, the foundation partnered with technical training institutes to sponsor vocational courses. We supported youth in areas such as carpentry, tailoring, electrical installation, and hospitality. The program included practical skills training and business development support for graduates.
+                For youth who may not pursue traditional academic paths, we partnered with technical training institutes to sponsor vocational courses in areas such as carpentry, tailoring, electrical installation, and hospitality, with practical skills training and business development support for graduates.
               </p>
               <div className="mt-3 p-3 rounded" style={{ backgroundColor: '#0F8E4B' }}>
                 <p className="text-sm text-white">
@@ -157,11 +157,11 @@ export default function EducationInitiativeArticle() {
                 <strong>Location:</strong> Various schools across Kenya
               </p>
               <p className="text-gray-600">
-                We have directly supported 5+ students by paying their school fees and securing admission to schools for them. These students, who were unable to continue their education due to financial constraints, are now attending school regularly. The foundation covers their tuition, examination fees, and provides essential learning materials to ensure they can focus on their studies without financial burden.
+                We have directly supported 5+ students by paying their school fees and securing their admission, so children who could not continue due to financial constraints now attend school regularly with tuition, examination fees, and learning materials covered.
               </p>
               <div className="mt-3 p-3 rounded" style={{ backgroundColor: '#0F8E4B' }}>
                 <p className="text-sm text-white">
-                  <strong>Impact:</strong> Successfully enrolled 5+ students in school, with full fee payment and ongoing support. These students are now progressing well in their studies and have a clear path to completing their education.
+                  <strong>Impact:</strong> Successfully enrolled 5+ students in school with fees fully covered and ongoing support. These students are now progressing well in their studies and have a clear path to completing their education.
                 </p>
               </div>
             </div>

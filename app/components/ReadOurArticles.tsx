@@ -19,14 +19,14 @@ export default function ReadOurArticles() {
     },
     {
       title: 'Community Outreach Program',
-      description: 'Engaging with local communities to provide essential support and resources for sustainable development.',
+      description: 'Delivering food packages, hygiene supplies, and mentorship programs to families across Nairobi\'s informal settlements and Kiambu County.',
       location: 'Nairobi, Kenya',
       image: '/image.webp',
       link: '/community-outreach'
     },
     {
       title: 'Education Initiative',
-      description: 'Supporting educational programs for underprivileged children in rural areas to build brighter futures.',
+      description: 'Paying school fees, supplying learning materials, and mentoring students so children in rural Kenya can stay in school.',
       location: 'Kiambu County, Kenya',
       image: '/image.webp',
       link: '/education-initiative'

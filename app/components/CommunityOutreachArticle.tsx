@@ -104,20 +104,20 @@ export default function CommunityOutreachArticle() {
           <h2 className="text-2xl md:text-3xl font-bold text-black mb-6">Our Community Impact</h2>
           
           <p className="text-gray-700 mb-6">
-            The Cecilia Kiogora Foundation has established a strong presence in communities across Kenya, particularly in Nairobi and surrounding counties. Our community outreach programs focus on addressing immediate needs while building long-term capacity for sustainable development.
+            We have established a strong presence in communities across Kenya, particularly in Nairobi and surrounding counties. Our outreach programs focus on meeting immediate needs while building lasting community capacity.
           </p>
 
           <div className="grid md:grid-cols-2 gap-6 mb-6">
             <div className="p-6 rounded-lg" style={{ backgroundColor: '#A3B899' }}>
               <h3 className="text-xl font-bold text-black mb-2">Communities Reached</h3>
               <p className="text-4xl font-bold text-black mb-2">{communitiesCount}+</p>
-              <p className="text-black italic">Different communities across Nairobi and Kiambu counties</p>
+              <p className="text-black italic">From Kibera and Mathare to Limuru and Ruiru</p>
             </div>
 
             <div className="p-6 rounded-lg" style={{ backgroundColor: '#A3B899' }}>
               <h3 className="text-xl font-bold text-black mb-2">Families Supported</h3>
               <p className="text-4xl font-bold text-black mb-2">{familiesCount}+</p>
-              <p className="text-black italic">Families directly supported by our outreach programs</p>
+              <p className="text-black italic">Food aid, health support, and education delivered directly to homes</p>
             </div>
           </div>
         </div>
@@ -133,7 +133,7 @@ export default function CommunityOutreachArticle() {
                 <strong>Location:</strong> Kibera, Mathare, and Korogocho slums
               </p>
               <p className="text-gray-600">
-                The foundation provided food packages, hygiene supplies, and educational materials to over 200 families living in informal settlements. We partnered with local community leaders to identify the most vulnerable households, including elderly residents, single mothers, and families with disabled members.
+                We provided food packages, hygiene supplies, and educational materials to over 200 families living in informal settlements, working with local community leaders to identify the most vulnerable households, including elderly residents, single mothers, and families with disabled members.
               </p>
               <div className="mt-3 p-3 rounded" style={{ backgroundColor: '#0F8E4B' }}>
                 <p className="text-sm text-white">
@@ -148,7 +148,7 @@ export default function CommunityOutreachArticle() {
                 <strong>Location:</strong> Limuru, Githunguri, and Ruiru areas
               </p>
               <p className="text-gray-600">
-                In rural communities, the foundation focused on agricultural support and sustainable farming initiatives. We provided seeds, farming tools, and training to smallholder farmers, helping them improve crop yields and establish sustainable food sources for their families.
+                In rural communities, we focused on agricultural support and sustainable farming, providing seeds, farming tools, and training to smallholder farmers so they could improve crop yields and build sustainable food sources for their families.
               </p>
               <div className="mt-3 p-3 rounded" style={{ backgroundColor: '#0F8E4B' }}>
                 <p className="text-sm text-white">
@@ -163,7 +163,7 @@ export default function CommunityOutreachArticle() {
                 <strong>Location:</strong> Various community centers in Nairobi
               </p>
               <p className="text-gray-600">
-                The foundation organized youth mentorship programs, vocational training workshops, and entrepreneurship sessions. We connected young people with mentors from various professions and provided starter kits for those interested in small businesses.
+                We organized youth mentorship programs, vocational training workshops, and entrepreneurship sessions, connecting young people with mentors from various professions and providing starter kits for those interested in small businesses.
               </p>
               <div className="mt-3 p-3 rounded" style={{ backgroundColor: '#0F8E4B' }}>
                 <p className="text-sm text-white">
@@ -178,7 +178,7 @@ export default function CommunityOutreachArticle() {
                 <strong>Location:</strong> Senior centers and homes across Nairobi
               </p>
               <p className="text-gray-600">
-                Recognizing the vulnerability of elderly community members, the foundation established regular visitation programs, provided nutritional supplements, and arranged medical checkups for isolated seniors. We also organized social activities to reduce loneliness among elderly residents.
+                Recognizing the vulnerability of elderly community members, we established regular visitation programs, provided nutritional supplements, and arranged medical checkups for isolated seniors, along with social activities to reduce loneliness among elderly residents.
               </p>
               <div className="mt-3 p-3 rounded" style={{ backgroundColor: '#0F8E4B' }}>
                 <p className="text-sm text-white">

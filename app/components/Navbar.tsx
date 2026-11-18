@@ -33,6 +33,7 @@ export default function Navbar({ isOpen, setIsOpen }: NavbarProps){
                 <Link href="/" className="text-sm lg:text-base font-medium text-black hover:opacity-70 transition-opacity px-2">Home</Link>
                 <Link href="/aboutus" className="text-sm lg:text-base font-medium text-black hover:opacity-70 transition-opacity px-2">About us</Link>
                 <Link href="/biography" className="text-sm lg:text-base font-medium text-black hover:opacity-70 transition-opacity px-2">Biography</Link>
+                <Link href="/contact" className="text-sm lg:text-base font-medium text-black hover:opacity-70 transition-opacity px-2">Contact</Link>
                 <Link href="/whatwedo" className="text-sm lg:text-base font-medium text-black hover:opacity-70 transition-opacity px-2">What we do</Link>
             </nav>
         )}
