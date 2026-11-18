@@ -9,6 +9,7 @@ interface NavbarProps {
 }
 
 export default function Navbar({ isOpen, setIsOpen }: NavbarProps){
+
     return(
     <header className="fixed top-0 left-0 right-0 flex items-center justify-between px-2 sm:px-4 md:px-6 py-2 sm:py-3 md:py-4 z-[150] bg-transparent">
       
@@ -27,6 +28,15 @@ export default function Navbar({ isOpen, setIsOpen }: NavbarProps){
         )}
 
        
+        {!isOpen && (
+            <nav className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 hidden md:flex items-center gap-2 bg-white rounded-full px-4 py-2 shadow-md">
+                <Link href="/" className="text-sm lg:text-base font-medium text-black hover:opacity-70 transition-opacity px-2">Home</Link>
+                <Link href="/aboutus" className="text-sm lg:text-base font-medium text-black hover:opacity-70 transition-opacity px-2">About us</Link>
+                <Link href="/biography" className="text-sm lg:text-base font-medium text-black hover:opacity-70 transition-opacity px-2">Biography</Link>
+                <Link href="/whatwedo" className="text-sm lg:text-base font-medium text-black hover:opacity-70 transition-opacity px-2">What we do</Link>
+            </nav>
+        )}
+
         <div className="flex items-center gap-2 sm:gap-3 ml-auto">
             {!isOpen && (
                 <Link 
