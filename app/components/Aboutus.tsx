@@ -1,5 +1,6 @@
 import PageHero from './PageHero';
 import Image from'next/image';
+import Link from 'next/link';
 
 export default function Aboutus() {
 
@@ -196,11 +197,11 @@ export default function Aboutus() {
 
             </p>
 
-            <button className="bg-black text-white px-8 sm:px-10 md:px-12 py-3 sm:py-4 rounded-full text-base sm:text-lg font-semibold hover:bg-gray-800 transition-colors duration-300">
+            <Link href="/contact" className="inline-block bg-black text-white px-8 sm:px-10 md:px-12 py-3 sm:py-4 rounded-full text-base sm:text-lg font-semibold hover:bg-gray-800 transition-colors duration-300">
 
               Get Involved
 
-            </button>
+            </Link>
 
           </div>
 
