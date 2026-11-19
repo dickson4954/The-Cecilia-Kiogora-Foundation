@@ -95,7 +95,7 @@ export default function FoundationSection() {
 
   return (
     <section
-      className="relative w-full min-h-[40vh] md:min-h-screen py-8 md:py-12 lg:py-16 z-10"
+      className="relative w-full min-h-[40vh] md:min-h-screen py-8 md:py-6 lg:py-16 z-10"
       style={{ backgroundColor: '#0B5A36' }}
       aria-label="Foundation section"
     >
