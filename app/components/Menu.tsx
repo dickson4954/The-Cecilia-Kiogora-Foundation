@@ -160,7 +160,8 @@ export default function Menu({ isOpen, setIsOpen }: MenuProps) {
       ref={menuRef}
       aria-hidden={!isOpen}
       inert={!isOpen}
-      className="fixed inset-0 z-[200] invisible overflow-y-auto bg-[#F7F4EC] text-[#183C32]"
+      data-lenis-prevent
+      className="mobile-menu-scroll fixed inset-0 z-[200] invisible overflow-x-hidden overflow-y-auto overscroll-y-contain bg-[#F7F4EC] text-[#183C32] [touch-action:pan-y] [-webkit-overflow-scrolling:touch]"
     >
       <div
         ref={contentRef}
