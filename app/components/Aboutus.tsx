@@ -1,12 +1,32 @@
-import PageHero from './PageHero';
-import Image from'next/image';
+
+import Image from 'next/image';
 import Link from 'next/link';
+import PageHero from './PageHero';
+
+const values = [
+  {
+    number: '01',
+    title: 'Education',
+    description:
+      'Enabling access to education and mentorship for children, especially from needy or marginalized communities.',
+  },
+  {
+    number: '02',
+    title: 'Healthcare',
+    description:
+      'Promoting health through awareness, screenings, and treatment support.',
+  },
+  {
+    number: '03',
+    title: 'Faith & Community',
+    description:
+      'Supporting faith communities to expand their outreach and social impact.',
+  },
+];
 
 export default function Aboutus() {
-
   return (
-
-    <div style={{ backgroundColor: '#F8F4E8' }}>
+    <main className="overflow-hidden bg-[#F8F4E8] text-[#183C32]">
 
       <PageHero
         title="About Us"
@@ -15,204 +35,228 @@ export default function Aboutus() {
         mobileImage="/About us.webp"
       />
 
-      <div className="container mx-auto px-4 sm:px-6 md:px-8 py-8 sm:py-12 md:py-16 lg:py-20">
+      {/* Founder story */}
+      <section className="relative px-5 py-20 sm:px-8 sm:py-28 lg:py-36">
+        <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-24">
 
-      {/* Founder Letter Section */}
-
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 mt-8 sm:mt-12">
-
-        {/* Left Side - Quote and Text */}
-
-        <div className="flex flex-col justify-center lg:order-first order-1">
-
-          <div className="mb-6 sm:mb-8">
-
-            
-
-            <blockquote className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-black leading-tight mb-6 sm:mb-8">
-
-              &quot;We didn&apos;t start this to build another brand.&quot;
-
-            </blockquote>
-
-            <p className="text-base sm:text-lg md:text-xl text-gray-800 leading-relaxed mb-6 sm:mb-8">
-
-              We started this foundation with a simple belief: that every person deserves access to quality education, healthcare, and the opportunity to build a better life. Our work is driven by the communities we serve, and we are committed to creating lasting, sustainable change that empowers individuals and transforms lives.
-            </p>
-          </div>
-        </div>
-        {/* Right Side - Image Card */}
-
-        <div className="flex flex-col items-center justify-center lg:order-last order-2">
-
-          <div className="relative w-full max-w-md">
-
-            {/* Main Card with Irregular Shape */}
-
-            <div className="relative bg-gradient-to-br from-gray-100 to-gray-200 rounded-tl-[3rem] rounded-br-[3rem] rounded-tr-[1rem] rounded-bl-[1rem] overflow-hidden shadow-2xl">
-
-              {/* Founder Image */}
-
-              <Image
-
-                src="/image.svg"
-
-                alt="Cecilia Kiogora"
-
-                width={100}
-                height={200}
-                className="w-full h-full object-contain"
-
-              />
-
+          <div className="order-2 lg:order-1">
+            <div className="mb-8 flex items-center gap-4">
+              <span className="h-px w-12 bg-[#A88957]" />
+              <span className="text-xs font-semibold uppercase tracking-[0.28em] text-[#A88957]">
+                Our story & purpose
+              </span>
             </div>
 
-          </div>
-
-          
-
-          {/* Founder Info */}
-
-          <div className="mt-6 text-center">
-
-            <h3 className="text-lg sm:text-xl font-bold text-black">
-
-              Cecilia Kiogora
-
-            </h3>
-
-            <p className="text-sm sm:text-base text-gray-600">
-
-              Founder of The Cecilia Kiogora Foundation
-
-            </p>
-
-          </div>
-
-        </div>
-
-      </div>
-
-      
-
-      {/* Mission and Vision Cards */}
-
-      <div className="max-w-4xl mt-12 sm:mt-16">
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-18">
-
-          <div className="bg-white rounded-tl-[3rem] rounded-br-[3rem] rounded-tr-[1rem] rounded-bl-[1rem] shadow-lg overflow-hidden">
-
-            <div className="relative h-48 sm:h-56 overflow-hidden">
-
-              <Image
-
-                src="/Our mission.webp"
-
-                alt="Our Mission"
-
-                width={400}
-                height={250}
-                className="w-full h-full object-cover"
-
-              />
-
-            </div>
-
-            <div className="p-4 sm:p-6">
-
-              <h3 className="text-lg sm:text-xl font-bold text-black mb-3 sm:mb-4">Our Mission</h3>
-
-              <p className="text-sm sm:text-base text-gray-800">
-
-                To honor Cecilia&#39;s legacy by:
-                <br /><br />
-                1. Enabling access to education and mentorship for children, especially from needy or marginalized communities.
-                <br /><br />
-                2. Promoting health through awareness, screenings, and treatment support.
-                <br /><br />
-                3. Supporting faith communities to expand their outreach and social impact.
-
-              </p>
-
-            </div>
-
-          </div>
-
-          <div className="bg-white rounded-tl-[3rem] rounded-br-[3rem] rounded-tr-[1rem] rounded-bl-[1rem] shadow-lg overflow-hidden">
-
-            <div className="relative h-48 sm:h-56 overflow-hidden">
-
-              <Image
-
-                src="/Our Vision.webp"
-
-                alt="Our Vision"
-
-                width={400}
-                height={250}
-                className="w-full h-full object-cover"
-
-              />
-
-            </div>
-
-            <div className="p-4 sm:p-6">
-
-              <h3 className="text-lg sm:text-xl font-bold text-black mb-3 sm:mb-4">Our Vision</h3>
-
-              <p className="text-sm sm:text-base text-gray-800">
-
-                A society where women, children, and communities are empowered through health, education, and faith, living with dignity, hope, and opportunity.
-
-              </p>
-
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-
-      
-
-      {/* Outro Section */}
-
-      <div className="mt-16 sm:mt-20 lg:mt-24">
-
-        <div className="bg-white rounded-tl-[3rem] rounded-br-[3rem] rounded-tr-[1rem] rounded-bl-[1rem] shadow-lg overflow-hidden">
-
-          <div className="p-8 sm:p-12 md:p-16 text-center">
-
-            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-black mb-4 sm:mb-6">
-
-              Join Our Journey
-
+            <h2 className="max-w-2xl font-serif text-4xl font-medium leading-[1.15] tracking-tight sm:text-5xl lg:text-6xl">
+              We didn&apos;t start this to build another brand.
+              <span className="text-[#A88957]"> We started it to make a difference.</span>
             </h2>
 
-            <p className="text-base sm:text-lg md:text-xl text-gray-800 max-w-3xl mx-auto mb-8 sm:mb-10">
+            <div className="my-9 h-px w-20 bg-[#A88957]/70" />
 
-              Together, we can create lasting change. Your support helps us continue our mission to empower communities and transform lives through education, healthcare, and sustainable development.
-
+            <p className="max-w-xl text-base leading-8 text-[#4E5A51] sm:text-lg">
+              We started this foundation with a simple belief: that every
+              person deserves access to quality education, healthcare, and
+              the opportunity to build a better life. Our work is driven by
+              the communities we serve, and we are committed to creating
+              lasting, sustainable change that empowers individuals and
+              transforms lives.
             </p>
 
-            <Link href="/contact" className="inline-block bg-black text-white px-8 sm:px-10 md:px-12 py-3 sm:py-4 rounded-full text-base sm:text-lg font-semibold hover:bg-gray-800 transition-colors duration-300">
+            <div className="mt-10 flex items-center gap-4">
+              <span className="h-12 w-px bg-[#A88957]" />
+              <div>
+                <p className="font-serif text-xl italic text-[#183C32]">
+                  A legacy of purpose. A future of possibility.
+                </p>
+                <p className="mt-1 text-xs uppercase tracking-[0.18em] text-[#8A806E]">
+                  The Cecilia Kiogora Foundation
+                </p>
+              </div>
+            </div>
+          </div>
 
-              Get Involved
+          <div className="order-1 lg:order-2">
+            <div className="relative mx-auto max-w-[490px]">
+              <div className="absolute -right-3 -top-3 h-full w-full rounded-tl-[150px] rounded-br-[150px] border border-[#A88957]/60 sm:-right-5 sm:-top-5" />
 
-            </Link>
+              <div className="relative overflow-hidden rounded-tl-[150px] rounded-br-[150px] bg-[#E8E1D2]">
+                <Image
+  src="/Cecilia Kiogora Potrait.jpg"
+  alt="Portrait of Cecilia Kiogora, founder of The Cecilia Kiogora Foundation"
+  width={600}
+  height={760}
+  priority
+  sizes="(max-width: 1024px) 90vw, 490px"
+  className="h-[460px] w-full object-cover object-center sm:h-[580px]"
+/>
+              </div>
 
+              <div className="absolute -bottom-7 left-5 right-5 border border-[#A88957]/30 bg-[#F8F4E8] px-5 py-5 shadow-lg sm:left-10 sm:right-10">
+                <p className="font-serif text-xl font-medium">
+                  Cecilia Kiogora
+                </p>
+                <p className="mt-1 text-xs uppercase tracking-[0.16em] text-[#8A806E]">
+                  Founder of The Cecilia Kiogora Foundation
+                </p>
+              </div>
+            </div>
           </div>
 
         </div>
+      </section>
 
-      </div>
+      {/* Mission and vision */}
+      <section className="bg-[#EFEADD] px-5 py-20 sm:px-8 sm:py-28">
+        <div className="mx-auto max-w-7xl">
 
-    </div>
+          <div className="mb-14 max-w-2xl">
+            <div className="mb-6 flex items-center gap-4">
+              <span className="h-px w-12 bg-[#A88957]" />
+              <span className="text-xs font-semibold uppercase tracking-[0.28em] text-[#A88957]">
+                What guides us
+              </span>
+            </div>
 
-    </div>
+            <h2 className="font-serif text-4xl leading-tight sm:text-5xl lg:text-6xl">
+              Rooted in purpose.
+              <span className="block italic text-[#A88957]">
+                Guided by possibility.
+              </span>
+            </h2>
 
+            <p className="mt-6 max-w-xl text-base leading-8 text-[#596057]">
+              Our mission and vision shape every step we take and every
+              community we serve.
+            </p>
+          </div>
+
+          <div className="grid gap-7 lg:grid-cols-2 lg:gap-10">
+
+            {/* Mission */}
+            <article className="group overflow-hidden bg-[#F8F4E8]">
+              <div className="relative h-[260px] overflow-hidden sm:h-[340px]">
+                <Image
+                  src="/Our mission.webp"
+                  alt="Our Mission"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-[#183C32]/10" />
+                <span className="absolute bottom-5 left-6 text-xs font-semibold uppercase tracking-[0.25em] text-white">
+                  01 — Our purpose
+                </span>
+              </div>
+
+              <div className="p-7 sm:p-10">
+                <h3 className="font-serif text-3xl sm:text-4xl">
+                  Our Mission
+                </h3>
+
+                <p className="mt-5 text-sm leading-7 text-[#596057] sm:text-base">
+                  To honor Cecilia&apos;s legacy by:
+                </p>
+
+                <div className="mt-7 space-y-6">
+                  {values.map((value) => (
+                    <div
+                      key={value.number}
+                      className="flex gap-5 border-t border-[#D8CFBD] pt-5"
+                    >
+                      <span className="pt-1 text-sm tracking-widest text-[#A88957]">
+                        {value.number}
+                      </span>
+                      <div>
+                        <h4 className="font-semibold text-[#183C32]">
+                          {value.title}
+                        </h4>
+                        <p className="mt-2 text-sm leading-7 text-[#596057]">
+                          {value.description}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </article>
+
+            {/* Vision */}
+            <article className="group overflow-hidden bg-[#F8F4E8]">
+              <div className="relative h-[260px] overflow-hidden sm:h-[340px]">
+                <Image
+                  src="/Our Vision.webp"
+                  alt="Our Vision"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-[#183C32]/10" />
+                <span className="absolute bottom-5 left-6 text-xs font-semibold uppercase tracking-[0.25em] text-white">
+                  02 — Our aspiration
+                </span>
+              </div>
+
+              <div className="flex min-h-[420px] flex-col justify-between p-7 sm:p-10">
+                <div>
+                  <h3 className="font-serif text-3xl sm:text-4xl">
+                    Our Vision
+                  </h3>
+
+                  <p className="mt-8 max-w-lg font-serif text-2xl leading-relaxed text-[#183C32] sm:text-3xl">
+                    A society where women, children, and communities are
+                    empowered through health, education, and faith, living
+                    with dignity, hope, and opportunity.
+                  </p>
+                </div>
+
+                <div className="mt-12 flex items-center gap-4">
+                  <span className="h-px w-12 bg-[#A88957]" />
+                  <span className="text-xs uppercase tracking-[0.2em] text-[#8A806E]">
+                    Dignity · Hope · Opportunity
+                  </span>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      {/* Closing invitation */}
+      <section className="px-5 py-20 sm:px-8 sm:py-28 lg:py-32">
+        <div className="relative mx-auto max-w-7xl overflow-hidden bg-[#183C32] px-7 py-16 text-center sm:px-14 sm:py-24 lg:px-24">
+
+          <div className="pointer-events-none absolute -right-24 -top-32 h-80 w-80 rounded-full border border-[#D2AD70]/20" />
+          <div className="pointer-events-none absolute -bottom-40 -left-20 h-96 w-96 rounded-full border border-[#D2AD70]/20" />
+
+          <div className="relative mx-auto max-w-3xl">
+            <span className="text-xs font-semibold uppercase tracking-[0.3em] text-[#D2AD70]">
+              Be part of the story
+            </span>
+
+            <h2 className="mt-7 font-serif text-4xl leading-tight text-[#F8F4E8] sm:text-5xl lg:text-6xl">
+              Meaningful change begins when we come together.
+            </h2>
+
+            <p className="mx-auto mt-7 max-w-2xl text-base leading-8 text-[#E2E5DB]/80 sm:text-lg">
+              Together, we can create lasting change. Your support helps us
+              continue our mission to empower communities and transform
+              lives through education, healthcare, and sustainable
+              development.
+            </p>
+
+            <Link
+              href="/contact"
+              className="mt-10 inline-flex items-center justify-center gap-4 border border-[#D2AD70] bg-[#D2AD70] px-9 py-4 text-sm font-semibold uppercase tracking-[0.15em] text-[#183C32] transition-all duration-300 hover:bg-transparent hover:text-[#F8F4E8]"
+            >
+              Get Involved
+              <span aria-hidden="true">↗</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+    </main>
   );
-
 }

@@ -1,215 +1,357 @@
+
 'use client';
 
 import { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { SplitText } from 'gsap/SplitText';
 import Image from 'next/image';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import gsap from 'gsap';
 
 interface MenuProps {
-    isOpen: boolean;
-    setIsOpen: (isOpen: boolean) => void;
+  isOpen: boolean;
+  setIsOpen: (isOpen: boolean) => void;
 }
 
-gsap.registerPlugin(SplitText);
-export default function Menu({ isOpen, setIsOpen }: MenuProps){
+const navigation = [
+  { label: 'Home', href: '/' },
+  { label: 'About us', href: '/aboutus' },
+  { label: 'Biography', href: '/biography' },
+  { label: 'What we do', href: '/whatwedo' },
+  { label: 'Our team', href: '/ourteam' },
+  { label: 'Contact', href: '/contact' },
+];
 
-    const menuRef = useRef<HTMLDivElement>(null);
-    const logoRef = useRef<HTMLDivElement>(null);
-    const navRef = useRef<HTMLDivElement>(null);
-    const menuBgRef = useRef<SVGPathElement>(null);
-    const menuBgSvgRef = useRef<SVGSVGElement>(null);
-    const menuInfoItemsRef = useRef<HTMLDivElement>(null);
-    const isMounted = useRef(false);
+export default function Menu({ isOpen, setIsOpen }: MenuProps) {
+  const pathname = usePathname();
 
-    useEffect(() => {
-        const root = document.documentElement;
-        if (isOpen) {
-            root.classList.add('menu-lock');
-        } else {
-            root.classList.remove('menu-lock');
-        }
+  const menuRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const linksRef = useRef<HTMLDivElement>(null);
+  const infoRef = useRef<HTMLDivElement>(null);
+  const timelineRef = useRef<gsap.core.Timeline | null>(null);
+  const mountedRef = useRef(false);
 
-        return () => {
-            root.classList.remove('menu-lock');
-        };
-    }, [isOpen]);
+  useEffect(() => {
+    const root = document.documentElement;
 
-    useEffect(() => {
-        // Skip animation on initial mount
-        if (!isMounted.current) {
-            isMounted.current = true;
-            return;
-        }
-        
-        if (isOpen) {
-            if (menuBgSvgRef.current) {
-                const svgWidth = menuBgSvgRef.current.viewBox.baseVal.width;
-                const svgHeight = menuBgSvgRef.current.viewBox.baseVal.height;
-                const svgCenterX = svgWidth / 2;
+    if (isOpen) {
+      root.classList.add('menu-lock');
+    } else {
+      root.classList.remove('menu-lock');
+    }
 
-                const OPEN_HIDDEN = `M${svgWidth},0 Q${svgCenterX},0 0,0 L0,0 Q${svgCenterX},0 ${svgWidth},0 Z`;
-                const OPEN_BULGE = `M${svgWidth},1000 Q${svgCenterX},1500 0,1000 L0,0 Q${svgCenterX},0 ${svgWidth},0 Z`;
-                const OPEN_FULL = `M${svgWidth},${svgHeight} Q${svgCenterX},${svgHeight} 0,${svgHeight} L0,0 Q${svgCenterX},0 ${svgWidth},0 Z`;
+    return () => root.classList.remove('menu-lock');
+  }, [isOpen]);
 
-                const menuBg = menuBgRef.current;
-                const menuInfoItems = menuInfoItemsRef.current;
-                const menuLinks = navRef.current ? Array.from(navRef.current.querySelectorAll('a')) : [];
+  useEffect(() => {
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && isOpen) {
+        setIsOpen(false);
+      }
+    };
 
-                gsap.set(menuBg, { attr: { d: OPEN_HIDDEN } });
+    window.addEventListener('keydown', handleEscape);
 
-                const splits: SplitText[] = [];
-                menuLinks.forEach((link) => {
-                    const split = new SplitText(link, { type: 'chars', charsClass: 'char' });
-                    splits.push(split);
-                    gsap.set(split.chars, { opacity: 0, x: '750%' });
-                });
+    return () => window.removeEventListener('keydown', handleEscape);
+  }, [isOpen, setIsOpen]);
 
-                if (menuInfoItems) {
-                    gsap.set(menuInfoItems, { opacity: 0, y: 100 });
-                }
+  useEffect(() => {
+    const menu = menuRef.current;
+    const content = contentRef.current;
+    const links = linksRef.current;
+    const info = infoRef.current;
 
-                const tl = gsap.timeline();
+    if (!menu || !content || !links || !info) return;
 
-                tl.to(menuBg, {
-                    duration: 1,
-                    attr: { d: OPEN_BULGE },
-                    ease: "power4.in",
-                }).to(menuBg, { duration: 1, attr: { d: OPEN_FULL }, ease: "power4.out" })
-                .to(logoRef.current, { duration: 0.5, opacity: 1, ease: "none" }, "-=1.5")
-                .to(navRef.current, { duration: 0.5, opacity: 1, ease: "none" }, "-=1.5");
+    const items = Array.from(
+      links.querySelectorAll<HTMLElement>('[data-menu-link]')
+    );
 
-                if (menuInfoItems) {
-                    tl.to(menuInfoItems, {
-                        duration: 1,
-                        opacity: 1,
-                        y: 0,
-                        ease: "power3.out",
-                        stagger: 0.1,
-                    }, "-=0.5");
-                }
+    if (!mountedRef.current) {
+      mountedRef.current = true;
 
-                const menuLinksChars = splits.flatMap((s) => s.chars);
+      gsap.set(menu, { autoAlpha: 0, xPercent: 100 });
+      gsap.set(content, { opacity: 0, y: 24 });
+      gsap.set(items, { opacity: 0, x: 25 });
+      gsap.set(info, { opacity: 0, y: 20 });
 
-                tl.to(
-                    menuLinksChars,
-                    {
-                        duration: 1.5,
-                        x: "0%",
-                        ease: "elastic.out(1, 0.25)",
-                        stagger: 0.05,
-                    },
-                    1,
+      return;
+    }
+
+    timelineRef.current?.kill();
+
+    if (isOpen) {
+      gsap.set(menu, { autoAlpha: 1 });
+
+      const timeline = gsap.timeline();
+      timelineRef.current = timeline;
+
+      timeline
+        .to(menu, {
+          xPercent: 0,
+          duration: 0.8,
+          ease: 'power4.out',
+        })
+        .to(
+          content,
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.55,
+            ease: 'power3.out',
+          },
+          '-=0.35'
+        )
+        .to(
+          items,
+          {
+            opacity: 1,
+            x: 0,
+            duration: 0.55,
+            stagger: 0.075,
+            ease: 'power3.out',
+          },
+          '-=0.3'
+        )
+        .to(
+          info,
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.55,
+            ease: 'power3.out',
+          },
+          '-=0.35'
+        );
+    } else {
+      const timeline = gsap.timeline({
+        onComplete: () => {
+          gsap.set(menu, { autoAlpha: 0 });
+        },
+      });
+
+      timelineRef.current = timeline;
+
+      timeline
+        .to([content, info], {
+          opacity: 0,
+          y: 12,
+          duration: 0.2,
+          ease: 'power2.in',
+        })
+        .to(
+          menu,
+          {
+            xPercent: 100,
+            duration: 0.65,
+            ease: 'power3.inOut',
+          },
+          '-=0.05'
+        );
+    }
+
+    return () => {
+      timelineRef.current?.kill();
+    };
+  }, [isOpen]);
+
+  return (
+    <div
+      ref={menuRef}
+      aria-hidden={!isOpen}
+      inert={!isOpen}
+      className="fixed inset-0 z-[200] invisible overflow-y-auto bg-[#F7F4EC] text-[#183C32]"
+    >
+      <div
+        ref={contentRef}
+        className="relative mx-auto flex min-h-[100dvh] w-full max-w-[1600px] flex-col px-6 py-6 sm:px-10 sm:py-8 lg:px-16 lg:py-10"
+      >
+        {/* HEADER */}
+        <header className="flex items-center justify-between border-b border-[#183C32]/10 pb-5 sm:pb-7">
+          <Link
+            href="/"
+            onClick={() => setIsOpen(false)}
+            className="flex items-center gap-3"
+            tabIndex={isOpen ? 0 : -1}
+          >
+            <Image
+              src="/mainlogo.webp"
+              alt="The Cecilia Kiogora Foundation"
+              width={64}
+              height={64}
+              className="h-12 w-12 object-contain sm:h-14 sm:w-14"
+            />
+
+            <span className="flex flex-col">
+              <span className="text-[11px] font-bold tracking-[0.16em] sm:text-xs">
+                CECILIA KIOGORA
+              </span>
+              <span className="mt-1 text-[9px] tracking-[0.3em] text-[#A88957]">
+                FOUNDATION
+              </span>
+            </span>
+          </Link>
+
+          <button
+            type="button"
+            onClick={() => setIsOpen(false)}
+            aria-label="Close navigation menu"
+            tabIndex={isOpen ? 0 : -1}
+            className="group flex h-12 items-center gap-3 rounded-full border border-[#183C32]/15 px-4 transition-all hover:border-[#A88957] hover:bg-white"
+          >
+            <span className="text-[10px] font-semibold uppercase tracking-[0.18em]">
+              Close
+            </span>
+            <span className="text-xl leading-none transition-transform group-hover:rotate-90">
+              ×
+            </span>
+          </button>
+        </header>
+
+        {/* MAIN CONTENT */}
+        <main className="grid flex-1 items-center gap-12 py-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20 lg:py-16">
+
+          {/* NAVIGATION */}
+          <section>
+            <p className="mb-6 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.3em] text-[#A88957]">
+              <span className="h-px w-8 bg-[#A88957]" />
+              Explore the foundation
+            </p>
+
+            <h1 className="mb-9 max-w-xl font-serif text-4xl leading-tight text-[#183C32] sm:text-5xl lg:text-6xl">
+              Discover our
+              <span className="block italic text-[#A88957]">
+                journey and purpose.
+              </span>
+            </h1>
+
+            <nav
+              ref={linksRef}
+              aria-label="Main navigation"
+              className="border-t border-[#183C32]/15"
+            >
+              {navigation.map((item, index) => {
+                const active = pathname === item.href;
+
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    data-menu-link
+                    tabIndex={isOpen ? 0 : -1}
+                    aria-current={active ? 'page' : undefined}
+                    onClick={() => setIsOpen(false)}
+                    className={`group flex items-center gap-5 border-b border-[#183C32]/15 py-4 transition-colors sm:py-5 ${
+                      active
+                        ? 'text-[#A88957]'
+                        : 'text-[#183C32] hover:text-[#A88957]'
+                    }`}
+                  >
+                    <span className="w-7 text-[10px] font-medium tracking-widest text-[#A88957]">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+
+                    <span className="font-serif text-2xl font-medium sm:text-3xl lg:text-4xl">
+                      {item.label}
+                    </span>
+
+                    <span className="ml-auto text-xl opacity-0 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100">
+                      ↗
+                    </span>
+                  </Link>
                 );
-
-                tl.to(
-                    menuLinksChars,
-                    {
-                        duration: 1,
-                        opacity: 1,
-                        ease: "power2.out",
-                        stagger: 0.05,
-                    },
-                    1,
-                );
-            }
-        } else {
-            if (menuBgSvgRef.current) {
-                const svgWidth = menuBgSvgRef.current.viewBox.baseVal.width;
-                const svgHeight = menuBgSvgRef.current.viewBox.baseVal.height;
-                const svgCenterX = svgWidth / 2;
-
-                const CLOSE_BULGE = `M${svgWidth},1000 Q${svgCenterX},700 0,1000 L0,${svgHeight} L${svgWidth},${svgHeight} Z`;
-                const CLOSE_HIDDEN = `M${svgWidth},${svgHeight} Q${svgCenterX},${svgHeight} 0,${svgHeight} L0,${svgHeight} L${svgWidth},${svgHeight} Z`;
-
-                const menuBg = menuBgRef.current;
-                const menuInfoItems = menuInfoItemsRef.current;
-                const menuLinks = navRef.current ? Array.from(navRef.current.querySelectorAll('a')) : [];
-
-                const splits: SplitText[] = [];
-                menuLinks.forEach((link) => {
-                    const split = new SplitText(link, { type: 'chars', charsClass: 'char' });
-                    splits.push(split);
-                });
-
-                const menuLinksChars = splits.flatMap((s) => s.chars);
-
-                const tl = gsap.timeline({
-                    onComplete: () => {
-                        if (menuRef.current) {
-                            menuRef.current.classList.remove("is-open");
-                        }
-                        gsap.set(menuBg, { attr: { d: CLOSE_HIDDEN } });
-                        menuLinks.forEach((link) => {
-                            gsap.set(link, { opacity: 1 });
-                        });
-                        if (menuInfoItemsRef.current) {
-                            gsap.set(menuInfoItemsRef.current, { opacity: 0, y: 100 });
-                        }
-                    }
-                });
-
-                tl.to(menuBg, {
-                    duration: 1,
-                    attr: { d: CLOSE_BULGE },
-                    ease: "power3.in",
-                }).to(menuBg, { duration: 1, attr: { d: CLOSE_HIDDEN }, ease: "power3.out" })
-                .to(logoRef.current, { duration: 0.5, opacity: 0, ease: "power2.out" }, 0)
-                .to(menuLinksChars, {
-                    duration: 1,
-                    opacity: 0,
-                    x: "-750%",
-                    ease: "power2.in",
-                }, 0)
-                .to(menuInfoItems, {
-                    duration: 1,
-                    opacity: 0,
-                    y: 100,
-                    ease: "power2.out",
-                }, 0);
-            }
-        }
-    }, [isOpen]);
-
-return (
-    <div>
-        <div ref={menuRef} aria-hidden={!isOpen} inert={!isOpen} className={`menu fixed h-[calc(100dvh-2.5rem)] sm:h-[calc(100dvh-4rem)] md:h-[calc(100dvh-5rem)] w-full p-[0.75rem] sm:p-[1.5rem] md:p-[2rem] flex flex-col justify-between text-black z-[100] ${isOpen ? 'pointer-events-all opacity-100' : 'pointer-events-none opacity-0'}`}>
-            <div className="flex justify-between items-start w-full">
-                <div ref={logoRef} className="logo w-[3.5rem] sm:w-[5rem] md:w-[6rem] p-0.5 mb-6 sm:mb-10 md:mb-4 opacity-0 self-start">
-                    <Link href="/" onClick={() => setIsOpen(false)}>
-                        <Image
-                            src="/mainlogo.webp"
-                            alt="The Cecilia Kiogora Foundation Logo"
-                            width={120}
-                            height={120}
-                            className="w-[120px] h-[120px] object-contain"
-                        />
-                    </Link>
-                </div>
-            </div>
-            <nav ref={navRef} aria-label="Primary navigation" className="menu-links flex-1 flex flex-col justify-start items-start sm:items-center text-[clamp(2.5rem,10vw,3.5rem)] sm:text-[clamp(2rem,4vw,3rem)] md:text-[clamp(1.5rem,2.5vw,2rem)] leading-[1.1] w-full opacity-0">
-                <Link href="/" onClick={() => setIsOpen(false)} className="font-bold hover:opacity-70 transition-opacity mb-1 relative"> home</Link>
-                <Link href="/aboutus" onClick={() => setIsOpen(false)} className="font-bold hover:opacity-70 transition-opacity mb-1">about us</Link>
-                <Link href="/contact" onClick={() => setIsOpen(false)} className="font-bold hover:opacity-70 transition-opacity mb-1">contact</Link>
-                <Link href="/biography" onClick={() => setIsOpen(false)} className="font-bold hover:opacity-70 transition-opacity mb-1">biography</Link>
-                <Link href="/whatwedo" onClick={() => setIsOpen(false)} className="font-bold hover:opacity-70 transition-opacity mb-1 relative">what we do</Link>
-                <Link href="/ourteam" onClick={() => setIsOpen(false)} className="font-bold hover:opacity-70 transition-opacity">our team</Link>
-          
+              })}
             </nav>
-            <div ref={menuInfoItemsRef} className="menu-info text-left w-full pb-2 sm:pb-3 md:pb-1 opacity-0 self-start">
-                <p className="text-lg sm:text-5xl md:text-sm text-[#0B5A36] font-bold mb-1 uppercase tracking-wider">GET IN TOUCH</p>
-                <p className="text-lg sm:text-5xl md:text-sm font-bold hover:opacity-70 transition-opacity w-full break-words">info@ceciliakiogorafoundation.org</p>
-                <p className="text-lg sm:text-5xl md:text-sm font-bold hover:opacity-70 transition-opacity w-full break-words">(+254) 0119009000</p>
-                <p className="text-sm hover:opacity-70 transition-opacity mt-1 w-full break-words">Spurmall, off Thika Superhighway, First Floor F29, Nairobi, Kenya</p>
+          </section>
 
+          {/* CONTACT PANEL */}
+          <aside
+            ref={infoRef}
+            className="relative overflow-hidden rounded-[1.75rem] bg-[#183C32] p-7 text-[#F7F4EC] shadow-[0_25px_70px_rgba(24,60,50,0.14)] sm:p-10 lg:p-12"
+          >
+            <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full border border-[#D2AD70]/20" />
+            <div className="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full border border-[#D2AD70]/15" />
 
+            <div className="relative">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.3em] text-[#D2AD70]">
+                Let's connect
+              </span>
+
+              <h2 className="mt-7 max-w-sm font-serif text-4xl leading-tight sm:text-5xl">
+                Every connection
+                <span className="block italic text-[#D2AD70]">
+                  makes a difference.
+                </span>
+              </h2>
+
+              <p className="mt-5 max-w-sm text-sm leading-7 text-white/70">
+                We welcome conversations, partnerships and people who share
+                our commitment to creating meaningful change.
+              </p>
+
+              <div className="mt-10 space-y-6 border-t border-white/15 pt-8">
+                <div>
+                  <p className="mb-2 text-[9px] font-semibold uppercase tracking-[0.25em] text-[#D2AD70]">
+                    Email
+                  </p>
+                  <a
+                    href="mailto:info@ceciliakiogorafoundation.org"
+                    tabIndex={isOpen ? 0 : -1}
+                    className="break-all text-sm transition-colors hover:text-[#D2AD70] sm:text-base"
+                  >
+                    info@ceciliakiogorafoundation.org
+                  </a>
+                </div>
+
+                <div>
+                  <p className="mb-2 text-[9px] font-semibold uppercase tracking-[0.25em] text-[#D2AD70]">
+                    Phone
+                  </p>
+                  <a
+                    href="tel:0119009000"
+                    tabIndex={isOpen ? 0 : -1}
+                    className="text-sm transition-colors hover:text-[#D2AD70] sm:text-base"
+                  >
+                    (+254) 0119009000
+                  </a>
+                </div>
+
+                <div>
+                  <p className="mb-2 text-[9px] font-semibold uppercase tracking-[0.25em] text-[#D2AD70]">
+                    Find us
+                  </p>
+                  <p className="text-sm leading-7 text-white/75">
+                    Spurmall, off Thika Superhighway,
+                    First Floor F29,
+                    Nairobi, Kenya.
+                  </p>
+                </div>
+              </div>
+
+              <Link
+                href="/contact"
+                onClick={() => setIsOpen(false)}
+                tabIndex={isOpen ? 0 : -1}
+                className="mt-9 inline-flex items-center gap-4 border-b border-[#D2AD70] pb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#E8D1A8] transition-all hover:gap-6"
+              >
+                Get in touch
+                <span aria-hidden="true">→</span>
+              </Link>
             </div>
+          </aside>
+        </main>
 
-            <svg aria-hidden="true" ref={menuBgSvgRef} className="absolute top-0 left-0 w-full h-full pointer-events-none z-[-1]" viewBox="0 0 100 2000" preserveAspectRatio="none">
-                <path ref={menuBgRef} id="menu-path" fill="#FFFFFF" d="M100,2000 L0,2000 L0,0 L100,0 Z"/>
-            </svg>
-        </div>
+        {/* FOOTER */}
+        <footer className="flex flex-col gap-3 border-t border-[#183C32]/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#A88957]">
+            Empowering communities · Transforming lives
+          </p>
+
+          <p className="text-[10px] text-[#183C32]/50">
+            The Cecilia Kiogora Foundation
+          </p>
+        </footer>
+      </div>
     </div>
-)
-
+  );
 }

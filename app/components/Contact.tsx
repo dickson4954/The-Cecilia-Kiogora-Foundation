@@ -737,7 +737,7 @@ export default function Contact() {
   };
 
   return (
-    <div className="min-h-screen" style={{ backgroundColor: '#F8F4E8' }}>
+    <main className="min-h-screen bg-[#F8F4E8]">
       <PageHero
         title="Contact Us"
         subtitle="We'd love to hear from you. Reach out and let's make a difference together."
@@ -745,348 +745,481 @@ export default function Contact() {
         mobileImage="/Get in Touch.webp"
       />
 
-      <div className="container mx-auto px-4 sm:px-6 md:px-8 py-6 sm:py-8 md:py-12 lg:py-16">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 md:gap-8">
-        {/* Get in Touch Card */}
-        <div className="bg-[url('/Get in Touch 1.webp')] bg-cover bg-center rounded-lg shadow-lg p-4 sm:p-6 md:p-8 lg:p-10">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-4xl font-bold text-black mb-4 sm:mb-6">
-            Get in Touch
-          </h2>
-          
-          <div className="space-y-4 sm:space-y-6">
-            <div className="flex items-start gap-3 sm:gap-4">
-              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#87CEEB" strokeWidth="2" className="flex-shrink-0 mt-1">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                <polyline points="22,6 12,13 2,6"></polyline>
-              </svg>
-              <div className="flex-1">
-                <h3 className="font-semibold text-black mb-1 text-lg sm:text-lg">Email</h3>
-                <div className="flex items-center gap-2">
-                  <span 
-                    onClick={() => handleCopyEmail('info@ceciliakiogorafoundation.org')}
-                    className="text-black text-base sm:text-base hover:text-black transition-colors break-all cursor-pointer flex items-center gap-2"
-                  >
-                    info@ceciliakiogorafoundation.org
-                    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0">
-                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                    </svg>
+      <section className="relative overflow-hidden px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+        <div className="pointer-events-none absolute -left-32 top-20 h-72 w-72 rounded-full bg-[#D2AD70]/10 blur-3xl" />
+        <div className="pointer-events-none absolute -right-32 bottom-10 h-96 w-96 rounded-full bg-[#183C32]/10 blur-3xl" />
+
+        <div className="relative mx-auto max-w-7xl">
+          <div className="mb-12 max-w-3xl">
+            <p className="mb-4 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.28em] text-[#A88957]">
+              <span className="h-px w-10 bg-[#A88957]" />
+              We'd love to hear from you
+            </p>
+
+            <h2 className="font-serif text-4xl font-medium leading-tight text-[#183C32] sm:text-5xl lg:text-6xl">
+              Every meaningful connection
+              <span className="italic text-[#A88957]"> starts with a conversation.</span>
+            </h2>
+
+            <p className="mt-5 max-w-xl text-base leading-8 text-[#5F625A] sm:text-lg">
+              Whether you would like to support our work, explore a partnership,
+              volunteer or simply learn more, our team would be delighted to hear from you.
+            </p>
+          </div>
+
+          <div className="grid items-stretch gap-7 lg:grid-cols-[0.92fr_1.08fr] lg:gap-9">
+
+            {/* CONTACT INFORMATION */}
+            <section className="relative isolate flex min-h-[720px] flex-col overflow-hidden rounded-[2rem] bg-[#183C32] shadow-[0_25px_70px_rgba(24,60,50,0.16)]">
+              <div
+                className="absolute inset-0 -z-20 bg-cover bg-center"
+                style={{ backgroundImage: "url('/Get in Touch 1.webp')" }}
+              />
+              <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#102D25]/90 via-[#183C32]/85 to-[#102D25]/95" />
+
+              <div className="relative flex flex-1 flex-col p-7 sm:p-9 lg:p-11">
+                <div>
+                  <span className="inline-flex items-center gap-2 rounded-full border border-[#D2AD70]/40 bg-[#D2AD70]/10 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#E8D1A8]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#D2AD70]" />
+                    Let's connect
                   </span>
-                  {emailCopied && (
-                    <span className="text-white text-sm font-medium animate-pulse">Copied!</span>
+
+                  <h2 className="mt-7 max-w-md font-serif text-4xl leading-tight text-[#F8F4E8] sm:text-5xl">
+                    Get in
+                    <span className="block italic text-[#D2AD70]">touch with us.</span>
+                  </h2>
+
+                  <p className="mt-5 max-w-sm text-sm leading-7 text-white/75 sm:text-base">
+                    We believe meaningful change happens when people come together.
+                    We look forward to hearing from you.
+                  </p>
+                </div>
+
+                <div className="mt-10 space-y-7">
+
+                  {/* EMAIL */}
+                  <div className="flex items-start gap-4 border-b border-white/15 pb-6">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#D2AD70]/40 bg-[#D2AD70]/10 text-[#E8D1A8]">
+                      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                        <rect x="3" y="5" width="18" height="14" rx="2" />
+                        <path d="m3 7 9 6 9-6" />
+                      </svg>
+                    </div>
+
+                    <div className="min-w-0 flex-1">
+                      <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#D2AD70]">
+                        Email us
+                      </p>
+
+                      <button
+                        type="button"
+                        onClick={() => handleCopyEmail('info@ceciliakiogorafoundation.org')}
+                        className="group flex max-w-full items-center gap-2 text-left text-sm text-white transition-colors hover:text-[#E8D1A8] sm:text-base"
+                        aria-label="Copy foundation email address"
+                      >
+                        <span className="break-all">info@ceciliakiogorafoundation.org</span>
+                        <svg aria-hidden="true" className="h-4 w-4 shrink-0 opacity-70 transition-opacity group-hover:opacity-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                          <rect x="8" y="8" width="13" height="13" rx="2" />
+                          <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3" />
+                        </svg>
+                      </button>
+
+                      <p aria-live="polite" className="mt-1 min-h-5 text-xs text-[#E8D1A8]">
+                        {emailCopied ? 'Email address copied!' : 'Click the address to copy'}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* PHONE */}
+                  <div className="flex items-start gap-4 border-b border-white/15 pb-6">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#D2AD70]/40 bg-[#D2AD70]/10 text-[#E8D1A8]">
+                      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                        <path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 5.2 2 2 0 0 1 5.1 3h3a2 2 0 0 1 2 1.7l.5 2.5a2 2 0 0 1-.6 1.9L8.1 11a16 16 0 0 0 6 6l1.9-1.9a2 2 0 0 1 1.9-.5l2.5.5a2 2 0 0 1 1.6 1.8Z" />
+                      </svg>
+                    </div>
+
+                    <div className="min-w-0 flex-1">
+                      <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#D2AD70]">
+                        Call us
+                      </p>
+
+                      <p className="text-base text-white">(+254) 0119009000</p>
+
+                      <button
+                        type="button"
+                        onClick={handlePhoneCall}
+                        className="mt-3 inline-flex items-center gap-2 border-b border-[#D2AD70]/60 pb-1 text-xs font-semibold uppercase tracking-[0.15em] text-[#E8D1A8] transition-colors hover:text-white"
+                      >
+                        Call the foundation
+                        <span aria-hidden="true">↗</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* LOCATION */}
+                  <div className="flex items-start gap-4">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#D2AD70]/40 bg-[#D2AD70]/10 text-[#E8D1A8]">
+                      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                        <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+                        <circle cx="12" cy="10" r="2.5" />
+                      </svg>
+                    </div>
+
+                    <div className="min-w-0 flex-1">
+                      <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#D2AD70]">
+                        Visit us
+                      </p>
+
+                      <p className="text-sm leading-7 text-white/90">
+                        Spurmall, off Thika Superhighway
+                        <br />
+                        First Floor F29
+                        <br />
+                        Nairobi, Kenya
+                      </p>
+
+                      <button
+                        type="button"
+                        onClick={handleOpenInMaps}
+                        className="mt-3 inline-flex items-center gap-2 border-b border-[#D2AD70]/60 pb-1 text-xs font-semibold uppercase tracking-[0.15em] text-[#E8D1A8] transition-colors hover:text-white"
+                      >
+                        Get directions
+                        <span aria-hidden="true">↗</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                {/* MAP */}
+                <div className="mt-9 overflow-hidden rounded-2xl border border-white/20 bg-white/10 p-1.5">
+                  <div className="relative h-56 overflow-hidden rounded-xl sm:h-64">
+                    <iframe
+                      src="https://maps.google.com/maps?q=Spur+Mall+Ruiru+Thika+Superhighway&t=&z=13&ie=UTF8&iwloc=&output=embed"
+                      title="Map showing the Cecilia Kiogora Foundation location"
+                      width="100%"
+                      height="100%"
+                      style={{ border: 0 }}
+                      allowFullScreen
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                    />
+                  </div>
+                </div>
+
+                <div className="mt-7 border-t border-white/15 pt-6">
+                  <p className="font-serif text-xl italic text-[#E8D1A8]">
+                    Together, we can make a difference.
+                  </p>
+                  <p className="mt-2 text-xs tracking-wide text-white/55">
+                    The Cecilia Kiogora Foundation
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            {/* CONTACT FORM */}
+            <section className="rounded-[2rem] border border-[#E8E0D0] bg-[#FFFDF8] p-6 shadow-[0_25px_70px_rgba(48,43,32,0.07)] sm:p-9 lg:p-11">
+              <div className="mb-9 border-b border-[#E9E2D5] pb-7">
+                <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.25em] text-[#A88957]">
+                  Your voice matters
+                </p>
+
+                <h2 className="font-serif text-3xl font-medium text-[#183C32] sm:text-4xl">
+                  Send us a message
+                </h2>
+
+                <p className="mt-3 max-w-md text-sm leading-7 text-[#77766D]">
+                  Have a question or an idea? Tell us a little about how we can connect.
+                </p>
+              </div>
+
+              <form onSubmit={handleSubmit} className="space-y-6">
+                <div>
+                  <label htmlFor="name" className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-[#35443B]">
+                    Your full name <span className="text-[#A88957]">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    value={formData.name}
+                    onChange={handleInputChange}
+                    required
+                    autoComplete="name"
+                    aria-invalid={!!errors.name}
+                    aria-describedby={errors.name ? 'name-error' : undefined}
+                    className={`w-full rounded-xl border bg-[#FAF8F2] px-4 py-3.5 text-sm text-[#252A27] outline-none transition-all placeholder:text-[#A5A297] focus:border-[#A88957] focus:bg-white focus:ring-4 focus:ring-[#D2AD70]/10 ${
+                      errors.name ? 'border-red-400' : 'border-[#E5E0D5]'
+                    }`}
+                    placeholder="Enter your full name"
+                  />
+                  {errors.name && (
+                    <p id="name-error" role="alert" className="mt-2 text-xs text-red-600">
+                      {errors.name}
+                    </p>
                   )}
                 </div>
-              </div>
-            </div>
 
-            <div className="flex items-start gap-3 sm:gap-4">
-              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DC2626" strokeWidth="2" className="flex-shrink-0 mt-1">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-              </svg>
-              <div className="flex-1">
-                <h3 className="font-semibold text-black mb-1 text-lg sm:text-lg">Phone</h3>
-                <div className="flex items-center gap-2">
-                  <span className="text-black text-base sm:text-base transition-colors">
-                    (+254) 0119009000
-                  </span>
-                  <button
-                    onClick={handlePhoneCall}
-                    className="flex items-center gap-1 bg-black hover:bg-gray-800 text-white px-3 py-1 rounded-md transition-colors text-sm font-medium"
-                  >
-                    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-                    </svg>
-                    Call
-                  </button>
-                </div>
-              </div>
-            </div>
+                <div>
+                  <label htmlFor="email" className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-[#35443B]">
+                    Email address <span className="text-[#A88957]">*</span>
+                  </label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleInputChange}
+                    required
+                    autoComplete="email"
+                    list="email-providers"
+                    aria-invalid={!!errors.email}
+                    aria-describedby={errors.email ? 'email-error' : undefined}
+                    className={`w-full rounded-xl border bg-[#FAF8F2] px-4 py-3.5 text-sm text-[#252A27] outline-none transition-all placeholder:text-[#A5A297] focus:border-[#A88957] focus:bg-white focus:ring-4 focus:ring-[#D2AD70]/10 ${
+                      errors.email ? 'border-red-400' : 'border-[#E5E0D5]'
+                    }`}
+                    placeholder="your@email.com"
+                  />
 
-            <div className="flex items-start gap-3 sm:gap-4">
-              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000000" strokeWidth="2" className="flex-shrink-0 mt-1">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                <circle cx="12" cy="10" r="3"></circle>
-              </svg>
-              <div className="flex-1">
-                <h3 className="font-semibold text-black mb-1 text-lg sm:text-lg">Location</h3>
-                <p className="text-black text-base sm:text-base mb-2">
-                  Spurmall, off Thika Superhighway<br />
-                  First Floor F29<br />
-                  Nairobi, Kenya
-                </p>
-                <button
-                  onClick={handleOpenInMaps}
-                  className="flex items-center gap-2 bg-black hover:bg-gray-800 text-white px-4 py-2 rounded-md transition-colors text-sm font-medium mb-4"
-                >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                    <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
-                  </svg>
-                  Open in Maps
-                </button>
-                <div className="w-full h-64 sm:h-72 md:h-80 rounded-lg overflow-hidden border-2 border-gray-200">
-                  <iframe
-                    src="https://maps.google.com/maps?q=Spur+Mall+Ruiru+Thika+Superhighway&t=&z=13&ie=UTF8&iwloc=&output=embed"
-                    title="Map showing the Cecilia Kiogora Foundation location in Nairobi"
-                    width="100%"
-                    height="100%"
-                    style={{ border: 0 }}
-                    allowFullScreen
-                    loading="lazy"
-                  ></iframe>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+                  <datalist id="email-providers">
+                    <option value="@gmail.com" />
+                    <option value="@hotmail.com" />
+                    <option value="@yahoo.com" />
+                    <option value="@outlook.com" />
+                    <option value="@icloud.com" />
+                    <option value="@protonmail.com" />
+                    <option value="@aol.com" />
+                    <option value="@live.com" />
+                    <option value="@msn.com" />
+                    <option value="@ymail.com" />
+                  </datalist>
 
-        {/* Contact Form Card */}
-        <div className="bg-white rounded-lg shadow-lg p-4 sm:p-6 md:p-8 lg:p-10">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-4xl font-bold text-black mb-4 sm:mb-6">
-            Send us a Message
-          </h2>
-          
-          <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-4 md:space-y-5">
-            <div>
-              <label htmlFor="name" className="block text-base sm:text-lg font-medium text-black mb-1 sm:mb-2">
-                Name
-              </label>
-              <input
-                type="text"
-                id="name"
-                name="name"
-                value={formData.name}
-                onChange={handleInputChange}
-                required
-                className={`w-full px-3 sm:px-4 py-2 sm:py-3 border rounded-lg focus:ring-2 focus:border-transparent outline-none transition-all text-base sm:text-lg ${
-                  errors.name ? 'border-red-500 focus:ring-red-500' : 'border-gray-300 focus:ring-black'
-                }`}
-                placeholder="Your name"
-              />
-              {errors.name && (
-                <p className="mt-1 text-base sm:text-base text-red-600">{errors.name}</p>
-              )}
-            </div>
+                  {errors.email && (
+                    <p id="email-error" role="alert" className="mt-2 text-xs text-red-600">
+                      {errors.email}
+                    </p>
+                  )}
 
-            <div>
-              <label htmlFor="email" className="block text-base sm:text-lg font-medium text-black mb-1 sm:mb-2">
-                Email
-              </label>
-              <input
-                type="email"
-                id="email"
-                name="email"
-                value={formData.email}
-                onChange={handleInputChange}
-                required
-                autoComplete="email"
-                list="email-providers"
-                className={`w-full px-3 sm:px-4 py-2 sm:py-3 border rounded-lg focus:ring-2 focus:border-transparent outline-none transition-all text-base sm:text-lg ${
-                  errors.email ? 'border-red-500 focus:ring-red-500' : 'border-gray-300 focus:ring-black'
-                }`}
-                placeholder="your@email.com"
-              />
-              <datalist id="email-providers">
-                <option value="@gmail.com" />
-                <option value="@hotmail.com" />
-                <option value="@yahoo.com" />
-                <option value="@outlook.com" />
-                <option value="@icloud.com" />
-                <option value="@protonmail.com" />
-                <option value="@aol.com" />
-                <option value="@live.com" />
-                <option value="@msn.com" />
-                <option value="@ymail.com" />
-              </datalist>
-              {errors.email && (
-                <p className="mt-1 text-base sm:text-base text-red-600">{errors.email}</p>
-              )}
-              {showEmailSuggestions && !errors.email && (
-                <div className="mt-2 flex flex-wrap gap-2">
-                  {emailSuggestions.map((suggestion) => (
-                    <button
-                      key={suggestion}
-                      type="button"
-                      onClick={() => handleEmailSuggestion(suggestion)}
-                      className="px-2 py-1 sm:px-3 sm:py-1 bg-gray-100 hover:bg-gray-200 text-base sm:text-base rounded transition-colors"
-                    >
-                      {suggestion}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            <div>
-              <label htmlFor="phone" className="block text-base sm:text-base font-medium text-black mb-1 sm:mb-2">
-                Phone Number
-              </label>
-              <div className="flex gap-2 flex-col sm:flex-row">
-                <div ref={countryDropdownRef} className="relative w-full sm:w-auto sm:min-w-[120px]">
-                  <button
-                    type="button"
-                    onClick={() => setIsCountryDropdownOpen(!isCountryDropdownOpen)}
-                    aria-label={`Select country code, currently +${selectedCountry.dialCode}`}
-                    aria-expanded={isCountryDropdownOpen}
-                    aria-haspopup="true"
-                    className="w-full px-2 sm:px-3 py-2 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-transparent outline-none transition-all bg-white flex items-center justify-between"
-                  >
-                    <span className="flex items-center gap-2">
-                      <ReactCountryFlag countryCode={selectedCountry.code} svg className="w-5 h-5 sm:w-6 sm:h-6" />
-                      <span className="text-base sm:text-base">+{selectedCountry.dialCode}</span>
-                    </span>
-                    <svg className={`w-4 h-4 sm:w-5 sm:h-5 transition-transform ${isCountryDropdownOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                    </svg>
-                  </button>
-                  
-                  {isCountryDropdownOpen && (
-                    <div className="absolute top-full left-0 right-0 mt-1 bg-white border border-gray-300 rounded-lg shadow-lg z-50 max-h-60 overflow-y-auto w-full sm:w-auto">
-                      <div className="p-2 border-b border-gray-200">
-                        <input
-                          type="text"
-                          placeholder="Search country..."
-                          aria-label="Search country"
-                          value={searchTerm}
-                          onChange={(e) => setSearchTerm(e.target.value)}
-                          className="w-full px-2 sm:px-3 py-1 sm:py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-transparent outline-none text-base sm:text-base"
-                        />
-                      </div>
-                      <div className="max-h-48 overflow-y-auto">
-                        {filteredCountries.map((country) => (
-                          <button
-                            key={country.code}
-                            type="button"
-                            onClick={() => {
-                              setFormData({ ...formData, countryCode: country.dialCode });
-                              setIsCountryDropdownOpen(false);
-                              setSearchTerm('');
-                            }}
-                            className="w-full px-3 py-2 hover:bg-gray-100 flex items-center gap-2 text-left transition-colors"
-                          >
-                            <div className="w-8 h-8 flex items-center justify-center bg-gray-100 rounded flex-shrink-0">
-                              <ReactCountryFlag countryCode={country.code} svg className="w-6 h-6" />
-                            </div>
-                            <div className="flex-1 min-w-0">
-                              <div className="text-base truncate">{country.name}</div>
-                              <div className="text-sm text-gray-500">+{country.dialCode}</div>
-                            </div>
-                          </button>
-                        ))}
-                      </div>
+                  {showEmailSuggestions && !errors.email && (
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {emailSuggestions.map((suggestion) => (
+                        <button
+                          key={suggestion}
+                          type="button"
+                          onClick={() => handleEmailSuggestion(suggestion)}
+                          className="rounded-full border border-[#E5E0D5] bg-white px-3 py-1.5 text-xs text-[#526054] transition-colors hover:border-[#A88957] hover:bg-[#F8F4E8]"
+                        >
+                          {suggestion}
+                        </button>
+                      ))}
                     </div>
                   )}
                 </div>
-                <input
-                  type="tel"
-                  id="phone"
-                  name="phone"
-                  value={formData.phone}
-                  onChange={handleInputChange}
-                  className="flex-1 w-full px-3 sm:px-4 py-2 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-transparent outline-none transition-all text-base sm:text-lg"
-                  placeholder={getPhonePlaceholder(formData.countryCode)}
-                />
-              </div>
-            </div>
 
-            <div>
-              <label htmlFor="subject" className="block text-base sm:text-base font-medium text-black mb-1 sm:mb-2">
-                Subject
-              </label>
-              <input
-                type="text"
-                id="subject"
-                name="subject"
-                value={formData.subject}
-                onChange={handleInputChange}
-                required
-                className="w-full px-3 sm:px-4 py-2 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-transparent outline-none transition-all text-base sm:text-lg"
-                placeholder="Message subject"
-              />
-            </div>
+                <div>
+                  <label htmlFor="phone" className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-[#35443B]">
+                    Phone number <span className="font-normal normal-case tracking-normal text-[#99958A]">(Optional)</span>
+                  </label>
 
-            <div>
-              <label htmlFor="category" className="block text-base sm:text-base font-medium text-black mb-1 sm:mb-2">
-                Category
-              </label>
-              <select
-                id="category"
-                name="category"
-                value={formData.category}
-                onChange={handleInputChange}
-                required
-                className="w-full px-3 sm:px-4 py-2 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-transparent outline-none transition-all bg-white text-base sm:text-lg"
-              >
-                <option value="">Select a category</option>
-                <option value="general">General Inquiry</option>
-                <option value="donation">Donation</option>
-                <option value="volunteer">Volunteer Opportunity</option>
-                <option value="partnership">Partnership</option>
-                <option value="media">Media & Press</option>
-                <option value="other">Other</option>
-              </select>
-            </div>
+                  <div className="flex flex-col gap-2 sm:flex-row">
+                    <div ref={countryDropdownRef} className="relative w-full sm:w-[155px] sm:shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => setIsCountryDropdownOpen(!isCountryDropdownOpen)}
+                        aria-label={`Select country code, currently +${selectedCountry.dialCode}`}
+                        aria-expanded={isCountryDropdownOpen}
+                        aria-haspopup="true"
+                        className="flex w-full items-center justify-between rounded-xl border border-[#E5E0D5] bg-[#FAF8F2] px-3 py-3.5 text-sm text-[#252A27] outline-none transition-all hover:border-[#A88957] focus:border-[#A88957] focus:ring-4 focus:ring-[#D2AD70]/10"
+                      >
+                        <span className="flex items-center gap-2">
+                          <ReactCountryFlag countryCode={selectedCountry.code} svg className="h-5 w-5" />
+                          +{selectedCountry.dialCode}
+                        </span>
+                        <svg className={`h-4 w-4 transition-transform ${isCountryDropdownOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="m6 9 6 6 6-6" />
+                        </svg>
+                      </button>
 
-            <div>
-              <label htmlFor="message" className="block text-base sm:text-base font-medium text-black mb-1 sm:mb-2">
-                Message
-              </label>
-              <div className="min-h-[120px] sm:min-h-[150px] md:min-h-[180px]">
-                <div ref={quillRef} className="bg-white border border-gray-300 rounded-lg"></div>
-              </div>
-            </div>
+                      {isCountryDropdownOpen && (
+                        <div className="absolute left-0 top-full z-50 mt-2 w-full min-w-[260px] overflow-hidden rounded-xl border border-[#E5E0D5] bg-white shadow-2xl">
+                          <div className="border-b border-[#EEE9DF] bg-[#FAF8F2] p-3">
+                            <input
+                              type="text"
+                              placeholder="Search country..."
+                              aria-label="Search country"
+                              value={searchTerm}
+                              onChange={(e) => setSearchTerm(e.target.value)}
+                              className="w-full rounded-lg border border-[#E5E0D5] bg-white px-3 py-2.5 text-sm outline-none focus:border-[#A88957]"
+                            />
+                          </div>
 
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="w-full bg-black text-white py-2 sm:py-3 md:py-4 rounded-lg font-semibold hover:bg-gray-800 transition-colors text-base sm:text-lg disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-            >
-              {isSubmitting ? (
-                <>
-                  <svg aria-hidden="true" className="animate-spin w-5 h-5" fill="none" viewBox="0 0 24 24">
-                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                  </svg>
-                  Submitting...
-                </>
-              ) : (
-                'Send Message'
-              )}
-            </button>
+                          <div className="max-h-64 overflow-y-auto">
+                            {filteredCountries.length > 0 ? filteredCountries.map((country) => (
+                              <button
+                                key={country.code}
+                                type="button"
+                                onClick={() => {
+                                  setFormData(prev => ({ ...prev, countryCode: country.dialCode }));
+                                  setIsCountryDropdownOpen(false);
+                                  setSearchTerm('');
+                                }}
+                                className="flex w-full items-center gap-3 px-3 py-3 text-left transition-colors hover:bg-[#F8F4E8]"
+                              >
+                                <ReactCountryFlag countryCode={country.code} svg className="h-5 w-5 shrink-0" />
+                                <span className="min-w-0 flex-1 truncate text-sm text-[#35443B]">{country.name}</span>
+                                <span className="text-xs text-[#99958A]">+{country.dialCode}</span>
+                              </button>
+                            )) : (
+                              <p className="px-4 py-5 text-center text-sm text-[#77766D]">
+                                No countries found.
+                              </p>
+                            )}
+                          </div>
+                        </div>
+                      )}
+                    </div>
 
-            {/* Progress Bar */}
-            {isSubmitting && (
-              <div className="w-full bg-gray-200 rounded-full h-2 mt-4">
-                <div
-                  className="bg-black h-2 rounded-full transition-all duration-100 ease-linear"
-                  style={{ width: `${submitProgress}%` }}
-                ></div>
-              </div>
-            )}
-
-            {/* Submitted Popup */}
-            {showSubmittedPopup && (
-              <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-                <div className="bg-white rounded-lg p-6 max-w-sm mx-4 text-center">
-                  <div className="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <svg aria-hidden="true" className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                    </svg>
+                    <input
+                      type="tel"
+                      id="phone"
+                      name="phone"
+                      value={formData.phone}
+                      onChange={handleInputChange}
+                      autoComplete="tel-national"
+                      className="min-w-0 flex-1 rounded-xl border border-[#E5E0D5] bg-[#FAF8F2] px-4 py-3.5 text-sm text-[#252A27] outline-none transition-all placeholder:text-[#A5A297] focus:border-[#A88957] focus:bg-white focus:ring-4 focus:ring-[#D2AD70]/10"
+                      placeholder={getPhonePlaceholder(formData.countryCode)}
+                    />
                   </div>
-                  <h3 className="text-xl font-bold text-black mb-2">Submitted!</h3>
-                  <p className="text-gray-600 mb-4">Your message has been sent successfully.</p>
-                  <button
-                    onClick={() => setShowSubmittedPopup(false)}
-                    className="bg-green-500 text-white px-6 py-2 rounded-lg font-medium hover:bg-green-600 transition-colors"
-                  >
-                    Close
-                  </button>
                 </div>
-              </div>
-            )}
-          </form>
+
+                <div>
+                  <label htmlFor="subject" className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-[#35443B]">
+                    Subject <span className="text-[#A88957]">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="subject"
+                    name="subject"
+                    value={formData.subject}
+                    onChange={handleInputChange}
+                    required
+                    className="w-full rounded-xl border border-[#E5E0D5] bg-[#FAF8F2] px-4 py-3.5 text-sm text-[#252A27] outline-none transition-all placeholder:text-[#A5A297] focus:border-[#A88957] focus:bg-white focus:ring-4 focus:ring-[#D2AD70]/10"
+                    placeholder="What would you like to discuss?"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="category" className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-[#35443B]">
+                    How can we help? <span className="text-[#A88957]">*</span>
+                  </label>
+                  <select
+                    id="category"
+                    name="category"
+                    value={formData.category}
+                    onChange={handleInputChange}
+                    required
+                    className="w-full rounded-xl border border-[#E5E0D5] bg-[#FAF8F2] px-4 py-3.5 text-sm text-[#35443B] outline-none transition-all focus:border-[#A88957] focus:bg-white focus:ring-4 focus:ring-[#D2AD70]/10"
+                  >
+                    <option value="">Select an inquiry type</option>
+                    <option value="general">General Inquiry</option>
+                    <option value="donation">Donation</option>
+                    <option value="volunteer">Volunteer Opportunity</option>
+                    <option value="partnership">Partnership</option>
+                    <option value="media">Media & Press</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label htmlFor="message" className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-[#35443B]">
+                    Your message
+                  </label>
+
+                  <div className="contact-quill min-h-[170px] overflow-hidden rounded-xl border border-[#E5E0D5] bg-[#FAF8F2] transition-all focus-within:border-[#A88957] focus-within:ring-4 focus-within:ring-[#D2AD70]/10">
+                    <div ref={quillRef} />
+                  </div>
+                </div>
+
+                <div className="border-t border-[#E9E2D5] pt-6">
+                  <p className="mb-4 text-xs leading-6 text-[#888579]">
+                    Fields marked with <span className="font-semibold text-[#A88957]">*</span> are required.
+                    We appreciate you taking the time to connect with us.
+                  </p>
+
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="group flex w-full items-center justify-center gap-3 rounded-xl bg-[#183C32] px-6 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-[#F8F4E8] shadow-lg shadow-[#183C32]/10 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#245343] hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    {isSubmitting ? (
+                      <>
+                        <svg aria-hidden="true" className="h-5 w-5 animate-spin" fill="none" viewBox="0 0 24 24">
+                          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                          <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+                        </svg>
+                        Preparing message...
+                      </>
+                    ) : (
+                      <>
+                        Send Message
+                        <span className="text-lg transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
+                      </>
+                    )}
+                  </button>
+
+                  {isSubmitting && (
+                    <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-[#E9E2D5]">
+                      <div
+                        className="h-full rounded-full bg-[#A88957] transition-all duration-100 ease-linear"
+                        style={{ width: `${submitProgress}%` }}
+                      />
+                    </div>
+                  )}
+                </div>
+
+                {showSubmittedPopup && (
+                  <div
+                    role="dialog"
+                    aria-modal="true"
+                    aria-labelledby="contact-demo-title"
+                    className="fixed inset-0 z-[100] flex items-center justify-center bg-[#102D25]/70 p-4 backdrop-blur-sm"
+                  >
+                    <div className="w-full max-w-md rounded-3xl border border-[#D2AD70]/30 bg-[#FFFDF8] p-8 text-center shadow-2xl sm:p-10">
+                      <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#183C32] text-[#D2AD70]">
+                        <svg aria-hidden="true" className="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="m5 13 4 4L19 7" />
+                        </svg>
+                      </div>
+
+                      <p className="mt-6 text-[10px] font-semibold uppercase tracking-[0.25em] text-[#A88957]">
+                        Thank you
+                      </p>
+
+                      <h3 id="contact-demo-title" className="mt-2 font-serif text-3xl text-[#183C32]">
+                        Message prepared
+                      </h3>
+
+                      <p className="mt-4 text-sm leading-7 text-[#77766D]">
+                        This is currently a design preview. Your message has not been delivered.
+                        We will connect the contact form to the foundation's messaging service later.
+                      </p>
+
+                      <button
+                        type="button"
+                        onClick={() => setShowSubmittedPopup(false)}
+                        className="mt-7 rounded-xl bg-[#183C32] px-8 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-white transition-colors hover:bg-[#245343]"
+                      >
+                        Close
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </form>
+            </section>
+          </div>
         </div>
-      </div>
-      </div>
-    </div>
+      </section>
+    </main>
   );
+
 }

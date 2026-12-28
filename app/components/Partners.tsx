@@ -1,51 +1,156 @@
-'use client';
-
 import Link from 'next/link';
 
 export default function Partners() {
-  const partners = [
-    { name: 'Partner 1', logo: '/image-1.webp' },
-    { name: 'Partner 2', logo: '/image-2.webp' },
-    { name: 'Partner 3', logo: '/image-3.webp' },
-    { name: 'Partner 4', logo: '/image-1.webp' },
-    { name: 'Partner 5', logo: '/image-2.webp' },
-    { name: 'Partner 6', logo: '/image-3.webp' },
-  ];
-
   return (
-    <div className="relative z-20 w-full py-10 md:py-12 overflow-hidden" style={{ backgroundColor: '#F8F4E8' }}>
-      <div className="text-center mb-6">
-        <h2 className="text-2xl md:text-3xl font-bold text-gray-800">Our Partners</h2>
-      </div>
-      <div className="grid grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 px-4 md:px-8">
-        {partners.map((partner, index) => (
-          <div
-            key={`${partner.name}-${index}`}
-            className="flex items-center justify-center"
-          >
-            <div className="w-32 h-16 md:w-40 md:h-20 bg-gray-100 rounded-lg flex items-center justify-center">
-              <span className="text-gray-700 text-sm font-medium">{partner.name}</span>
+    <section
+      aria-labelledby="partners-heading"
+      className="relative isolate overflow-hidden"
+      style={{ backgroundColor: '#F7F4EC' }}
+    >
+      {/* Decorative editorial details */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full border"
+        style={{ borderColor: 'rgba(210,173,112,0.22)' }}
+      />
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-12 -top-16 h-56 w-56 rounded-full border"
+        style={{ borderColor: 'rgba(210,173,112,0.18)' }}
+      />
+
+      <div className="relative mx-auto max-w-7xl px-6 py-20 sm:px-10 md:py-28 lg:px-16">
+        <div className="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+
+          {/* Editorial introduction */}
+          <div>
+            <div className="mb-7 flex items-center gap-3">
+              <span
+                className="h-px w-10"
+                style={{ backgroundColor: '#D2AD70' }}
+              />
+              <span
+                className="text-[10px] font-semibold uppercase tracking-[0.28em]"
+                style={{ color: '#8C7047' }}
+              >
+                Collaboration & Impact
+              </span>
+            </div>
+
+            <h2
+              id="partners-heading"
+              className="max-w-xl text-4xl font-medium leading-[1.12] tracking-[-0.045em] sm:text-5xl lg:text-[3.65rem]"
+              style={{ color: '#183C32' }}
+            >
+              Meaningful change
+              <span className="block italic" style={{ color: '#A88957' }}>
+                happens together.
+              </span>
+            </h2>
+
+            <p
+              className="mt-7 max-w-lg text-base leading-8 sm:text-lg"
+              style={{ color: '#62675F' }}
+            >
+              Lasting impact grows through shared purpose. We welcome
+              organisations, businesses and individuals who believe in
+              creating meaningful opportunities and making a difference
+              in people’s lives.
+            </p>
+
+            <div className="mt-9">
+              <Link
+                href="/partners"
+                className="group inline-flex items-center gap-5 border-b pb-3 text-sm font-semibold tracking-wide transition-colors duration-300 hover:opacity-70"
+                style={{
+                  color: '#183C32',
+                  borderColor: '#D2AD70',
+                }}
+              >
+                <span>Become a Partner</span>
+                <span
+                  aria-hidden="true"
+                  className="text-xl transition-transform duration-300 group-hover:translate-x-1"
+                  style={{ color: '#A88957' }}
+                >
+                  →
+                </span>
+              </Link>
             </div>
           </div>
-        ))}
-      </div>
-      <div className="flex justify-center mt-6">
-        <Link
-          href="/partners"
-          className="inline-flex items-center gap-1.5 bg-black text-white px-4 py-1.5 sm:px-5 sm:py-2 rounded-full text-sm font-medium hover:bg-gray-800 transition-colors"
-        >
-          Become a Partner
-          <svg aria-hidden="true"
-            className="w-5 h-5 flex-shrink-0"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            viewBox="0 0 24 24"
+
+          {/* Partnership statement */}
+          <div
+            className="relative overflow-hidden px-7 py-10 sm:px-12 sm:py-14 lg:px-14 lg:py-16"
+            style={{
+              backgroundColor: '#183C32',
+              borderRadius: '2px',
+            }}
           >
-            <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-          </svg>
-        </Link>
+            <div
+              aria-hidden="true"
+              className="absolute right-0 top-0 h-32 w-32 translate-x-1/2 -translate-y-1/2 rounded-full border"
+              style={{ borderColor: 'rgba(210,173,112,0.35)' }}
+            />
+
+            <div
+              className="mb-9 h-px w-14"
+              style={{ backgroundColor: '#D2AD70' }}
+            />
+
+            <p
+              className="text-[10px] font-semibold uppercase tracking-[0.28em]"
+              style={{ color: '#D2AD70' }}
+            >
+              A shared vision
+            </p>
+
+            <blockquote
+              className="mt-6 text-2xl font-medium leading-relaxed tracking-[-0.025em] sm:text-3xl"
+              style={{ color: '#F7F4EC' }}
+            >
+              “Together, we can turn shared values into meaningful action
+              and create an impact that reaches further.”
+            </blockquote>
+
+            <div
+              className="mt-10 border-t pt-6"
+              style={{ borderColor: 'rgba(247,244,236,0.18)' }}
+            >
+              <p
+                className="text-xs leading-6 tracking-wide"
+                style={{ color: 'rgba(247,244,236,0.68)' }}
+              >
+                We believe in collaboration built on trust, shared purpose
+                and a commitment to positive change.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Closing invitation */}
+        <div
+          className="mt-16 flex flex-col gap-4 border-t pt-7 sm:flex-row sm:items-center sm:justify-between"
+          style={{ borderColor: 'rgba(24,60,50,0.16)' }}
+        >
+          <p
+            className="text-sm leading-7"
+            style={{ color: '#62675F' }}
+          >
+            Have a vision for making a difference? Let’s explore what we
+            can achieve together.
+          </p>
+
+          <Link
+            href="/partners"
+            className="w-fit text-xs font-semibold uppercase tracking-[0.18em] transition-opacity hover:opacity-60"
+            style={{ color: '#183C32' }}
+          >
+            Explore partnerships <span style={{ color: '#A88957' }}>↗</span>
+          </Link>
+        </div>
       </div>
-    </div>
+    </section>
   );
 }

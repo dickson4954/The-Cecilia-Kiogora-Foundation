@@ -332,7 +332,45 @@ html.home-lock main {
     width: 90%;
   }
 }
+/* Contact page rich text editor */
+.contact-quill .ql-toolbar.ql-snow {
+  border: 0;
+  border-bottom: 1px solid #e5e0d5;
+  background: #f4f0e7;
+  padding: 12px;
+}
 
+.contact-quill .ql-container.ql-snow {
+  border: 0;
+  font-family: inherit;
+  font-size: 14px;
+  color: #252a27;
+}
+
+.contact-quill .ql-editor {
+  min-height: 145px;
+  padding: 16px;
+  line-height: 1.7;
+}
+
+.contact-quill .ql-editor.ql-blank::before {
+  color: #a5a297;
+  font-style: normal;
+  left: 16px;
+}
+
+.contact-quill .ql-snow .ql-stroke {
+  stroke: #526054;
+}
+
+.contact-quill .ql-snow .ql-fill {
+  fill: #526054;
+}
+
+.contact-quill .ql-snow button:hover .ql-stroke,
+.contact-quill .ql-snow button.ql-active .ql-stroke {
+  stroke: #a88957;
+}
 
 
 .marquee-track {
